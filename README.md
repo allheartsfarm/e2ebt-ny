@@ -25,6 +25,8 @@ You don't need to install anything, write code or have a GitHub account. You nee
 
 **What works on which ChatGPT plan.** Any plan that can browse the web can read this guide, explain each process, list the forms you need and tell you the next step. Filling a PDF form needs a plan that lets you upload files. Signing in to websites and filling online forms needs a plan with ChatGPT's agent (browser) mode. A one-click ChatGPT app is planned so you won't need to paste anything.
 
+**Need help getting started?** Email the maintainer at rbross3@gmail.com. Please don't send passwords, Social Security numbers, case numbers or copies of your documents by email.
+
 ## Privacy
 
 This repository holds reusable tools only. It contains no applicant's name, identifiers, filled forms, messages, credentials or keys, and it must stay that way.
