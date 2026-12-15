@@ -1,0 +1,239 @@
+{
+ "id": "health-home-enrollment",
+ "title": "Enroll in Medicaid care management (Health Home)",
+ "category": "care-management",
+ "basis": "case-observed",
+ "summary": "Get referred to a Health Home care management agency, complete consent and eligibility checks, and get a care manager who helps with appointments, benefits and housing.",
+ "agencies": [
+  "Health Home care management agencies",
+  "Clinics",
+  "Medicaid managed care plans"
+ ],
+ "documents": [
+  "Medicaid ID",
+  "Photo ID",
+  "Signed consent"
+ ],
+ "tips": [
+  "Many agencies will not help with tasks until enrollment is finished",
+  "Ask the care manager to help with benefits paperwork in person"
+ ],
+ "related": [
+  "clinic-portal-request",
+  "adult-spoa-referral",
+  "clubhouse-application",
+  "case-management-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hh",
+   "name": "Health Home care management agency"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "hi",
+   "name": "Intake staff",
+   "pool": "hh"
+  },
+  {
+   "id": "cm",
+   "name": "Care manager",
+   "pool": "hh"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYS Medicaid Health Homes",
+   "url": "https://www.health.ny.gov/health_care/medicaid/program/medicaid_health_homes/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need ongoing care management",
+   "to": [
+    "find"
+   ]
+  },
+  {
+   "id": "find",
+   "role": "helper",
+   "type": "task",
+   "name": "Find an agency or ask the clinic to refer",
+   "to": [
+    "ref"
+   ]
+  },
+  {
+   "id": "ref",
+   "role": "advocate",
+   "type": "send",
+   "name": "Send the referral",
+   "to": [
+    "i_st",
+    "intake"
+   ],
+   "note": "A referral form sent to you may already hold someone else's data; ask for a clean blank",
+   "form": "vns-health-home-referral"
+  },
+  {
+   "id": "intake",
+   "role": "applicant",
+   "type": "task",
+   "name": "Intake: consent, ID and Medicaid check",
+   "to": [
+    "i_enr",
+    "wait"
+   ]
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Enrollment or referral answer",
+   "to": [
+    "enr"
+   ]
+  },
+  {
+   "id": "enr",
+   "role": "helper",
+   "type": "xor",
+   "name": "Enrolled?",
+   "to": [
+    "plan|Yes",
+    "other|No"
+   ]
+  },
+  {
+   "id": "plan",
+   "role": "applicant",
+   "type": "task",
+   "name": "Make a care plan with the care manager",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "other",
+   "role": "helper",
+   "type": "task",
+   "name": "Try another agency or program",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Care manager assigned"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Referred elsewhere"
+  },
+  {
+   "id": "i_st",
+   "role": "hi",
+   "type": "start:message",
+   "name": "Referral received",
+   "to": [
+    "i_ver"
+   ]
+  },
+  {
+   "id": "i_ver",
+   "role": "hi",
+   "type": "task",
+   "name": "Verify Medicaid and eligibility",
+   "to": [
+    "i_el"
+   ]
+  },
+  {
+   "id": "i_el",
+   "role": "hi",
+   "type": "xor",
+   "name": "Eligible?",
+   "to": [
+    "i_enr|Yes",
+    "i_ref|No"
+   ]
+  },
+  {
+   "id": "i_ref",
+   "role": "hi",
+   "type": "send",
+   "name": "Refer elsewhere",
+   "to": [
+    "wait",
+    "i_end2"
+   ]
+  },
+  {
+   "id": "i_enr",
+   "role": "hi",
+   "type": "task",
+   "name": "Enrollment paperwork with the applicant",
+   "to": [
+    "i_as"
+   ]
+  },
+  {
+   "id": "i_as",
+   "role": "cm",
+   "type": "send",
+   "name": "Assign a care manager",
+   "to": [
+    "wait",
+    "cm_plan"
+   ]
+  },
+  {
+   "id": "cm_plan",
+   "role": "cm",
+   "type": "task",
+   "name": "Build the care plan",
+   "to": [
+    "i_end"
+   ]
+  },
+  {
+   "id": "i_end",
+   "role": "cm",
+   "type": "end",
+   "name": "Enrolled"
+  },
+  {
+   "id": "i_end2",
+   "role": "hi",
+   "type": "end",
+   "name": "Not enrolled"
+  }
+ ]
+}

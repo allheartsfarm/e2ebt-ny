@@ -1,0 +1,124 @@
+{
+ "id": "medicaid-transportation",
+ "title": "Book a Medicaid ride to a medical appointment",
+ "category": "transport",
+ "basis": "public-guidance",
+ "summary": "Book transportation in advance for a Medicaid-covered appointment and confirm the trip.",
+ "related": [
+  "medicaid-plan-coverage",
+  "access-a-ride"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "mas",
+   "name": "Medicaid transportation manager"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "mt",
+   "name": "Trip booking",
+   "pool": "mas"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Medicaid transportation (Medical Answering Services)",
+   "url": "https://www.medanswering.com/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Covered appointment needs a ride",
+   "to": [
+    "book"
+   ]
+  },
+  {
+   "id": "book",
+   "role": "helper",
+   "type": "send",
+   "name": "Book the trip in advance",
+   "to": [
+    "b_st",
+    "c"
+   ],
+   "note": "The medical provider may need to confirm the appointment"
+  },
+  {
+   "id": "c",
+   "role": "helper",
+   "type": "catch",
+   "name": "Trip confirmation",
+   "to": [
+    "ride"
+   ]
+  },
+  {
+   "id": "ride",
+   "role": "applicant",
+   "type": "task",
+   "name": "Take the ride",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Arrived"
+  },
+  {
+   "id": "b_st",
+   "role": "mt",
+   "type": "start:message",
+   "name": "Trip request",
+   "to": [
+    "b_v"
+   ]
+  },
+  {
+   "id": "b_v",
+   "role": "mt",
+   "type": "task",
+   "name": "Verify appointment and level of transport",
+   "to": [
+    "b_c"
+   ]
+  },
+  {
+   "id": "b_c",
+   "role": "mt",
+   "type": "send",
+   "name": "Confirm the trip",
+   "to": [
+    "c",
+    "b_end"
+   ]
+  },
+  {
+   "id": "b_end",
+   "role": "mt",
+   "type": "end",
+   "name": "Booked"
+  }
+ ]
+}

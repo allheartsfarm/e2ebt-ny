@@ -1,0 +1,2605 @@
+{
+  "id": "ssa-3373-bk-dds-copy",
+  "title": "SSA-3373-BK Function Report - Adult (02-2024), flat copy mailed by NYS DDS",
+  "issuer": "Social Security Administration / NYS OTDA Division of Disability Determinations",
+  "source": "Printed copy NYS DDS mails with its letter (no fillable boxes)",
+  "blank": {
+    "sha256": "2ea4e0039966cf9927e0e00277a77940c9dfba04c1252ffffd831d402f588df9",
+    "pages": null,
+    "fillable": false,
+    "flat": true
+  },
+  "reviewed": true,
+  "default": "Don't know",
+  "fields": [
+    {
+      "key": "p4-3-1",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        273.6,
+        372.9,
+        284.5,
+        383.9
+      ],
+      "label": "3. YOUR DAYTIME TELEPHONE NUMBER (If there is no telephone number where you can be reached, — Your Number",
+      "need": "required"
+    },
+    {
+      "key": "p4-3-2",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        372.4,
+        373.2,
+        383.4,
+        384.2
+      ],
+      "label": "3. YOUR DAYTIME TELEPHONE NUMBER (If there is no telephone number where you can be reached, — Message Number",
+      "need": "required"
+    },
+    {
+      "key": "p4-3-3",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        487.8,
+        372.9,
+        498.8,
+        383.9
+      ],
+      "label": "3. YOUR DAYTIME TELEPHONE NUMBER (If there is no telephone number where you can be reached, — None",
+      "need": "required"
+    },
+    {
+      "key": "p4-4-4",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        88.2,
+        436.3,
+        99.2,
+        447.3
+      ],
+      "label": "4. a. Where do you live? (Check one.) — House",
+      "need": "required"
+    },
+    {
+      "key": "p4-4-5",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        166.4,
+        436.3,
+        177.4,
+        447.3
+      ],
+      "label": "4. a. Where do you live? (Check one.) — Apartment",
+      "need": "required"
+    },
+    {
+      "key": "p4-4-6",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        273.5,
+        436.3,
+        284.5,
+        447.3
+      ],
+      "label": "4. a. Where do you live? (Check one.) — Boarding House",
+      "need": "required"
+    },
+    {
+      "key": "p4-4-7",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        393.0,
+        436.3,
+        404.0,
+        447.3
+      ],
+      "label": "4. a. Where do you live? (Check one.) — Nursing Home",
+      "need": "required"
+    },
+    {
+      "key": "p4-4-8",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        88.2,
+        453.2,
+        99.2,
+        464.2
+      ],
+      "label": "4. a. Where do you live? (Check one.) — Shelter",
+      "need": "required"
+    },
+    {
+      "key": "p4-4-9",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        166.4,
+        453.2,
+        177.4,
+        464.2
+      ],
+      "label": "4. a. Where do you live? (Check one.) — Group Home",
+      "need": "required"
+    },
+    {
+      "key": "p4-4-10",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        273.6,
+        453.2,
+        284.5,
+        464.2
+      ],
+      "label": "4. a. Where do you live? (Check one.) — Other (What?)",
+      "need": "required"
+    },
+    {
+      "key": "p4-11",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        88.4,
+        500.9,
+        99.4,
+        511.9
+      ],
+      "label": "b. With whom do you live? (Check one.) — Alone",
+      "need": "required"
+    },
+    {
+      "key": "p4-12",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        166.7,
+        500.9,
+        177.6,
+        511.9
+      ],
+      "label": "b. With whom do you live? (Check one.) — With Family",
+      "need": "required"
+    },
+    {
+      "key": "p4-13",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        273.8,
+        500.9,
+        284.8,
+        511.9
+      ],
+      "label": "b. With whom do you live? (Check one.) — With Friends",
+      "need": "required"
+    },
+    {
+      "key": "p4-14",
+      "page": 4,
+      "kind": "check",
+      "rect": [
+        88.4,
+        517.4,
+        99.4,
+        528.4
+      ],
+      "label": "b. With whom do you live? (Check one.) — Other (Describe relationship.)",
+      "need": "required"
+    },
+    {
+      "key": "p4-3-15",
+      "page": 4,
+      "kind": "text",
+      "rect": [
+        74.7,
+        373.5,
+        120.1,
+        386.5
+      ],
+      "label": "",
+      "need": "required",
+      "lines": 1,
+      "shared": "phone",
+      "part": "area"
+    },
+    {
+      "key": "p4-3-16",
+      "page": 4,
+      "kind": "text",
+      "rect": [
+        131.4,
+        373.5,
+        254.6,
+        386.5
+      ],
+      "label": "",
+      "need": "required",
+      "lines": 1,
+      "shared": "phone",
+      "part": "local"
+    },
+    {
+      "key": "p4-4-17",
+      "page": 4,
+      "kind": "text",
+      "rect": [
+        359.8,
+        453.0,
+        544.9,
+        466.0
+      ],
+      "label": "Other (What?)",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p4-18",
+      "page": 4,
+      "kind": "text",
+      "rect": [
+        237.9,
+        517.1,
+        545.4,
+        530.1
+      ],
+      "label": "Other (Describe relationship.)",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p4-19",
+      "page": 4,
+      "kind": "text",
+      "rect": [
+        164.3,
+        117.0,
+        570.0,
+        131.3
+      ],
+      "label": "How your illnesses, injuries, or conditions limit your activities",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p4-5-20",
+      "page": 4,
+      "kind": "text",
+      "rect": [
+        46.7,
+        573.0,
+        570.0,
+        728.5
+      ],
+      "label": "5. How do your illnesses, injuries, or conditions limit your ability to work?",
+      "need": "required",
+      "lines": 12
+    },
+    {
+      "key": "p5-7-1",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        481.7,
+        211.1,
+        492.6,
+        222.0
+      ],
+      "label": "7. Do you take care of anyone else such as a wife/husband, children, grandchildren, parents, friend, other? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p5-7-2",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        535.2,
+        211.1,
+        546.2,
+        222.0
+      ],
+      "label": "7. Do you take care of anyone else such as a wife/husband, children, grandchildren, parents, friend, other? — No",
+      "need": "required"
+    },
+    {
+      "key": "p5-8-3",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        481.7,
+        286.6,
+        492.6,
+        297.5
+      ],
+      "label": "8. Do you take care of pets or other animals? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p5-8-4",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        535.2,
+        286.6,
+        546.2,
+        297.5
+      ],
+      "label": "8. Do you take care of pets or other animals? — No",
+      "need": "required"
+    },
+    {
+      "key": "p5-9-5",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        481.7,
+        365.7,
+        492.6,
+        376.6
+      ],
+      "label": "9. Does anyone help you care for other people or animals? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p5-9-6",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        535.2,
+        365.7,
+        546.2,
+        376.6
+      ],
+      "label": "9. Does anyone help you care for other people or animals? — No",
+      "need": "required"
+    },
+    {
+      "key": "p5-11-7",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        481.7,
+        453.9,
+        492.6,
+        464.8
+      ],
+      "label": "11. Do the illnesses, injuries, or conditions affect your sleep? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p5-11-8",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        535.2,
+        453.9,
+        546.2,
+        464.8
+      ],
+      "label": "11. Do the illnesses, injuries, or conditions affect your sleep? — No",
+      "need": "required"
+    },
+    {
+      "key": "p5-12-9",
+      "page": 5,
+      "kind": "check",
+      "rect": [
+        210.1,
+        499.2,
+        219.3,
+        508.4
+      ],
+      "label": "12. PERSONAL CARE (Check here if NO PROBLEM with personal care.) — if NO PROBLEM with personal care.)",
+      "need": "conditional"
+    },
+    {
+      "key": "p5-10",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        86.1,
+        538.1,
+        567.9,
+        551.1
+      ],
+      "label": "Dress",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p5-11",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        85.4,
+        565.2,
+        567.8,
+        578.2
+      ],
+      "label": "Bathe",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p5-12",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        117.3,
+        592.7,
+        568.1,
+        605.7
+      ],
+      "label": "Care for hair",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p5-13",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        88.6,
+        620.0,
+        567.8,
+        633.0
+      ],
+      "label": "Shave",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p5-14",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        101.8,
+        646.7,
+        567.8,
+        659.7
+      ],
+      "label": "Feed self",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p5-15",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        120.4,
+        674.8,
+        567.9,
+        687.8
+      ],
+      "label": "Use the toilet",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p5-16",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        85.8,
+        702.5,
+        567.6,
+        715.5
+      ],
+      "label": "Other",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p5-6-17",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        46.7,
+        107.3,
+        570.0,
+        201.8
+      ],
+      "label": "6. Describe what you do from the time you wake up until going to bed.",
+      "need": "required",
+      "lines": 7
+    },
+    {
+      "key": "p5-7-18",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        55.0,
+        249.7,
+        570.0,
+        273.0
+      ],
+      "label": "If \"YES,\" for whom do you care, and what do you do for them?",
+      "need": "conditional",
+      "lines": 1
+    },
+    {
+      "key": "p5-8-19",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        53.0,
+        316.7,
+        570.0,
+        344.4
+      ],
+      "label": "If \"YES,\" what do you do for them?",
+      "need": "conditional",
+      "lines": 2
+    },
+    {
+      "key": "p5-9-20",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        52.3,
+        378.3,
+        570.0,
+        406.2
+      ],
+      "label": "If \"YES,\" who helps, and what do they do to help?",
+      "need": "conditional",
+      "lines": 2
+    },
+    {
+      "key": "p5-10-21",
+      "page": 5,
+      "kind": "text",
+      "rect": [
+        43.3,
+        423.7,
+        570.0,
+        449.1
+      ],
+      "label": "10. What were you able to do before your illnesses, injuries, or conditions that you can't do now?",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p6-1",
+      "page": 6,
+      "kind": "check",
+      "rect": [
+        475.3,
+        77.8,
+        486.3,
+        88.7
+      ],
+      "label": "b. Do you need any special reminders to take care of personal needs and grooming? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p6-2",
+      "page": 6,
+      "kind": "check",
+      "rect": [
+        531.4,
+        77.8,
+        542.4,
+        88.7
+      ],
+      "label": "b. Do you need any special reminders to take care of personal needs and grooming? — No",
+      "need": "required"
+    },
+    {
+      "key": "p6-3",
+      "page": 6,
+      "kind": "check",
+      "rect": [
+        475.3,
+        151.3,
+        486.3,
+        162.3
+      ],
+      "label": "c. Do you need help or reminders taking medicine? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p6-4",
+      "page": 6,
+      "kind": "check",
+      "rect": [
+        531.4,
+        151.3,
+        542.4,
+        162.3
+      ],
+      "label": "c. Do you need help or reminders taking medicine? — No",
+      "need": "required"
+    },
+    {
+      "key": "p6-5",
+      "page": 6,
+      "kind": "check",
+      "rect": [
+        475.3,
+        258.2,
+        486.3,
+        269.2
+      ],
+      "label": "a. Do you prepare your own meals? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p6-6",
+      "page": 6,
+      "kind": "check",
+      "rect": [
+        531.4,
+        258.2,
+        542.4,
+        269.2
+      ],
+      "label": "a. Do you prepare your own meals? — No",
+      "need": "required"
+    },
+    {
+      "key": "p6-7",
+      "page": 6,
+      "kind": "check",
+      "rect": [
+        475.3,
+        627.1,
+        486.3,
+        638.1
+      ],
+      "label": "c. Do you need help or encouragement doing these things? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p6-8",
+      "page": 6,
+      "kind": "check",
+      "rect": [
+        531.4,
+        627.1,
+        542.4,
+        638.1
+      ],
+      "label": "c. Do you need help or encouragement doing these things? — No",
+      "need": "required"
+    },
+    {
+      "key": "p6-9",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        190.9,
+        368.6,
+        567.7,
+        381.6
+      ],
+      "label": "How long does it take you?",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p6-10",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        70.0,
+        108.7,
+        570.0,
+        149.3
+      ],
+      "label": "If \"YES,\" what type of help or reminders are needed?",
+      "need": "conditional",
+      "lines": 3
+    },
+    {
+      "key": "p6-11",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        70.0,
+        181.0,
+        570.0,
+        236.6
+      ],
+      "label": "If \"YES,\" what kind of help do you need?",
+      "need": "conditional",
+      "lines": 4
+    },
+    {
+      "key": "p6-12",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        69.3,
+        295.3,
+        570.0,
+        330.7
+      ],
+      "label": "If \"Yes,\" what kind of food do you prepare? (For example, sandwiches, frozen dinners, or complete meals with several courses.)",
+      "need": "conditional",
+      "lines": 2
+    },
+    {
+      "key": "p6-13",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        65.7,
+        344.3,
+        570.0,
+        363.8
+      ],
+      "label": "How often do you prepare food or meals? (For example, daily, weekly, monthly.)",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p6-14",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        65.3,
+        398.0,
+        570.0,
+        417.4
+      ],
+      "label": "Any changes in cooking habits since the illness, injuries, or conditions began?",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p6-15",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        56.0,
+        435.0,
+        570.0,
+        494.3
+      ],
+      "label": "b. If \"No,\" explain why you cannot or do not prepare meals.",
+      "need": "conditional",
+      "lines": 4
+    },
+    {
+      "key": "p6-16",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        58.3,
+        540.7,
+        570.0,
+        581.3
+      ],
+      "label": "a. List household chores, both indoors and outdoors, that you are able to do. (For example, cleaning, laundry, household repairs, ironing, mowing, etc.)",
+      "need": "required",
+      "lines": 3
+    },
+    {
+      "key": "p6-17",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        54.3,
+        595.0,
+        570.0,
+        620.7
+      ],
+      "label": "b. How much time does it take you, and how often do you do each of these things?",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p6-18",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        66.0,
+        655.3,
+        570.0,
+        670.8
+      ],
+      "label": "If \"YES,\" what help is needed?",
+      "need": "conditional",
+      "lines": 1
+    },
+    {
+      "key": "p6-19",
+      "page": 6,
+      "kind": "text",
+      "rect": [
+        54.3,
+        699.0,
+        570.0,
+        728.5
+      ],
+      "label": "d. If you don't do house or yard work, explain why not.",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p7-1",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        65.5,
+        167.0,
+        76.5,
+        178.0
+      ],
+      "label": "b. When going out, how do you travel? (Check all that apply.) — Walk",
+      "need": "required"
+    },
+    {
+      "key": "p7-2",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        131.9,
+        167.0,
+        142.8,
+        178.0
+      ],
+      "label": "b. When going out, how do you travel? (Check all that apply.) — Drive a car",
+      "need": "required"
+    },
+    {
+      "key": "p7-3",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        238.7,
+        167.0,
+        249.7,
+        178.0
+      ],
+      "label": "b. When going out, how do you travel? (Check all that apply.) — Ride in",
+      "need": "required"
+    },
+    {
+      "key": "p7-4",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        360.0,
+        167.0,
+        370.9,
+        178.0
+      ],
+      "label": "b. When going out, how do you travel? (Check all that apply.) — Ride a bicycle",
+      "need": "required"
+    },
+    {
+      "key": "p7-5",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        65.5,
+        187.6,
+        76.5,
+        198.6
+      ],
+      "label": "b. When going out, how do you travel? (Check all that apply.) — Use public transportation",
+      "need": "required"
+    },
+    {
+      "key": "p7-6",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        227.3,
+        187.6,
+        238.3,
+        198.6
+      ],
+      "label": "b. When going out, how do you travel? (Check all that apply.) — Other",
+      "need": "required"
+    },
+    {
+      "key": "p7-7",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        473.8,
+        208.1,
+        484.7,
+        219.1
+      ],
+      "label": "c. When going out, can you go out alone? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p7-8",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        527.3,
+        208.1,
+        538.3,
+        219.1
+      ],
+      "label": "c. When going out, can you go out alone? — No",
+      "need": "required"
+    },
+    {
+      "key": "p7-9",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        473.8,
+        273.6,
+        484.7,
+        284.6
+      ],
+      "label": "d. Do you drive? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p7-10",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        527.3,
+        273.6,
+        538.3,
+        284.6
+      ],
+      "label": "d. Do you drive? — No",
+      "need": "required"
+    },
+    {
+      "key": "p7-11",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        65.5,
+        395.0,
+        76.5,
+        406.0
+      ],
+      "label": "a. If you do any shopping, do you shop: (Check all that apply.) — In stores",
+      "need": "required"
+    },
+    {
+      "key": "p7-12",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        181.5,
+        395.3,
+        192.5,
+        406.3
+      ],
+      "label": "a. If you do any shopping, do you shop: (Check all that apply.) — By phone",
+      "need": "required"
+    },
+    {
+      "key": "p7-13",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        293.0,
+        395.3,
+        304.0,
+        406.3
+      ],
+      "label": "a. If you do any shopping, do you shop: (Check all that apply.) — By mail",
+      "need": "required"
+    },
+    {
+      "key": "p7-14",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        409.0,
+        395.3,
+        420.0,
+        406.3
+      ],
+      "label": "a. If you do any shopping, do you shop: (Check all that apply.) — By computer",
+      "need": "required"
+    },
+    {
+      "key": "p7-15",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        169.0,
+        541.6,
+        179.9,
+        552.6
+      ],
+      "label": "a. Are you able to: — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p7-16",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        226.1,
+        541.6,
+        237.1,
+        552.6
+      ],
+      "label": "a. Are you able to: — No",
+      "need": "required"
+    },
+    {
+      "key": "p7-17",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        467.5,
+        541.6,
+        478.5,
+        552.6
+      ],
+      "label": "a. Are you able to: — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p7-18",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        524.6,
+        541.6,
+        535.6,
+        552.6
+      ],
+      "label": "a. Are you able to: — No",
+      "need": "required"
+    },
+    {
+      "key": "p7-19",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        169.0,
+        558.0,
+        179.9,
+        569.0
+      ],
+      "label": "a. Are you able to: — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p7-20",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        226.1,
+        558.1,
+        237.1,
+        569.0
+      ],
+      "label": "a. Are you able to: — No",
+      "need": "required"
+    },
+    {
+      "key": "p7-21",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        467.5,
+        558.0,
+        478.5,
+        569.0
+      ],
+      "label": "a. Are you able to: — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p7-22",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        524.6,
+        558.1,
+        535.6,
+        569.0
+      ],
+      "label": "a. Are you able to: — No",
+      "need": "required"
+    },
+    {
+      "key": "p7-23",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        473.7,
+        615.6,
+        484.7,
+        626.6
+      ],
+      "label": "b. Has your ability to handle money changed since the illnesses, injuries, or conditions began? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p7-24",
+      "page": 7,
+      "kind": "check",
+      "rect": [
+        531.2,
+        615.6,
+        542.2,
+        626.6
+      ],
+      "label": "b. Has your ability to handle money changed since the illnesses, injuries, or conditions began? — No",
+      "need": "required"
+    },
+    {
+      "key": "p7-25",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        202.5,
+        84.6,
+        567.7,
+        97.6
+      ],
+      "label": "a. How often do you go outside?",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p7-26",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        316.6,
+        187.5,
+        495.9,
+        200.5
+      ],
+      "label": "Other (Explain)",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p7-27",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        66.0,
+        114.0,
+        570.0,
+        146.2
+      ],
+      "label": "If you don't go out at all, explain why not.",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p7-28",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        66.0,
+        235.0,
+        570.0,
+        268.4
+      ],
+      "label": "If \"NO,\" explain why you can't go out alone.",
+      "need": "conditional",
+      "lines": 2
+    },
+    {
+      "key": "p7-29",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        70.0,
+        300.3,
+        570.0,
+        358.2
+      ],
+      "label": "If you don't drive, explain why not.",
+      "need": "required",
+      "lines": 4
+    },
+    {
+      "key": "p7-30",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        54.7,
+        424.3,
+        570.0,
+        442.1
+      ],
+      "label": "b. Describe what you shop for.",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p7-31",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        54.3,
+        469.3,
+        570.0,
+        503.2
+      ],
+      "label": "c. How often do you shop and how long does it take?",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p7-32",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        66.3,
+        587.3,
+        570.0,
+        604.8
+      ],
+      "label": "Explain all \"NO\" answers.",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p7-33",
+      "page": 7,
+      "kind": "text",
+      "rect": [
+        70.3,
+        653.7,
+        570.0,
+        728.5
+      ],
+      "label": "If \"YES,\" explain how the ability to handle money has changed.",
+      "need": "conditional",
+      "lines": 6
+    },
+    {
+      "key": "p8-1",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        65.6,
+        297.6,
+        76.6,
+        308.6
+      ],
+      "label": "a. How do you spend time with others? (Check all that apply.) — In person",
+      "need": "required"
+    },
+    {
+      "key": "p8-2",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        139.2,
+        297.6,
+        150.2,
+        308.6
+      ],
+      "label": "a. How do you spend time with others? (Check all that apply.) — On the phone",
+      "need": "required"
+    },
+    {
+      "key": "p8-3",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        239.5,
+        297.6,
+        250.5,
+        308.6
+      ],
+      "label": "a. How do you spend time with others? (Check all that apply.) — Email",
+      "need": "required"
+    },
+    {
+      "key": "p8-4",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        337.0,
+        297.6,
+        348.0,
+        308.6
+      ],
+      "label": "a. How do you spend time with others? (Check all that apply.) — Texting",
+      "need": "required"
+    },
+    {
+      "key": "p8-5",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        426.3,
+        297.6,
+        437.3,
+        308.6
+      ],
+      "label": "a. How do you spend time with others? (Check all that apply.) — Mail",
+      "need": "required"
+    },
+    {
+      "key": "p8-6",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        65.6,
+        313.4,
+        76.6,
+        324.4
+      ],
+      "label": "a. How do you spend time with others? (Check all that apply.) — Video Chat (for example Skype or Facetime)",
+      "need": "required"
+    },
+    {
+      "key": "p8-7",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        286.3,
+        313.3,
+        297.2,
+        324.3
+      ],
+      "label": "a. How do you spend time with others? (Check all that apply.) — Other",
+      "need": "required"
+    },
+    {
+      "key": "p8-8",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        472.0,
+        469.4,
+        483.0,
+        480.3
+      ],
+      "label": "c. List the places you go on a regular basis. (For example, church, community center, sports events, social groups, etc.) — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p8-9",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        526.5,
+        469.3,
+        537.5,
+        480.3
+      ],
+      "label": "c. List the places you go on a regular basis. (For example, church, community center, sports events, social groups, etc.) — No",
+      "need": "required"
+    },
+    {
+      "key": "p8-10",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        470.1,
+        520.7,
+        481.1,
+        531.7
+      ],
+      "label": "c. List the places you go on a regular basis. (For example, church, community center, sports events, social groups, etc.) — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p8-11",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        526.5,
+        520.7,
+        537.5,
+        531.7
+      ],
+      "label": "c. List the places you go on a regular basis. (For example, church, community center, sports events, social groups, etc.) — No",
+      "need": "required"
+    },
+    {
+      "key": "p8-12",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        470.1,
+        595.0,
+        481.1,
+        606.0
+      ],
+      "label": "d. Do you have any problems getting along with family, friends, neighbors, or others? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p8-13",
+      "page": 8,
+      "kind": "check",
+      "rect": [
+        526.5,
+        595.0,
+        537.5,
+        606.0
+      ],
+      "label": "d. Do you have any problems getting along with family, friends, neighbors, or others? — No",
+      "need": "required"
+    },
+    {
+      "key": "p8-14",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        374.4,
+        312.8,
+        565.0,
+        325.8
+      ],
+      "label": "Video Chat (for example Skype or Facetime) Other (Explain)",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p8-15",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        224.9,
+        389.7,
+        567.7,
+        402.7
+      ],
+      "label": "How often do you do these things?",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p8-16",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        63.9,
+        503.7,
+        560.8,
+        516.7
+      ],
+      "label": "",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p8-17",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        58.3,
+        99.3,
+        570.0,
+        148.7
+      ],
+      "label": "a. What are your hobbies and interests? (For example, reading, watching TV, sewing, playing sports, etc.)",
+      "need": "required",
+      "lines": 4
+    },
+    {
+      "key": "p8-18",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        58.7,
+        162.3,
+        570.0,
+        204.3
+      ],
+      "label": "b. How often and how well do you do these things?",
+      "need": "required",
+      "lines": 3
+    },
+    {
+      "key": "p8-19",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        58.3,
+        218.0,
+        570.0,
+        263.1
+      ],
+      "label": "c. Describe any changes in these activities since the illnesses, injuries, or conditions began.",
+      "need": "required",
+      "lines": 3
+    },
+    {
+      "key": "p8-20",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        54.3,
+        344.3,
+        570.0,
+        384.8
+      ],
+      "label": "b. Describe the kinds of things you do with others.",
+      "need": "required",
+      "lines": 3
+    },
+    {
+      "key": "p8-21",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        54.0,
+        430.3,
+        570.0,
+        465.1
+      ],
+      "label": "c. List the places you go on a regular basis. (For example, church, community center, sports events, social groups, etc.)",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p8-22",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        70.0,
+        550.3,
+        570.0,
+        593.0
+      ],
+      "label": "If \"YES\", explain.",
+      "need": "conditional",
+      "lines": 3
+    },
+    {
+      "key": "p8-23",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        70.0,
+        620.3,
+        570.0,
+        669.6
+      ],
+      "label": "If \"YES,\" explain.",
+      "need": "conditional",
+      "lines": 4
+    },
+    {
+      "key": "p8-24",
+      "page": 8,
+      "kind": "text",
+      "rect": [
+        58.3,
+        685.3,
+        570.0,
+        728.5
+      ],
+      "label": "e. Describe any changes in social activities since the illnesses, injuries, or conditions began.",
+      "need": "required",
+      "lines": 3
+    },
+    {
+      "key": "p9-20-1",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        65.2,
+        116.8,
+        76.2,
+        127.8
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Lifting",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-2",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        167.9,
+        116.8,
+        178.9,
+        127.8
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Walking",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-3",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        266.2,
+        116.8,
+        277.1,
+        127.8
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Stair Climbing",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-4",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        400.3,
+        116.8,
+        411.3,
+        127.8
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Understanding",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-5",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        65.2,
+        134.0,
+        76.2,
+        144.9
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Squatting",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-6",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        167.9,
+        134.0,
+        178.9,
+        144.9
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Sitting",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-7",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        266.2,
+        134.0,
+        277.1,
+        144.9
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Seeing",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-8",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        400.3,
+        134.0,
+        411.3,
+        144.9
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Following Instructions",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-9",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        65.2,
+        150.6,
+        76.2,
+        161.6
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Bending",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-10",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        167.9,
+        150.6,
+        178.9,
+        161.6
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Kneeling",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-11",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        266.2,
+        150.6,
+        277.1,
+        161.6
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Memory",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-12",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        400.3,
+        150.6,
+        411.3,
+        161.6
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Using Hands",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-13",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        65.2,
+        166.1,
+        76.2,
+        177.1
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Standing",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-14",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        167.9,
+        166.1,
+        178.9,
+        177.1
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Talking",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-15",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        266.2,
+        166.1,
+        277.1,
+        177.1
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Completing Tasks",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-16",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        400.3,
+        166.1,
+        411.3,
+        177.1
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Getting Along With Others",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-17",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        65.2,
+        182.7,
+        76.2,
+        193.7
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Reaching",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-18",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        167.9,
+        182.7,
+        178.9,
+        193.7
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Hearing",
+      "need": "required"
+    },
+    {
+      "key": "p9-20-19",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        266.2,
+        182.7,
+        277.1,
+        193.7
+      ],
+      "label": "20. a. Check any of the following items that your illnesses, injuries, or conditions affect: — Concentration",
+      "need": "required"
+    },
+    {
+      "key": "p9-20",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        138.6,
+        295.1,
+        149.6,
+        306.1
+      ],
+      "label": "b. Are you: — Right Handed?",
+      "need": "required"
+    },
+    {
+      "key": "p9-21",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        249.4,
+        295.2,
+        260.4,
+        306.2
+      ],
+      "label": "b. Are you: — Left Handed?",
+      "need": "required"
+    },
+    {
+      "key": "p9-22",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        476.4,
+        400.9,
+        487.4,
+        411.9
+      ],
+      "label": "e. Do you finish what you start? (For example, a conversation, chores, reading, watching a movie.) — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p9-23",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        533.0,
+        400.9,
+        544.0,
+        411.9
+      ],
+      "label": "e. Do you finish what you start? (For example, a conversation, chores, reading, watching a movie.) — No",
+      "need": "required"
+    },
+    {
+      "key": "p9-24",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        471.6,
+        601.8,
+        482.6,
+        612.8
+      ],
+      "label": "i. Have you ever been fired or laid off from a job because of problems getting along with other people? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p9-25",
+      "page": 9,
+      "kind": "check",
+      "rect": [
+        528.5,
+        601.8,
+        539.5,
+        612.8
+      ],
+      "label": "i. Have you ever been fired or laid off from a job because of problems getting along with other people? — N °",
+      "need": "required"
+    },
+    {
+      "key": "p9-26",
+      "page": 9,
+      "kind": "text",
+      "rect": [
+        340.9,
+        318.3,
+        567.7,
+        331.3
+      ],
+      "label": "c. How far can you walk before needing to stop and rest?",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p9-27",
+      "page": 9,
+      "kind": "text",
+      "rect": [
+        257.5,
+        377.6,
+        566.1,
+        390.6
+      ],
+      "label": "d. For how long can you pay attention?",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p9-20-28",
+      "page": 9,
+      "kind": "text",
+      "rect": [
+        69.3,
+        230.3,
+        570.0,
+        287.4
+      ],
+      "label": "Please explain how your illnesses, injuries, or conditions affect each of the items you checked. (For example, you can only lift [how many pounds], or you can only walk [how far])",
+      "need": "required",
+      "lines": 4
+    },
+    {
+      "key": "p9-29",
+      "page": 9,
+      "kind": "text",
+      "rect": [
+        66.0,
+        347.3,
+        570.0,
+        374.7
+      ],
+      "label": "If you have to rest, how long before you can resume walking?",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p9-30",
+      "page": 9,
+      "kind": "text",
+      "rect": [
+        54.0,
+        438.7,
+        570.0,
+        468.7
+      ],
+      "label": "f. How well do you follow written instructions? (For example, a recipe.)",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p9-31",
+      "page": 9,
+      "kind": "text",
+      "rect": [
+        58.3,
+        486.7,
+        570.0,
+        535.0
+      ],
+      "label": "g. How well do you follow spoken instructions?",
+      "need": "required",
+      "lines": 4
+    },
+    {
+      "key": "p9-32",
+      "page": 9,
+      "kind": "text",
+      "rect": [
+        58.7,
+        560.3,
+        570.0,
+        595.3
+      ],
+      "label": "h. How well do you get along with authority figures? (For example, police, bosses, landlords or teachers.)",
+      "need": "required",
+      "lines": 2
+    },
+    {
+      "key": "p9-33",
+      "page": 9,
+      "kind": "text",
+      "rect": [
+        70.0,
+        639.0,
+        570.0,
+        714.0
+      ],
+      "label": "If \"YES,\" please explain.",
+      "need": "conditional",
+      "lines": 6
+    },
+    {
+      "key": "p10-1",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        468.3,
+        141.6,
+        479.3,
+        152.6
+      ],
+      "label": "k. How well do you handle changes in routine? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p10-2",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        524.7,
+        141.6,
+        535.7,
+        152.6
+      ],
+      "label": "k. How well do you handle changes in routine? — No",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-3",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        66.2,
+        403.0,
+        77.1,
+        414.0
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Crutches",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-4",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        191.6,
+        403.0,
+        202.6,
+        414.0
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Cane",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-5",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        318.2,
+        403.0,
+        329.2,
+        414.0
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Hearing Aid",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-6",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        66.2,
+        418.7,
+        77.1,
+        429.6
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Walker",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-7",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        191.6,
+        418.7,
+        202.6,
+        429.6
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Brace/Splint",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-8",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        318.2,
+        418.7,
+        329.2,
+        429.6
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Glasses/Contact Lenses",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-9",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        66.2,
+        435.1,
+        77.1,
+        446.1
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Wheelchair",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-10",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        191.6,
+        435.1,
+        202.6,
+        446.1
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Artificial Limb",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-11",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        318.2,
+        434.9,
+        329.2,
+        445.9
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Artificial Voice Box",
+      "need": "required"
+    },
+    {
+      "key": "p10-21-12",
+      "page": 10,
+      "kind": "check",
+      "rect": [
+        66.2,
+        452.1,
+        76.2,
+        462.1
+      ],
+      "label": "21. Do you use any of the following? (Check all that apply.) — Other (Explain)",
+      "need": "required"
+    },
+    {
+      "key": "p10-13",
+      "page": 10,
+      "kind": "text",
+      "rect": [
+        55.9,
+        124.8,
+        567.7,
+        137.8
+      ],
+      "label": "",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p10-21-14",
+      "page": 10,
+      "kind": "text",
+      "rect": [
+        153.4,
+        451.0,
+        559.6,
+        464.0
+      ],
+      "label": "Other (Explain)",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p10-15",
+      "page": 10,
+      "kind": "text",
+      "rect": [
+        53.7,
+        83.0,
+        570.0,
+        101.1
+      ],
+      "label": "j. How well do you handle stress?",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p10-16",
+      "page": 10,
+      "kind": "text",
+      "rect": [
+        70.0,
+        175.3,
+        570.0,
+        376.4
+      ],
+      "label": "If \"YES,\" please explain.",
+      "need": "conditional",
+      "lines": 16
+    },
+    {
+      "key": "p10-21-17",
+      "page": 10,
+      "kind": "text",
+      "rect": [
+        69.3,
+        484.7,
+        570.0,
+        528.7
+      ],
+      "label": "Which of these were prescribed by a doctor?",
+      "need": "required",
+      "lines": 3
+    },
+    {
+      "key": "p10-21-18",
+      "page": 10,
+      "kind": "text",
+      "rect": [
+        69.3,
+        542.3,
+        570.0,
+        586.3
+      ],
+      "label": "When was it prescribed?",
+      "need": "required",
+      "lines": 3
+    },
+    {
+      "key": "p10-21-19",
+      "page": 10,
+      "kind": "text",
+      "rect": [
+        69.3,
+        600.0,
+        570.0,
+        728.5
+      ],
+      "label": "When do you need to use these aids?",
+      "need": "required",
+      "lines": 10
+    },
+    {
+      "key": "p11-22-1",
+      "page": 11,
+      "kind": "check",
+      "rect": [
+        468.3,
+        70.9,
+        479.3,
+        81.8
+      ],
+      "label": "22. Do you currently take any medicines for your illnesses, injuries, or conditions? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p11-22-2",
+      "page": 11,
+      "kind": "check",
+      "rect": [
+        524.7,
+        70.9,
+        535.7,
+        81.8
+      ],
+      "label": "22. Do you currently take any medicines for your illnesses, injuries, or conditions? — No",
+      "need": "required"
+    },
+    {
+      "key": "p11-22-3",
+      "page": 11,
+      "kind": "check",
+      "rect": [
+        468.3,
+        87.3,
+        479.3,
+        98.3
+      ],
+      "label": "22. Do you currently take any medicines for your illnesses, injuries, or conditions? — Yes",
+      "need": "required"
+    },
+    {
+      "key": "p11-22-4",
+      "page": 11,
+      "kind": "check",
+      "rect": [
+        524.7,
+        87.3,
+        535.7,
+        98.3
+      ],
+      "label": "22. Do you currently take any medicines for your illnesses, injuries, or conditions? — No",
+      "need": "required"
+    },
+    {
+      "key": "p11-22-5",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        55.3,
+        171.9,
+        287.2,
+        184.9
+      ],
+      "label": "NAME OF MEDICINE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-6",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        291.2,
+        171.9,
+        559.5,
+        184.9
+      ],
+      "label": "SIDE EFFECTS YOU HAVE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-7",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        55.3,
+        196.4,
+        287.2,
+        209.4
+      ],
+      "label": "NAME OF MEDICINE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-8",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        291.2,
+        196.4,
+        559.5,
+        209.4
+      ],
+      "label": "SIDE EFFECTS YOU HAVE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-9",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        55.3,
+        221.1,
+        287.2,
+        234.1
+      ],
+      "label": "NAME OF MEDICINE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-10",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        291.2,
+        221.1,
+        559.5,
+        234.1
+      ],
+      "label": "SIDE EFFECTS YOU HAVE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-11",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        55.3,
+        245.8,
+        287.2,
+        258.8
+      ],
+      "label": "NAME OF MEDICINE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-12",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        291.2,
+        245.8,
+        559.5,
+        258.8
+      ],
+      "label": "SIDE EFFECTS YOU HAVE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-13",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        55.3,
+        271.2,
+        287.2,
+        284.2
+      ],
+      "label": "NAME OF MEDICINE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-22-14",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        291.2,
+        271.2,
+        559.5,
+        284.2
+      ],
+      "label": "SIDE EFFECTS YOU HAVE",
+      "need": "required",
+      "lines": 1
+    },
+    {
+      "key": "p11-15",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        47.0,
+        355.7,
+        570.0,
+        623.0
+      ],
+      "label": "page.",
+      "need": "required",
+      "lines": 22
+    },
+    {
+      "key": "p11-16",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        415.4,
+        638.3,
+        570.0,
+        656.5
+      ],
+      "label": "Date (MM/DD/YYYY)",
+      "need": "required",
+      "lines": 1,
+      "shared": "today",
+      "format": "date"
+    },
+    {
+      "key": "p11-17",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        44.3,
+        640.0,
+        411.4,
+        656.5
+      ],
+      "label": "Name of person completing this form (Please print)",
+      "need": "required",
+      "lines": 1,
+      "shared": "full_name"
+    },
+    {
+      "key": "p11-18",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        44.0,
+        673.0,
+        363.6,
+        690.3
+      ],
+      "label": "Address (Number and Street)",
+      "need": "required",
+      "lines": 1,
+      "shared": "street"
+    },
+    {
+      "key": "p11-19",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        367.6,
+        673.7,
+        570.0,
+        690.3
+      ],
+      "label": "Email address (optional)",
+      "need": "conditional",
+      "lines": 1,
+      "shared": "email"
+    },
+    {
+      "key": "p11-20",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        44.0,
+        709.3,
+        363.6,
+        728.5
+      ],
+      "label": "City",
+      "need": "required",
+      "lines": 1,
+      "shared": "city"
+    },
+    {
+      "key": "p11-21",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        367.6,
+        705.7,
+        451.8,
+        728.5
+      ],
+      "label": "State",
+      "need": "required",
+      "lines": 1,
+      "shared": "state"
+    },
+    {
+      "key": "p11-22",
+      "page": 11,
+      "kind": "text",
+      "rect": [
+        455.8,
+        705.7,
+        570.0,
+        728.5
+      ],
+      "label": "ZIP Code",
+      "need": "required",
+      "lines": 1,
+      "shared": "zip"
+    }
+  ],
+  "methods": [
+    "page 3: ocr",
+    "page 4: ocr",
+    "page 5: ocr",
+    "page 6: ocr",
+    "page 7: ocr",
+    "page 8: ocr",
+    "page 9: ocr",
+    "page 10: ocr",
+    "page 11: ocr"
+  ],
+  "notes": "Built with flatform.py detect from the copy DDS mails (form pages 1-10 are pages 2-11 of that file; page 2 has no answer spaces). Section A name and SSN are preprinted by DDS. Every space is required except \"If YES\" follow-ups and optional email; unanswered required spaces get \"Don't know\", as SSA instructs, and are listed for review. Name, address, date and phone at the end come from confirmed shared answers. The applicant signs nothing on this form but must review every answer."
+}

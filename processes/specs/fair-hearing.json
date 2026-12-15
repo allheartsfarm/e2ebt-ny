@@ -1,0 +1,269 @@
+{
+ "id": "fair-hearing",
+ "title": "Request a fair hearing after a denial, cut or sanction",
+ "category": "legal",
+ "basis": "public-guidance",
+ "summary": "Ask the NYS Office of Temporary and Disability Assistance for a hearing, keep aid continuing when possible, prepare evidence, attend and make sure the agency complies.",
+ "agencies": [
+  "NYS Office of Temporary and Disability Assistance",
+  "NYC Human Resources Administration"
+ ],
+ "documents": [
+  "The notice",
+  "Proof that supports your side",
+  "Case file (request it before the hearing)"
+ ],
+ "deadlines": [
+  "Usually 60 days from the notice for SNAP and Cash Assistance; check the notice",
+  "Request before the effective date to keep aid continuing"
+ ],
+ "tips": [
+  "Free legal help is available for hearings",
+  "A conference with the agency may fix the problem sooner"
+ ],
+ "related": [
+  "hra-cash-assistance-application",
+  "snap-application",
+  "hra-employment-requirements",
+  "medicaid-plan-coverage"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "otda",
+   "name": "NYS OTDA and the local agency"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "oah",
+   "name": "OTDA Office of Administrative Hearings",
+   "pool": "otda"
+  },
+  {
+   "id": "hu",
+   "name": "Agency hearing unit",
+   "pool": "otda"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYS OTDA fair hearings",
+   "url": "https://otda.ny.gov/hearings/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start:message",
+   "name": "Adverse notice arrives",
+   "to": [
+    "read"
+   ]
+  },
+  {
+   "id": "read",
+   "role": "helper",
+   "type": "task",
+   "name": "Find the hearing deadline on the notice",
+   "to": [
+    "req"
+   ],
+   "note": "Asking before the effective date can keep aid continuing"
+  },
+  {
+   "id": "req",
+   "role": "advocate",
+   "type": "send",
+   "name": "Request a hearing (online, phone, fax or mail)",
+   "to": [
+    "o_st",
+    "wait"
+   ],
+   "route": "hearing"
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Hearing notice with date",
+   "to": [
+    "evid"
+   ]
+  },
+  {
+   "id": "evid",
+   "role": "helper",
+   "type": "task",
+   "name": "Request the case file and gather evidence",
+   "to": [
+    "conf"
+   ]
+  },
+  {
+   "id": "conf",
+   "role": "helper",
+   "type": "xor",
+   "name": "Agency offers to fix it first?",
+   "to": [
+    "settle|Yes",
+    "attend|No"
+   ]
+  },
+  {
+   "id": "settle",
+   "role": "helper",
+   "type": "task",
+   "name": "Get the fix in writing and confirm it on the case",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "attend",
+   "role": "applicant",
+   "type": "task",
+   "name": "Attend the hearing with an advocate",
+   "to": [
+    "o_hold",
+    "dec"
+   ]
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision after hearing",
+   "to": [
+    "won"
+   ]
+  },
+  {
+   "id": "won",
+   "role": "helper",
+   "type": "xor",
+   "name": "Won?",
+   "to": [
+    "comply|Yes",
+    "more|No"
+   ]
+  },
+  {
+   "id": "comply",
+   "role": "advocate",
+   "type": "task",
+   "name": "Check compliance; report if not done",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "more",
+   "role": "advocate",
+   "type": "task",
+   "name": "Ask a legal service about next options",
+   "to": [
+    "end3"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Resolved before hearing"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Decision carried out"
+  },
+  {
+   "id": "end3",
+   "role": "helper",
+   "type": "end",
+   "name": "Referred for legal options"
+  },
+  {
+   "id": "o_st",
+   "role": "oah",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "o_sched"
+   ]
+  },
+  {
+   "id": "o_sched",
+   "role": "oah",
+   "type": "send",
+   "name": "Schedule and send hearing notice",
+   "to": [
+    "wait",
+    "hu_conf"
+   ]
+  },
+  {
+   "id": "hu_conf",
+   "role": "hu",
+   "type": "task",
+   "name": "Review case; may offer to fix it",
+   "to": [
+    "o_hold"
+   ]
+  },
+  {
+   "id": "o_hold",
+   "role": "oah",
+   "type": "task",
+   "name": "Hold hearing",
+   "to": [
+    "o_dec"
+   ]
+  },
+  {
+   "id": "o_dec",
+   "role": "oah",
+   "type": "send",
+   "name": "Issue decision",
+   "to": [
+    "dec",
+    "hu_comply"
+   ]
+  },
+  {
+   "id": "hu_comply",
+   "role": "hu",
+   "type": "task",
+   "name": "Carry out the decision",
+   "to": [
+    "o_end"
+   ]
+  },
+  {
+   "id": "o_end",
+   "role": "hu",
+   "type": "end",
+   "name": "Closed"
+  }
+ ]
+}

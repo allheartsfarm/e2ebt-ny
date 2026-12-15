@@ -1,0 +1,143 @@
+{
+ "id": "fair-fares",
+ "title": "Get half-price subway and bus fares (Fair Fares)",
+ "category": "transport",
+ "basis": "public-guidance",
+ "summary": "Apply for Fair Fares NYC if income is under the limit, link the card, and renew before the end date.",
+ "related": [
+  "reduced-fare-metrocard"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "ff",
+   "name": "Fair Fares NYC"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "fs",
+   "name": "Fair Fares staff",
+   "pool": "ff"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Fair Fares NYC",
+   "url": "https://www.nyc.gov/site/fairfares/index.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need cheaper transit",
+   "to": [
+    "elig"
+   ]
+  },
+  {
+   "id": "elig",
+   "role": "helper",
+   "type": "task",
+   "name": "Check the income limit",
+   "to": [
+    "app"
+   ],
+   "route": "fair-fares"
+  },
+  {
+   "id": "app",
+   "role": "helper",
+   "type": "send",
+   "name": "Apply online",
+   "to": [
+    "f_st",
+    "d"
+   ]
+  },
+  {
+   "id": "d",
+   "role": "helper",
+   "type": "catch",
+   "name": "Approval",
+   "to": [
+    "link"
+   ]
+  },
+  {
+   "id": "link",
+   "role": "applicant",
+   "type": "task",
+   "name": "Link the card",
+   "to": [
+    "renew"
+   ],
+   "route": "ff-link"
+  },
+  {
+   "id": "renew",
+   "role": "helper",
+   "type": "task",
+   "name": "Renew before the end date",
+   "to": [
+    "end"
+   ],
+   "route": "ff-renew"
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Half fare active"
+  },
+  {
+   "id": "f_st",
+   "role": "fs",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "f_v"
+   ]
+  },
+  {
+   "id": "f_v",
+   "role": "fs",
+   "type": "task",
+   "name": "Verify income",
+   "to": [
+    "f_d"
+   ]
+  },
+  {
+   "id": "f_d",
+   "role": "fs",
+   "type": "send",
+   "name": "Send decision",
+   "to": [
+    "d",
+    "f_end"
+   ]
+  },
+  {
+   "id": "f_end",
+   "role": "fs",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

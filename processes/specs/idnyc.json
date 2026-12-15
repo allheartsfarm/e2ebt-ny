@@ -1,0 +1,135 @@
+{
+ "id": "idnyc",
+ "title": "Get an IDNYC card",
+ "category": "id-documents",
+ "basis": "public-guidance",
+ "summary": "Book an appointment, bring proof of identity and residency (points system) and get the free city ID by mail.",
+ "tips": [
+  "A shelter or social service letter can count as proof of residency"
+ ],
+ "related": [
+  "replace-id-documents"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "id",
+   "name": "IDNYC"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "is",
+   "name": "Enrollment center",
+   "pool": "id"
+  }
+ ],
+ "sources": [
+  {
+   "title": "IDNYC",
+   "url": "https://www.nyc.gov/site/idnyc/index.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need a photo ID",
+   "to": [
+    "appt"
+   ]
+  },
+  {
+   "id": "appt",
+   "role": "helper",
+   "type": "task",
+   "name": "Book an appointment",
+   "to": [
+    "docs"
+   ],
+   "route": "idnyc"
+  },
+  {
+   "id": "docs",
+   "role": "helper",
+   "type": "task",
+   "name": "Gather proof of identity and residency",
+   "to": [
+    "go"
+   ]
+  },
+  {
+   "id": "go",
+   "role": "applicant",
+   "type": "task",
+   "name": "Go to the appointment with a support person",
+   "to": [
+    "i_st",
+    "card"
+   ]
+  },
+  {
+   "id": "card",
+   "role": "helper",
+   "type": "catch",
+   "name": "Card by mail",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "ID received"
+  },
+  {
+   "id": "i_st",
+   "role": "is",
+   "type": "start:message",
+   "name": "Applicant arrives",
+   "to": [
+    "i_v"
+   ]
+  },
+  {
+   "id": "i_v",
+   "role": "is",
+   "type": "task",
+   "name": "Verify documents; take photo",
+   "to": [
+    "i_m"
+   ]
+  },
+  {
+   "id": "i_m",
+   "role": "is",
+   "type": "send",
+   "name": "Mail card",
+   "to": [
+    "card",
+    "i_end"
+   ]
+  },
+  {
+   "id": "i_end",
+   "role": "is",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

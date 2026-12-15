@@ -1,0 +1,22 @@
+{
+  "id": "ssa-3373-bk",
+  "title": "SSA-3373-BK Function Report - Adult",
+  "issuer": "Social Security Administration",
+  "source": "https://www.ssa.gov/forms/ssa-3373-bk.pdf",
+  "blank": {
+    "sha256": null,
+    "pages": null,
+    "fillable": true
+  },
+  "reviewed": true,
+  "expect": [
+    "full_name",
+    "ssn"
+  ],
+  "fields": [],
+  "custom": {},
+  "manual": [],
+  "unmapped": [],
+  "prefilledInBlank": [],
+  "notes": "Only the name and SSN boxes are filled. The report is about daily life in the claimant's own words, so it is a guided interview, not an auto-fill. Scanned copies from a law firm have no boxes; use forms.py discover for those. Download the current edition from the source URL and fill with --new-edition-ok; the boxes are matched by label and must be checked."
+}

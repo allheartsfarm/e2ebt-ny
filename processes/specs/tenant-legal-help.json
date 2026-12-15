@@ -1,0 +1,195 @@
+{
+ "id": "tenant-legal-help",
+ "title": "Get a free lawyer for eviction or landlord problems",
+ "category": "legal",
+ "basis": "public-guidance",
+ "summary": "When court papers arrive, note the court date, call the tenant helpline (311), get connected to a legal services provider and go to court with the lawyer.",
+ "deadlines": [
+  "The court date on the papers; never miss it"
+ ],
+ "related": [
+  "homebase-prevention",
+  "one-shot-deal"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "ll",
+   "name": "Landlord"
+  },
+  {
+   "id": "legal",
+   "name": "Legal services provider"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "lo",
+   "name": "Landlord",
+   "pool": "ll"
+  },
+  {
+   "id": "lw",
+   "name": "Tenant lawyer",
+   "pool": "legal"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC tenant legal services",
+   "url": "https://www.nyc.gov/site/hra/help/legal-services-for-tenants.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start:message",
+   "name": "Court papers or eviction notice",
+   "to": [
+    "call"
+   ]
+  },
+  {
+   "id": "call",
+   "role": "helper",
+   "type": "task",
+   "name": "Note the court date; call the tenant helpline",
+   "to": [
+    "ref"
+   ],
+   "route": "service-dir711",
+   "note": "NYC gives eligible tenants a right to counsel in eviction cases"
+  },
+  {
+   "id": "ref",
+   "role": "advocate",
+   "type": "send",
+   "name": "Get connected to a legal services provider",
+   "to": [
+    "g_st",
+    "meet"
+   ]
+  },
+  {
+   "id": "meet",
+   "role": "applicant",
+   "type": "task",
+   "name": "Meet the lawyer; bring papers",
+   "to": [
+    "court"
+   ]
+  },
+  {
+   "id": "court",
+   "role": "applicant",
+   "type": "task",
+   "name": "Go to court with the lawyer",
+   "to": [
+    "g_rep",
+    "out"
+   ]
+  },
+  {
+   "id": "out",
+   "role": "helper",
+   "type": "catch",
+   "name": "Outcome",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Case resolved"
+  },
+  {
+   "id": "l_st",
+   "role": "lo",
+   "type": "start",
+   "name": "Landlord starts a case",
+   "to": [
+    "l_srv"
+   ]
+  },
+  {
+   "id": "l_srv",
+   "role": "lo",
+   "type": "send",
+   "name": "Serve papers",
+   "to": [
+    "st",
+    "l_end"
+   ]
+  },
+  {
+   "id": "l_end",
+   "role": "lo",
+   "type": "end",
+   "name": "Served"
+  },
+  {
+   "id": "g_st",
+   "role": "lw",
+   "type": "start:message",
+   "name": "Referral received",
+   "to": [
+    "g_int"
+   ]
+  },
+  {
+   "id": "g_int",
+   "role": "lw",
+   "type": "task",
+   "name": "Intake and eligibility",
+   "to": [
+    "g_rep"
+   ]
+  },
+  {
+   "id": "g_rep",
+   "role": "lw",
+   "type": "task",
+   "name": "Represent in court",
+   "to": [
+    "g_o"
+   ]
+  },
+  {
+   "id": "g_o",
+   "role": "lw",
+   "type": "send",
+   "name": "Report outcome",
+   "to": [
+    "out",
+    "g_end"
+   ]
+  },
+  {
+   "id": "g_end",
+   "role": "lw",
+   "type": "end",
+   "name": "Closed"
+  }
+ ]
+}

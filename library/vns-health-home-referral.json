@@ -1,0 +1,265 @@
+{
+  "id": "vns-health-home-referral",
+  "title": "VNS Health Home referral sheet (rev 01.2024)",
+  "issuer": "VNS Health",
+  "source": "Blank referral form from VNS Health Home intake (ask VNS for it)",
+  "blank": {
+    "sha256": null,
+    "pages": 5,
+    "fillable": true
+  },
+  "reviewed": true,
+  "fields": [
+    {
+      "page": 4,
+      "widget": "Patient Name",
+      "key": "full_name"
+    },
+    {
+      "page": 4,
+      "widget": "Patient Date of Birth",
+      "key": "dob",
+      "format": "date"
+    },
+    {
+      "page": 4,
+      "widget": "Patient Address",
+      "key": "address"
+    },
+    {
+      "page": 4,
+      "widget": "Telephone numbers",
+      "key": "phone"
+    }
+  ],
+  "custom": {},
+  "manual": [
+    {
+      "name": "Diagnosis",
+      "label": "Diagnosis",
+      "type": "Text",
+      "page": 4,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Referrer Program",
+      "label": "Referrer Program",
+      "type": "Text",
+      "page": 4,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Referrer Name",
+      "label": "Referrer Name",
+      "type": "Text",
+      "page": 4,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Referrer Contact Information Phone and Email",
+      "label": "Referrer Contact Information (Phone and Email",
+      "type": "Text",
+      "page": 4,
+      "reason": "protected: signer, initials, provider or agency section"
+    }
+  ],
+  "unmapped": [
+    {
+      "page": 4,
+      "name": "Other Insurance Information eg Medicare",
+      "label": "Other Insurance Information (e.g. Medicare",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Other specify",
+      "label": "Other -specify",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box1",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box2",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box3",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box4",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box5",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box6",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box7",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box8",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box9",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box10",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box13",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box14",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box15",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box16",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box17",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box18",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box19",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box20",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box21",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box22",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box23",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box24",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box25",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box26",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 4,
+      "name": "Check Box27",
+      "label": "",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    }
+  ],
+  "prefilledInBlank": [],
+  "notes": "No clean blank has been checked yet. Ask VNS for a blank, then fill with --new-edition-ok. Page 4 has the referral boxes; diagnosis and referrer boxes stay for the referrer.",
+  "expect": [
+    "full_name",
+    "dob",
+    "address",
+    "phone"
+  ]
+}

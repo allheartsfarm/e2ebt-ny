@@ -1,0 +1,8 @@
+{
+"notice-intake":["Snapshot unread flags and issue dates","Match case and deduplicate notice","Read permitted PDF or flag index only","Check page count, missing pages and dates","Extract obligations with page references","Review private context and queue follow-up"],
+"reconcile":["List required proofs and deadlines","Compare uploads for same filing","Compare Case Record and other receipts","Separate unverified from pending review","Resolve mismatches with worker","Track acceptance or corrected proof"],
+"worker":["Identify authorized worker","Draft request without attachments","Verify secure channel and consent","Check program and center","Confirm specific files before sending","Request receipt and follow-up"],
+"fax":["Read notice and assigned center","Verify official program fax","Check case labels and page totals","Owner approves destination and packet","Obtain successful transmission report","Check indexing and acceptance"],
+"delivery":["Check case and reuse options","Check live program upload support","If unavailable select verified alternative","Review exact destination and files","Authorize transfer separately","Track receipt and indexing"],
+"storage":["Confirm emergency reason and dates","Verify amount, cutoff and location","Check dimensions and inventory","Confirm vendor and exception rules","Check pending case or grant path","Track HRA decision and auction hold separately"]
+}

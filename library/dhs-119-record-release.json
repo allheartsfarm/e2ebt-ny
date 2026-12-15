@@ -1,0 +1,114 @@
+{
+  "id": "dhs-119-record-release",
+  "title": "DHS-119 (E) Record Release Authorization Form (shelter history letter or case records)",
+  "issuer": "NYC Department of Homeless Services",
+  "source": "Blank DHS-119 from DHS Records Access (edition 09/29/2022)",
+  "blank": {
+    "sha256": "849657804b6b49d7ef61a6273034a67e9d7329e05bc40856583a5e31a05e8631",
+    "pages": 2,
+    "fillable": true
+  },
+  "reviewed": true,
+  "fields": [
+    {
+      "page": 1,
+      "widget": "Shelter History Letter",
+      "key": "dhs_records_request",
+      "kind": "check",
+      "when": "shelter history letter"
+    },
+    {
+      "page": 1,
+      "widget": "Copy of my Case Records",
+      "key": "dhs_records_request",
+      "kind": "check",
+      "when": "case records"
+    },
+    {
+      "page": 1,
+      "widget": "Name",
+      "key": "full_name"
+    },
+    {
+      "page": 1,
+      "widget": "Date of Birth",
+      "key": "dob",
+      "format": "date"
+    },
+    {
+      "page": 1,
+      "widget": "SSN",
+      "key": "ssn"
+    },
+    {
+      "page": 1,
+      "widget": "CARES ID",
+      "key": "dhs_cares_id"
+    },
+    {
+      "page": 2,
+      "widget": "Mail  or",
+      "key": "dhs_records_delivery",
+      "kind": "check",
+      "when": "mail"
+    },
+    {
+      "page": 2,
+      "widget": "Email  my records to me at the address listed below",
+      "key": "dhs_records_delivery",
+      "kind": "check",
+      "when": "email"
+    },
+    {
+      "page": 2,
+      "widget": "1",
+      "key": "dhs_records_send_to"
+    }
+  ],
+  "custom": {
+    "dhs_records_request": "Which records do you want: \"shelter history letter\" (proves time in shelter, used for supportive housing and CityFHEPS) or \"case records\"?",
+    "dhs_records_delivery": "Should DHS send the records by \"mail\" or \"email\"?",
+    "dhs_records_send_to": "The one-line mailing address or email address DHS should send them to"
+  },
+  "manual": [
+    {
+      "page": 1,
+      "name": "maintains under my name to myself or my representative from",
+      "reason": "representative's name: the applicant decides"
+    },
+    {
+      "page": 1,
+      "name": "I do not consent to the release of: four check boxes",
+      "reason": "consent choices about medical, HIV, substance use and domestic violence information: the applicant decides"
+    },
+    {
+      "page": 2,
+      "name": "Client Signature",
+      "reason": "signature"
+    },
+    {
+      "page": 2,
+      "name": "Date",
+      "reason": "date signed"
+    },
+    {
+      "page": 2,
+      "name": "Print name / Signature / Date_2",
+      "reason": "DHS or provider witness, or a notary"
+    }
+  ],
+  "unmapped": [
+    {
+      "page": 2,
+      "name": "2",
+      "reason": "second address line, only if the address does not fit on line 1"
+    },
+    {
+      "page": 2,
+      "name": "3",
+      "reason": "third address line"
+    }
+  ],
+  "prefilledInBlank": [],
+  "notes": "Fills the request type, name, birth date, CARES ID, delivery choice and where to send the records. SSN only with --allow ssn or --ask ssn. The consent check boxes, signature and witness or notary section stay for the applicant: DHS will not release records unless the signature is notarized or witnessed by shelter or DHS staff. Return by mail, email or fax as printed on page 2."
+}

@@ -1,0 +1,218 @@
+{
+ "id": "retirement-account-cash-out",
+ "title": "Find and cash out an old retirement account",
+ "category": "money",
+ "basis": "case-observed",
+ "summary": "Find old 401(k) plans, get balances and forms from the recordkeeper, check the effect on benefits and taxes, and submit a distribution request.",
+ "agencies": [
+  "401(k) recordkeepers",
+  "Former employers"
+ ],
+ "tips": [
+  "Early withdrawals can carry a tax penalty; disability can be an exception",
+  "Resources can affect SSI and Cash Assistance"
+ ],
+ "related": [
+  "free-tax-prep",
+  "hra-cash-assistance-application"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "rk",
+   "name": "Plan recordkeeper"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "rr",
+   "name": "Recordkeeper service",
+   "pool": "rk"
+  }
+ ],
+ "sources": [
+  {
+   "title": "US DOL Retirement Savings Lost and Found",
+   "url": "https://lostandfound.ebsa.dol.gov/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Possible old retirement money",
+   "to": [
+    "find"
+   ]
+  },
+  {
+   "id": "find",
+   "role": "helper",
+   "type": "task",
+   "name": "List past employers and find plan recordkeepers",
+   "to": [
+    "contact"
+   ],
+   "note": "Old W-2s and pay stubs, and the US Department of Labor retirement savings lost and found, help"
+  },
+  {
+   "id": "contact",
+   "role": "advocate",
+   "type": "send",
+   "name": "Ask for balance, vesting and distribution forms",
+   "to": [
+    "r_st",
+    "info"
+   ]
+  },
+  {
+   "id": "info",
+   "role": "helper",
+   "type": "catch",
+   "name": "Balance and forms",
+   "to": [
+    "impact"
+   ]
+  },
+  {
+   "id": "impact",
+   "role": "advocate",
+   "type": "task",
+   "name": "Check effect on benefits and taxes first",
+   "to": [
+    "go"
+   ]
+  },
+  {
+   "id": "go",
+   "role": "helper",
+   "type": "xor",
+   "name": "Cash out now?",
+   "to": [
+    "form|Yes",
+    "keep|No or later"
+   ]
+  },
+  {
+   "id": "keep",
+   "role": "helper",
+   "type": "end",
+   "name": "Kept for later"
+  },
+  {
+   "id": "form",
+   "role": "helper",
+   "type": "task",
+   "name": "Prefill the form; choose tax withholding",
+   "to": [
+    "sign"
+   ]
+  },
+  {
+   "id": "sign",
+   "role": "applicant",
+   "type": "task",
+   "name": "Sign (some plans need a verified signature)",
+   "to": [
+    "send"
+   ]
+  },
+  {
+   "id": "send",
+   "role": "advocate",
+   "type": "send",
+   "name": "Submit the distribution request",
+   "to": [
+    "r_proc",
+    "paid"
+   ]
+  },
+  {
+   "id": "paid",
+   "role": "helper",
+   "type": "catch",
+   "name": "Payment and tax form",
+   "to": [
+    "report"
+   ]
+  },
+  {
+   "id": "report",
+   "role": "advocate",
+   "type": "task",
+   "name": "Report the money to benefits agencies as required",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Cashed out"
+  },
+  {
+   "id": "r_st",
+   "role": "rr",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "r_info"
+   ]
+  },
+  {
+   "id": "r_info",
+   "role": "rr",
+   "type": "send",
+   "name": "Send balance and forms",
+   "to": [
+    "info",
+    "r_proc"
+   ]
+  },
+  {
+   "id": "r_proc",
+   "role": "rr",
+   "type": "receive",
+   "name": "Receive distribution request",
+   "to": [
+    "r_pay"
+   ]
+  },
+  {
+   "id": "r_pay",
+   "role": "rr",
+   "type": "send",
+   "name": "Pay and issue a 1099-R",
+   "to": [
+    "paid",
+    "r_end"
+   ]
+  },
+  {
+   "id": "r_end",
+   "role": "rr",
+   "type": "end",
+   "name": "Paid"
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "id": "snap-application",
+ "title": "Apply for SNAP and respond to a denial",
+ "category": "food",
+ "basis": "case-observed",
+ "summary": "Apply for SNAP, get an expedited decision, take the interview and, after a denial, have a navigator review it before reapplying or asking for a hearing.",
+ "agencies": [
+  "NYC Human Resources Administration",
+  "SNAP navigator and anti-hunger organizations"
+ ],
+ "documents": [
+  "Photo ID",
+  "Proof of income or no income",
+  "Rent and utility costs"
+ ],
+ "deadlines": [
+  "Hearing requests have a deadline printed on the denial notice"
+ ],
+ "tips": [
+  "Repeated denials for a missed interview are fixable: ask for a set interview time",
+  "Ask the navigator which organizations near you help in person"
+ ],
+ "related": [
+  "hra-cash-assistance-application",
+  "fair-hearing",
+  "food-pantry-emergency-food",
+  "hra-document-request"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hra",
+   "name": "NYC HRA SNAP"
+  },
+  {
+   "id": "nav",
+   "name": "SNAP navigator organization"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "sn",
+   "name": "SNAP worker",
+   "pool": "hra"
+  },
+  {
+   "id": "nv",
+   "name": "Navigator",
+   "pool": "nav"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC HRA SNAP",
+   "url": "https://www.nyc.gov/site/hra/help/snap-benefits-food-program.page"
+  },
+  {
+   "title": "ACCESS HRA",
+   "url": "https://a069-access.nyc.gov/accesshra/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need food help",
+   "to": [
+    "check"
+   ]
+  },
+  {
+   "id": "check",
+   "role": "helper",
+   "type": "task",
+   "name": "Check for an open Cash Assistance or SNAP case",
+   "to": [
+    "open"
+   ],
+   "route": "snap",
+   "note": "A pending Cash Assistance application already decides SNAP"
+  },
+  {
+   "id": "open",
+   "role": "helper",
+   "type": "xor",
+   "name": "Cash case pending?",
+   "to": [
+    "track|Yes",
+    "apply|No"
+   ]
+  },
+  {
+   "id": "track",
+   "role": "advocate",
+   "type": "call",
+   "name": "Follow the cash case instead",
+   "to": [
+    "end1"
+   ],
+   "process": "hra-cash-assistance-application"
+  },
+  {
+   "id": "apply",
+   "role": "advocate",
+   "type": "send",
+   "name": "Apply online, in the app or on paper",
+   "to": [
+    "sn_st",
+    "exp_wait"
+   ],
+   "portal": "accesshra"
+  },
+  {
+   "id": "exp_wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Expedited SNAP notice",
+   "to": [
+    "interview"
+   ],
+   "note": "A denial of expedited service alone does not decide regular SNAP"
+  },
+  {
+   "id": "interview",
+   "role": "applicant",
+   "type": "task",
+   "name": "SNAP phone interview",
+   "to": [
+    "sn_int",
+    "docs"
+   ],
+   "route": "snap-interview"
+  },
+  {
+   "id": "docs",
+   "role": "advocate",
+   "type": "call",
+   "name": "Send requested proof",
+   "to": [
+    "dec"
+   ],
+   "process": "hra-document-request"
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision notice",
+   "to": [
+    "res"
+   ]
+  },
+  {
+   "id": "res",
+   "role": "helper",
+   "type": "xor",
+   "name": "Result?",
+   "to": [
+    "ok|Approved",
+    "nav|Denied"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "task",
+   "name": "Check EBT card and recertification date",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "nav",
+   "role": "advocate",
+   "type": "task",
+   "name": "Ask a navigator to review the denial",
+   "to": [
+    "nv_st",
+    "nav_wait"
+   ],
+   "note": "Navigators may need a signed consent; some help only with SNAP-only cases"
+  },
+  {
+   "id": "nav_wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Navigator advice",
+   "to": [
+    "choose"
+   ]
+  },
+  {
+   "id": "choose",
+   "role": "helper",
+   "type": "xor",
+   "name": "Denial wrong or fixable?",
+   "to": [
+    "hear|Wrong",
+    "reapply|Fixable"
+   ]
+  },
+  {
+   "id": "hear",
+   "role": "advocate",
+   "type": "call",
+   "name": "Request a fair hearing",
+   "to": [
+    "end3"
+   ],
+   "process": "fair-hearing"
+  },
+  {
+   "id": "reapply",
+   "role": "helper",
+   "type": "task",
+   "name": "Fix the cause (missed interview, proof) and reapply",
+   "to": [
+    "apply"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Tracked with cash case"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "SNAP active"
+  },
+  {
+   "id": "end3",
+   "role": "helper",
+   "type": "end",
+   "name": "Hearing requested"
+  },
+  {
+   "id": "sn_st",
+   "role": "sn",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "sn_exp"
+   ]
+  },
+  {
+   "id": "sn_exp",
+   "role": "sn",
+   "type": "task",
+   "name": "Screen for expedited SNAP",
+   "to": [
+    "sn_expn"
+   ]
+  },
+  {
+   "id": "sn_expn",
+   "role": "sn",
+   "type": "send",
+   "name": "Send expedited decision",
+   "to": [
+    "exp_wait",
+    "sn_int"
+   ]
+  },
+  {
+   "id": "sn_int",
+   "role": "sn",
+   "type": "task",
+   "name": "Interview",
+   "to": [
+    "sn_dec"
+   ]
+  },
+  {
+   "id": "sn_dec",
+   "role": "sn",
+   "type": "send",
+   "name": "Send decision",
+   "to": [
+    "dec",
+    "sn_end"
+   ]
+  },
+  {
+   "id": "sn_end",
+   "role": "sn",
+   "type": "end",
+   "name": "Decided"
+  },
+  {
+   "id": "nv_st",
+   "role": "nv",
+   "type": "start:message",
+   "name": "Consent and denial received",
+   "to": [
+    "nv_rev"
+   ]
+  },
+  {
+   "id": "nv_rev",
+   "role": "nv",
+   "type": "task",
+   "name": "Review the case and denial reason",
+   "to": [
+    "nv_adv"
+   ]
+  },
+  {
+   "id": "nv_adv",
+   "role": "nv",
+   "type": "send",
+   "name": "Advise next step",
+   "to": [
+    "nav_wait",
+    "nv_end"
+   ]
+  },
+  {
+   "id": "nv_end",
+   "role": "nv",
+   "type": "end",
+   "name": "Advised"
+  }
+ ]
+}

@@ -1,0 +1,289 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_storage_fee_grant" targetNamespace="urn:e2ebt:processes" exporter="e2ebt processes.py" exporterVersion="1">
+  <bpmn:collaboration id="Collab">
+    <bpmn:documentation>People with an open or pending Cash Assistance case can ask HRA for a special grant to pay storage fees, including arrears before an auction. Send the storage bill and lien or auction notice with the request.</bpmn:documentation>
+    <bpmn:participant id="Pool_side" name="Applicant side" processRef="Process_side" />
+    <bpmn:participant id="Pool_hra" name="NYC HRA" processRef="Process_hra" />
+    <bpmn:messageFlow id="Msg_1" sourceRef="req" targetRef="w_st" />
+    <bpmn:messageFlow id="Msg_2" sourceRef="w_n" targetRef="dec" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_side" name="Applicant side" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_side">
+      <bpmn:lane id="Lane_applicant" name="Applicant" />
+      <bpmn:lane id="Lane_helper" name="Helper (AI assistant or trusted person)">
+        <bpmn:flowNodeRef>st</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ca</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>docs</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dec</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_advocate" name="Advocate or case manager">
+        <bpmn:flowNodeRef>apply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>req</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>fh</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="st" name="Belongings in storage at risk">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="ca" name="Cash Assistance open or pending?">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="apply" name="Apply for Cash Assistance" calledElement="Process_hra-cash-assistance-application">
+      <bpmn:documentation>Process: processes/bpmn/hra-cash-assistance-application.bpmn</bpmn:documentation>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="docs" name="Collect the bill, contract and any auction notice">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="hold" name="Ask the storage company for an auction hold">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="req" name="Request the storage special grant with documents">
+      <bpmn:documentation>HRA route: node run.mjs route storage</bpmn:documentation>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="dec" name="Decision notice">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="dec_def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="ok" name="Approved?">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="fh" name="Request a fair hearing" calledElement="Process_fair-hearing">
+      <bpmn:documentation>Process: processes/bpmn/fair-hearing.bpmn</bpmn:documentation>
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="end" name="Storage paid or appealed">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="st" targetRef="ca" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="ca" targetRef="docs" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="ca" targetRef="apply" name="No" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="apply" targetRef="docs" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="docs" targetRef="hold" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="hold" targetRef="req" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="req" targetRef="dec" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="dec" targetRef="ok" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="ok" targetRef="end" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="ok" targetRef="fh" name="No" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="fh" targetRef="end" />
+  </bpmn:process>
+  <bpmn:process id="Process_hra" name="NYC HRA" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_hra">
+      <bpmn:lane id="Lane_w" name="Benefits worker">
+        <bpmn:flowNodeRef>w_st</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>w_r</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>w_n</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>w_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="w_st" name="Request received">
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="w_st_def" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="w_r" name="Review need and documents">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="w_n" name="Mail decision; pay vendor if approved">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="w_end" name="Done">
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="w_st" targetRef="w_r" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="w_r" targetRef="w_n" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="w_n" targetRef="w_end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collab">
+      <bpmndi:BPMNShape id="Pool_side_di" bpmnElement="Pool_side" isHorizontal="true">
+        <dc:Bounds x="90" y="40" width="2375" height="405" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_hra_di" bpmnElement="Pool_hra" isHorizontal="true">
+        <dc:Bounds x="90" y="485" width="2375" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_applicant_di" bpmnElement="Lane_applicant" isHorizontal="true">
+        <dc:Bounds x="120" y="40" width="2345" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_helper_di" bpmnElement="Lane_helper" isHorizontal="true">
+        <dc:Bounds x="120" y="175" width="2345" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_advocate_di" bpmnElement="Lane_advocate" isHorizontal="true">
+        <dc:Bounds x="120" y="310" width="2345" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_w_di" bpmnElement="Lane_w" isHorizontal="true">
+        <dc:Bounds x="120" y="485" width="2345" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st_di" bpmnElement="st">
+        <dc:Bounds x="242" y="224" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="200" y="264" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ca_di" bpmnElement="ca">
+        <dc:Bounds x="410" y="217" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="375" y="271" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="apply_di" bpmnElement="apply">
+        <dc:Bounds x="540" y="337" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="docs_di" bpmnElement="docs">
+        <dc:Bounds x="715" y="202" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hold_di" bpmnElement="hold">
+        <dc:Bounds x="890" y="337" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="req_di" bpmnElement="req">
+        <dc:Bounds x="1065" y="337" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dec_di" bpmnElement="dec">
+        <dc:Bounds x="1817" y="224" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1775" y="264" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ok_di" bpmnElement="ok">
+        <dc:Bounds x="1985" y="217" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1950" y="271" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fh_di" bpmnElement="fh">
+        <dc:Bounds x="2115" y="337" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_di" bpmnElement="end">
+        <dc:Bounds x="2342" y="224" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2300" y="264" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="w_st_di" bpmnElement="w_st">
+        <dc:Bounds x="1292" y="534" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1250" y="574" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="w_r_di" bpmnElement="w_r">
+        <dc:Bounds x="1415" y="512" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="w_n_di" bpmnElement="w_n">
+        <dc:Bounds x="1590" y="512" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="w_end_di" bpmnElement="w_end">
+        <dc:Bounds x="1817" y="534" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1775" y="574" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="278" y="242" />
+        <di:waypoint x="410" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="460" y="242" />
+        <di:waypoint x="715" y="242" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="464" y="226" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="435" y="267" />
+        <di:waypoint x="435" y="377" />
+        <di:waypoint x="540" y="377" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="441" y="361" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="680" y="377" />
+        <di:waypoint x="690" y="377" />
+        <di:waypoint x="690" y="242" />
+        <di:waypoint x="715" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="855" y="242" />
+        <di:waypoint x="865" y="242" />
+        <di:waypoint x="865" y="377" />
+        <di:waypoint x="890" y="377" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="1030" y="377" />
+        <di:waypoint x="1065" y="377" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1205" y="377" />
+        <di:waypoint x="1792" y="377" />
+        <di:waypoint x="1792" y="242" />
+        <di:waypoint x="1817" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1853" y="242" />
+        <di:waypoint x="1985" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="2035" y="242" />
+        <di:waypoint x="2342" y="242" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2039" y="226" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="2010" y="267" />
+        <di:waypoint x="2010" y="377" />
+        <di:waypoint x="2115" y="377" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2016" y="361" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="2255" y="377" />
+        <di:waypoint x="2317" y="377" />
+        <di:waypoint x="2317" y="242" />
+        <di:waypoint x="2342" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1328" y="552" />
+        <di:waypoint x="1415" y="552" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1555" y="552" />
+        <di:waypoint x="1590" y="552" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1730" y="552" />
+        <di:waypoint x="1817" y="552" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_1_di" bpmnElement="Msg_1">
+        <di:waypoint x="1135" y="417" />
+        <di:waypoint x="1135" y="475" />
+        <di:waypoint x="1310" y="475" />
+        <di:waypoint x="1310" y="534" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2">
+        <di:waypoint x="1660" y="512" />
+        <di:waypoint x="1660" y="386" />
+        <di:waypoint x="1835" y="386" />
+        <di:waypoint x="1835" y="260" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

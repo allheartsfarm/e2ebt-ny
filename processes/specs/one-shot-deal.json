@@ -1,0 +1,215 @@
+{
+ "id": "one-shot-deal",
+ "title": "Get emergency help with rent, utilities or moving (One Shot Deal)",
+ "category": "cash",
+ "basis": "public-guidance",
+ "summary": "Apply for a one-time emergency grant for arrears, a utility shutoff, moving costs or storage, showing the cost will be affordable going forward.",
+ "agencies": [
+  "NYC Human Resources Administration"
+ ],
+ "documents": [
+  "Bill, arrears statement, court papers or shutoff notice",
+  "Lease",
+  "Income proof"
+ ],
+ "tips": [
+  "Some grants must be repaid",
+  "Court dates and shutoff dates make it urgent: say so"
+ ],
+ "related": [
+  "homebase-prevention",
+  "heap-energy-assistance",
+  "fair-hearing",
+  "tenant-legal-help"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hra",
+   "name": "NYC HRA"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ew",
+   "name": "Emergency assistance worker",
+   "pool": "hra"
+  }
+ ],
+ "sources": [
+  {
+   "title": "One Shot Deal (ACCESS NYC)",
+   "url": "https://access.nyc.gov/programs/one-shot-deal/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Emergency bill or shutoff",
+   "to": [
+    "which"
+   ]
+  },
+  {
+   "id": "which",
+   "role": "helper",
+   "type": "task",
+   "name": "Check for an open cash case or pending emergency request",
+   "to": [
+    "docs"
+   ],
+   "route": "one-shot"
+  },
+  {
+   "id": "docs",
+   "role": "helper",
+   "type": "task",
+   "name": "Collect the bill, court papers or shutoff notice",
+   "to": [
+    "plan"
+   ]
+  },
+  {
+   "id": "plan",
+   "role": "helper",
+   "type": "task",
+   "name": "Show how future rent or bills will be paid",
+   "to": [
+    "apply"
+   ]
+  },
+  {
+   "id": "apply",
+   "role": "advocate",
+   "type": "send",
+   "name": "Apply on ACCESS HRA or at a center",
+   "to": [
+    "e_st",
+    "inter"
+   ],
+   "portal": "accesshra"
+  },
+  {
+   "id": "inter",
+   "role": "applicant",
+   "type": "task",
+   "name": "Interview",
+   "to": [
+    "e_rev",
+    "wait"
+   ]
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Approved?",
+   "to": [
+    "pay|Yes",
+    "alt|No"
+   ]
+  },
+  {
+   "id": "pay",
+   "role": "helper",
+   "type": "task",
+   "name": "Confirm payment reached the landlord or utility",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "alt",
+   "role": "advocate",
+   "type": "task",
+   "name": "Try Homebase, a charity or a hearing",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Emergency covered"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Other help sought"
+  },
+  {
+   "id": "e_st",
+   "role": "ew",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "e_rev"
+   ]
+  },
+  {
+   "id": "e_rev",
+   "role": "ew",
+   "type": "task",
+   "name": "Review need and affordability",
+   "to": [
+    "e_dn"
+   ]
+  },
+  {
+   "id": "e_dn",
+   "role": "ew",
+   "type": "send",
+   "name": "Send decision",
+   "to": [
+    "wait",
+    "e_pay"
+   ]
+  },
+  {
+   "id": "e_pay",
+   "role": "ew",
+   "type": "task",
+   "name": "Pay the vendor directly when approved",
+   "to": [
+    "e_end"
+   ]
+  },
+  {
+   "id": "e_end",
+   "role": "ew",
+   "type": "end",
+   "name": "Closed"
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "id": "adult-spoa-referral",
+ "title": "Get an Adult SPOA referral for care coordination or housing",
+ "category": "mental-health",
+ "basis": "case-observed",
+ "summary": "Ask a provider to send a referral with a recent evaluation to NYC's Adult Single Point of Access, check it is on file, and meet the assigned program.",
+ "agencies": [
+  "NYC Department of Health and Mental Hygiene",
+  "Mental health providers"
+ ],
+ "documents": [
+  "SPOA referral form",
+  "Psychosocial assessment",
+  "Psychiatric evaluation"
+ ],
+ "tips": [
+  "Say if phone calls are a barrier and ask for email updates"
+ ],
+ "related": [
+  "supportive-housing-2010e",
+  "health-home-enrollment",
+  "clubhouse-application"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "spoa",
+   "name": "NYC DOHMH Adult SPOA"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "sp",
+   "name": "SPOA staff",
+   "pool": "spoa"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC DOHMH mental health services",
+   "url": "https://www.nyc.gov/site/doh/health/health-topics/mental-health.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need intensive care coordination or supportive housing",
+   "to": [
+    "need"
+   ]
+  },
+  {
+   "id": "need",
+   "role": "helper",
+   "type": "task",
+   "name": "Name the service needed",
+   "to": [
+    "prov"
+   ]
+  },
+  {
+   "id": "prov",
+   "role": "advocate",
+   "type": "task",
+   "name": "Ask a provider to complete the referral",
+   "to": [
+    "send"
+   ],
+   "note": "Referrals usually come from a provider, with a recent psychosocial or psychiatric evaluation"
+  },
+  {
+   "id": "send",
+   "role": "advocate",
+   "type": "send",
+   "name": "Provider sends referral and evaluation",
+   "to": [
+    "s_st",
+    "status"
+   ]
+  },
+  {
+   "id": "status",
+   "role": "helper",
+   "type": "task",
+   "name": "Ask in writing whether the referral is on file",
+   "to": [
+    "s_rev",
+    "wait"
+   ]
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Assignment or request for more",
+   "to": [
+    "asg"
+   ]
+  },
+  {
+   "id": "asg",
+   "role": "helper",
+   "type": "xor",
+   "name": "Assigned?",
+   "to": [
+    "meet|Yes",
+    "fix|More needed"
+   ]
+  },
+  {
+   "id": "fix",
+   "role": "advocate",
+   "type": "task",
+   "name": "Get the missing items",
+   "to": [
+    "send"
+   ]
+  },
+  {
+   "id": "meet",
+   "role": "applicant",
+   "type": "task",
+   "name": "Meet the assigned program",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Program started"
+  },
+  {
+   "id": "s_st",
+   "role": "sp",
+   "type": "start:message",
+   "name": "Referral received",
+   "to": [
+    "s_rev"
+   ]
+  },
+  {
+   "id": "s_rev",
+   "role": "sp",
+   "type": "task",
+   "name": "Review eligibility and priority",
+   "to": [
+    "s_dec"
+   ]
+  },
+  {
+   "id": "s_dec",
+   "role": "sp",
+   "type": "send",
+   "name": "Assign a program or ask for more",
+   "to": [
+    "wait",
+    "s_end"
+   ]
+  },
+  {
+   "id": "s_end",
+   "role": "sp",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

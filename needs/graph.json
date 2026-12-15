@@ -1,0 +1,881 @@
+{
+ "_about": "New York needs map. Each need lists the processes that address it. Each link says why someone asking about one need often also needs another. 'when' names a situation that must apply before offering the link. Generic: no personal data.",
+ "situations": {
+  "disability": "Has a disability or health condition that limits daily life or work",
+  "homeless": "In shelter, on the street, or staying with others temporarily",
+  "adult-without-children": "Adult with no children under 14 in the household"
+ },
+ "needs": [
+  {
+   "id": "safety",
+   "name": "Safe right now",
+   "offer": "Are you safe right now?",
+   "processes": [
+    "mental-health-crisis-support",
+    "aps-referral"
+   ],
+   "words": [
+    "crisis",
+    "danger",
+    "suicidal",
+    "unsafe",
+    "abuse",
+    "emergency"
+   ]
+  },
+  {
+   "id": "shelter",
+   "name": "A place to sleep tonight",
+   "offer": "Do you have somewhere safe to sleep tonight?",
+   "processes": [
+    "dhs-single-adult-shelter",
+    "dhs-family-shelter"
+   ],
+   "words": [
+    "shelter",
+    "homeless",
+    "street",
+    "sleep",
+    "tonight",
+    "drop-in",
+    "evicted",
+    "lost my apartment",
+    "nowhere to stay",
+    "place to stay"
+   ]
+  },
+  {
+   "id": "shelter-proof",
+   "name": "Proof of time homeless",
+   "offer": "Do you have a letter showing how long you have been in shelter or on the street?",
+   "processes": [
+    "dhs-shelter-history-letter"
+   ],
+   "words": [
+    "shelter history",
+    "proof homeless",
+    "chronic",
+    "homeless verification",
+    "cares"
+   ],
+   "paperwork": [
+    "dhs-119"
+   ]
+  },
+  {
+   "id": "supportive-housing",
+   "name": "Permanent housing with support services",
+   "offer": "Would housing with an on-site case manager or support staff help you?",
+   "processes": [
+    "supportive-housing-2010e",
+    "adult-spoa-referral"
+   ],
+   "words": [
+    "supportive housing",
+    "2010e",
+    "caps",
+    "permanent housing",
+    "housing with services",
+    "nyny"
+   ],
+   "paperwork": [
+    "hra-2010e",
+    "psychiatric-evaluation",
+    "psychosocial-assessment"
+   ]
+  },
+  {
+   "id": "rental-assistance",
+   "name": "Help paying rent for an apartment",
+   "offer": "Would a rent voucher help you move into or keep an apartment?",
+   "processes": [
+    "cityfheps-voucher",
+    "nycha-application",
+    "housing-connect-lottery"
+   ],
+   "words": [
+    "rent",
+    "voucher",
+    "cityfheps",
+    "fheps",
+    "section 8",
+    "apartment",
+    "nycha",
+    "lottery",
+    "heps"
+   ]
+  },
+  {
+   "id": "keep-housing",
+   "name": "Keep current housing",
+   "offer": "Are you at risk of losing your apartment or room?",
+   "processes": [
+    "homebase-prevention",
+    "one-shot-deal",
+    "tenant-legal-help"
+   ],
+   "words": [
+    "eviction",
+    "arrears",
+    "court papers",
+    "behind on rent",
+    "landlord",
+    "marshal",
+    "losing my apartment",
+    "behind on rent",
+    "lease ending"
+   ]
+  },
+  {
+   "id": "storage",
+   "name": "Keep belongings in storage",
+   "offer": "Do you have belongings in storage you might lose?",
+   "processes": [
+    "storage-fee-grant"
+   ],
+   "words": [
+    "storage",
+    "auction",
+    "belongings",
+    "lien",
+    "unit"
+   ]
+  },
+  {
+   "id": "cash",
+   "name": "Money for basic needs",
+   "offer": "Would monthly cash help for rent and basics help right now?",
+   "processes": [
+    "hra-cash-assistance-application",
+    "benefits-recertification"
+   ],
+   "words": [
+    "cash",
+    "money",
+    "cash assistance",
+    "public assistance",
+    "welfare",
+    "broke",
+    "income"
+   ]
+  },
+  {
+   "id": "food",
+   "name": "Food",
+   "offer": "Do you have enough food this week?",
+   "processes": [
+    "snap-application",
+    "food-pantry-emergency-food",
+    "wic"
+   ],
+   "words": [
+    "food",
+    "snap",
+    "ebt",
+    "hungry",
+    "groceries",
+    "pantry",
+    "meals",
+    "food stamps"
+   ]
+  },
+  {
+   "id": "work-rules",
+   "name": "Work appointments and job search rules",
+   "offer": "Has HRA asked you to go to work appointments or log job searches?",
+   "processes": [
+    "hra-employment-requirements"
+   ],
+   "words": [
+    "abawd",
+    "wabd",
+    "work requirement",
+    "job search",
+    "pace",
+    "wecare",
+    "fedcap",
+    "cs-4",
+    "employment appointment",
+    "fia-1021"
+   ],
+   "paperwork": [
+    "fia-1021w",
+    "fia-1021x"
+   ]
+  },
+  {
+   "id": "health-coverage",
+   "name": "Health insurance",
+   "offer": "Do you have Medicaid or other health insurance right now?",
+   "processes": [
+    "medicaid-application",
+    "medicaid-plan-coverage"
+   ],
+   "words": [
+    "medicaid",
+    "insurance",
+    "health plan",
+    "coverage",
+    "doctor bill"
+   ]
+  },
+  {
+   "id": "mental-health",
+   "name": "Mental health care",
+   "offer": "Would it help to see a therapist or psychiatrist?",
+   "processes": [
+    "clinic-portal-request",
+    "medicaid-plan-coverage"
+   ],
+   "words": [
+    "therapy",
+    "therapist",
+    "psychiatrist",
+    "psychiatry",
+    "depression",
+    "anxiety",
+    "ptsd",
+    "mental health"
+   ]
+  },
+  {
+   "id": "care-manager",
+   "name": "A case manager to do paperwork with you",
+   "offer": "Would you like a case manager who does paperwork and calls with you?",
+   "processes": [
+    "health-home-enrollment",
+    "case-management-intake",
+    "adult-spoa-referral"
+   ],
+   "words": [
+    "case manager",
+    "care manager",
+    "care management",
+    "health home",
+    "caseworker",
+    "help with paperwork",
+    "navigator"
+   ]
+  },
+  {
+   "id": "community",
+   "name": "Community and daily structure",
+   "offer": "Would a clubhouse or day program with people to talk to help?",
+   "processes": [
+    "clubhouse-application"
+   ],
+   "words": [
+    "clubhouse",
+    "community",
+    "lonely",
+    "isolated",
+    "friends",
+    "day program",
+    "peer"
+   ]
+  },
+  {
+   "id": "disability-income",
+   "name": "Disability income (SSI or SSDI)",
+   "offer": "Does a health condition make it hard to work, and have you applied for SSI or SSDI?",
+   "processes": [
+    "ssa-disability-with-representative"
+   ],
+   "words": [
+    "ssi",
+    "ssdi",
+    "disability benefits",
+    "social security",
+    "can't work",
+    "function report",
+    "disability lawyer"
+   ],
+   "paperwork": [
+    "ssa-1696",
+    "ssa-827",
+    "ssa-3373",
+    "ssa-3368"
+   ]
+  },
+  {
+   "id": "accommodation",
+   "name": "Disability accommodations at agencies",
+   "offer": "Would it help to ask agencies to work with you by email, phone or a helper because of a disability?",
+   "processes": [
+    "hra-reasonable-accommodation"
+   ],
+   "words": [
+    "accommodation",
+    "reasonable accommodation",
+    "ada",
+    "disability access",
+    "in writing only",
+    "can't go in person"
+   ],
+   "paperwork": [
+    "hra-102c",
+    "dhs-13"
+   ]
+  },
+  {
+   "id": "legal-help",
+   "name": "A lawyer or advocate",
+   "offer": "Would a free lawyer or advocate help with a denial or a problem with an agency?",
+   "processes": [
+    "advocacy-legal-intake",
+    "fair-hearing",
+    "discrimination-complaint"
+   ],
+   "words": [
+    "lawyer",
+    "legal",
+    "advocate",
+    "denied",
+    "denial",
+    "appeal",
+    "fair hearing",
+    "sanction",
+    "discrimination",
+    "complaint"
+   ]
+  },
+  {
+   "id": "ids",
+   "name": "ID documents",
+   "offer": "Do you have a photo ID, Social Security card and birth certificate?",
+   "processes": [
+    "replace-id-documents",
+    "idnyc"
+   ],
+   "words": [
+    "id",
+    "identification",
+    "birth certificate",
+    "social security card",
+    "idnyc",
+    "non-driver",
+    "lost wallet"
+   ]
+  },
+  {
+   "id": "phone",
+   "name": "A working phone and internet",
+   "offer": "Do you have a working phone with enough minutes and data?",
+   "processes": [
+    "lifeline-phone"
+   ],
+   "words": [
+    "phone",
+    "lifeline",
+    "minutes",
+    "data",
+    "internet",
+    "cell"
+   ]
+  },
+  {
+   "id": "transit",
+   "name": "Getting around",
+   "offer": "Do subway and bus fares make it hard to get to appointments?",
+   "processes": [
+    "fair-fares",
+    "reduced-fare-metrocard",
+    "access-a-ride",
+    "medicaid-transportation"
+   ],
+   "words": [
+    "metrocard",
+    "omny",
+    "fare",
+    "subway",
+    "bus",
+    "transport",
+    "ride",
+    "access-a-ride",
+    "paratransit"
+   ]
+  },
+  {
+   "id": "utilities",
+   "name": "Heat and utility bills",
+   "offer": "Are you behind on gas, electric or heating bills?",
+   "processes": [
+    "heap-energy-assistance",
+    "one-shot-deal"
+   ],
+   "words": [
+    "heat",
+    "heap",
+    "utility",
+    "con ed",
+    "electric",
+    "gas",
+    "shutoff"
+   ]
+  },
+  {
+   "id": "home-care",
+   "name": "Help at home with daily tasks",
+   "offer": "Do you need help at home with bathing, cooking or chores?",
+   "processes": [
+    "home-care-services"
+   ],
+   "words": [
+    "home care",
+    "home attendant",
+    "aide",
+    "personal care",
+    "cdpap"
+   ]
+  },
+  {
+   "id": "hiv",
+   "name": "HIV-related services",
+   "offer": "",
+   "processes": [
+    "hasa-services"
+   ],
+   "words": [
+    "hiv",
+    "aids",
+    "hasa"
+   ]
+  },
+  {
+   "id": "taxes",
+   "name": "Tax refunds and credits",
+   "offer": "Have you filed taxes this year? Free filing can bring back refunds and credits.",
+   "processes": [
+    "free-tax-prep"
+   ],
+   "words": [
+    "tax",
+    "taxes",
+    "refund",
+    "eitc",
+    "w-2",
+    "1099"
+   ]
+  },
+  {
+   "id": "old-money",
+   "name": "Money in old accounts",
+   "offer": "Did you have a 401(k) or pension at a past job?",
+   "processes": [
+    "retirement-account-cash-out"
+   ],
+   "words": [
+    "401k",
+    "401(k)",
+    "pension",
+    "retirement",
+    "old job"
+   ]
+  },
+  {
+   "id": "unemployment",
+   "name": "Unemployment benefits",
+   "offer": "Did you lose a job in the last 18 months?",
+   "processes": [
+    "unemployment-insurance"
+   ],
+   "words": [
+    "unemployment",
+    "laid off",
+    "fired",
+    "lost job",
+    "ui"
+   ]
+  },
+  {
+   "id": "donations",
+   "name": "Donations from congregations and nonprofits",
+   "offer": "Would asking congregations or nonprofits for a specific item or amount help?",
+   "processes": [
+    "community-donation-request"
+   ],
+   "words": [
+    "donation",
+    "church",
+    "congregation",
+    "pledge",
+    "gift card",
+    "supplies"
+   ]
+  },
+  {
+   "id": "documents",
+   "name": "Answering paperwork and notices",
+   "offer": "Did you get a letter or form that needs an answer?",
+   "processes": [
+    "hra-document-request",
+    "document-first-intake",
+    "esign-consent-release"
+   ],
+   "words": [
+    "notice",
+    "letter",
+    "form",
+    "w-113k",
+    "documents",
+    "proof",
+    "deadline",
+    "sign",
+    "docusign",
+    "consent",
+    "hipaa"
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "shelter",
+   "to": "cash",
+   "why": "Entering shelter is a good time to apply for Cash Assistance; DHS asks single adults with no income to apply, and it unlocks other help."
+  },
+  {
+   "from": "shelter",
+   "to": "shelter-proof",
+   "why": "Time in shelter counts toward supportive housing and CityFHEPS, but only with a shelter history letter."
+  },
+  {
+   "from": "shelter",
+   "to": "rental-assistance",
+   "why": "Adults in DHS shelter can be screened for a CityFHEPS voucher; the shelter case manager submits it (check the current rules)."
+  },
+  {
+   "from": "shelter",
+   "to": "supportive-housing",
+   "why": "People in shelter with a mental health condition, substance use history or HIV can apply for supportive housing.",
+   "when": [
+    "disability"
+   ]
+  },
+  {
+   "from": "shelter",
+   "to": "storage",
+   "why": "People entering shelter often lose belongings in storage; HRA can pay storage fees for people with a Cash Assistance case."
+  },
+  {
+   "from": "shelter",
+   "to": "accommodation",
+   "why": "DHS has its own reasonable accommodation request (DHS-13) for shelter placement and rules.",
+   "when": [
+    "disability"
+   ]
+  },
+  {
+   "from": "shelter",
+   "to": "ids",
+   "why": "Shelter staff letters count as proof of address for IDNYC and other IDs."
+  },
+  {
+   "from": "shelter",
+   "to": "phone",
+   "why": "Lifeline gives a free phone to people on SNAP or Medicaid; shelter residents depend on a phone for appointments."
+  },
+  {
+   "from": "supportive-housing",
+   "to": "care-manager",
+   "why": "The supportive housing application must be submitted by a provider; a care manager or case manager usually does it."
+  },
+  {
+   "from": "supportive-housing",
+   "to": "shelter-proof",
+   "why": "Most supportive housing populations require proof of time homeless."
+  },
+  {
+   "from": "supportive-housing",
+   "to": "mental-health",
+   "why": "The application needs a psychiatric evaluation and psychosocial dated within 6 months."
+  },
+  {
+   "from": "supportive-housing",
+   "to": "ids",
+   "why": "Placement interviews ask for photo ID, Social Security card and income proof."
+  },
+  {
+   "from": "supportive-housing",
+   "to": "cash",
+   "why": "Rent in supportive housing is usually paid from income; Cash Assistance or SSI counts."
+  },
+  {
+   "from": "rental-assistance",
+   "to": "cash",
+   "why": "CityFHEPS requires an open Cash Assistance case or a recent application in most situations."
+  },
+  {
+   "from": "rental-assistance",
+   "to": "shelter-proof",
+   "why": "Shelter history determines CityFHEPS eligibility for people in shelter."
+  },
+  {
+   "from": "rental-assistance",
+   "to": "ids",
+   "why": "Landlords and HRA require ID and income proof at lease-up."
+  },
+  {
+   "from": "keep-housing",
+   "to": "legal-help",
+   "why": "People with eviction court papers in NYC can get a free lawyer (Right to Counsel), depending on income."
+  },
+  {
+   "from": "keep-housing",
+   "to": "cash",
+   "why": "A One Shot Deal for back rent goes through Cash Assistance rules."
+  },
+  {
+   "from": "cash",
+   "to": "food",
+   "why": "The Cash Assistance application also applies for SNAP."
+  },
+  {
+   "from": "cash",
+   "to": "health-coverage",
+   "why": "The Cash Assistance application also covers Medicaid."
+  },
+  {
+   "from": "cash",
+   "to": "work-rules",
+   "why": "After Cash Assistance starts, HRA schedules employment appointments unless someone has a medical exemption."
+  },
+  {
+   "from": "cash",
+   "to": "documents",
+   "why": "HRA usually sends a W-113K documentation request with a 10-day deadline after the interview."
+  },
+  {
+   "from": "cash",
+   "to": "storage",
+   "why": "Cash Assistance cases can get a special grant for storage fees."
+  },
+  {
+   "from": "cash",
+   "to": "phone",
+   "why": "People on SNAP, Medicaid or SSI qualify for Lifeline."
+  },
+  {
+   "from": "cash",
+   "to": "transit",
+   "why": "Fair Fares gives half-price fares to New Yorkers under its income limit."
+  },
+  {
+   "from": "cash",
+   "to": "accommodation",
+   "why": "HRA accepts reasonable accommodation requests to do appointments by phone or email, or to have a helper.",
+   "when": [
+    "disability"
+   ]
+  },
+  {
+   "from": "food",
+   "to": "work-rules",
+   "why": "Adults without young children may have to meet the SNAP ABAWD work rule unless a clinician signs an exemption (FIA-1021w). Ages and exemptions changed in 2025; check the current rule.",
+   "when": [
+    "adult-without-children"
+   ]
+  },
+  {
+   "from": "food",
+   "to": "phone",
+   "why": "SNAP qualifies someone for a Lifeline phone."
+  },
+  {
+   "from": "food",
+   "to": "transit",
+   "why": "SNAP households usually qualify for Fair Fares."
+  },
+  {
+   "from": "food",
+   "to": "utilities",
+   "why": "SNAP households can often get HEAP heating help."
+  },
+  {
+   "from": "work-rules",
+   "to": "accommodation",
+   "why": "A disability can exempt someone from work rules or move them to WeCARE; ask for a medical exemption and an accommodation.",
+   "when": [
+    "disability"
+   ]
+  },
+  {
+   "from": "work-rules",
+   "to": "legal-help",
+   "why": "A sanction for missing a work appointment can be appealed at a fair hearing."
+  },
+  {
+   "from": "health-coverage",
+   "to": "care-manager",
+   "why": "Medicaid members with a mental health condition or two chronic conditions can get a free Health Home care manager."
+  },
+  {
+   "from": "health-coverage",
+   "to": "transit",
+   "why": "Medicaid pays for rides to medical appointments when someone can't use transit."
+  },
+  {
+   "from": "health-coverage",
+   "to": "home-care",
+   "why": "Medicaid can pay for help at home after an assessment."
+  },
+  {
+   "from": "health-coverage",
+   "to": "phone",
+   "why": "Medicaid qualifies someone for a Lifeline phone."
+  },
+  {
+   "from": "mental-health",
+   "to": "care-manager",
+   "why": "A Health Home care manager can coordinate psychiatry, therapy and benefits paperwork."
+  },
+  {
+   "from": "mental-health",
+   "to": "community",
+   "why": "Clubhouses give structure, work programs and community to adults with mental health conditions."
+  },
+  {
+   "from": "mental-health",
+   "to": "disability-income",
+   "why": "A mental health condition that makes work hard may qualify for SSI or SSDI."
+  },
+  {
+   "from": "mental-health",
+   "to": "accommodation",
+   "why": "Agencies must offer accommodations for a mental health disability."
+  },
+  {
+   "from": "mental-health",
+   "to": "supportive-housing",
+   "why": "A serious mental health condition is the most common way to qualify for supportive housing.",
+   "when": [
+    "homeless"
+   ]
+  },
+  {
+   "from": "care-manager",
+   "to": "documents",
+   "why": "A care manager can submit forms and documents for the person."
+  },
+  {
+   "from": "care-manager",
+   "to": "supportive-housing",
+   "why": "Care managers can complete the supportive housing application.",
+   "when": [
+    "homeless"
+   ]
+  },
+  {
+   "from": "community",
+   "to": "care-manager",
+   "why": "Clubhouses often require a recent psychiatric evaluation, which a care manager can arrange."
+  },
+  {
+   "from": "disability-income",
+   "to": "legal-help",
+   "why": "Disability lawyers take SSI and SSDI cases for no upfront fee; the fee comes from back pay."
+  },
+  {
+   "from": "disability-income",
+   "to": "cash",
+   "why": "HRA Cash Assistance can be paid while SSI is pending and is paid back from the first SSI check (interim assistance)."
+  },
+  {
+   "from": "disability-income",
+   "to": "transit",
+   "why": "SSI or SSDI recipients qualify for an MTA Reduced-Fare card."
+  },
+  {
+   "from": "disability-income",
+   "to": "health-coverage",
+   "why": "SSI comes with Medicaid in New York; SSDI brings Medicare after 24 months."
+  },
+  {
+   "from": "disability-income",
+   "to": "accommodation",
+   "why": "The same medical evidence supports agency accommodations."
+  },
+  {
+   "from": "disability-income",
+   "to": "old-money",
+   "why": "Old retirement accounts can count as resources for SSI; plan before cashing out."
+  },
+  {
+   "from": "accommodation",
+   "to": "legal-help",
+   "why": "If an agency refuses an accommodation, a disability rights organization can step in."
+  },
+  {
+   "from": "legal-help",
+   "to": "documents",
+   "why": "Lawyers and advocates need copies of notices and releases signed."
+  },
+  {
+   "from": "ids",
+   "to": "documents",
+   "why": "Most applications ask for ID; replacing it first avoids delays."
+  },
+  {
+   "from": "utilities",
+   "to": "cash",
+   "why": "Emergency utility help goes through a One Shot Deal under Cash Assistance rules."
+  },
+  {
+   "from": "unemployment",
+   "to": "cash",
+   "why": "Unemployment can be pending while Cash Assistance helps; both must be reported."
+  },
+  {
+   "from": "unemployment",
+   "to": "food",
+   "why": "People on unemployment often still qualify for SNAP."
+  },
+  {
+   "from": "taxes",
+   "to": "cash",
+   "why": "Tax refunds can affect Cash Assistance budgets; report them."
+  },
+  {
+   "from": "old-money",
+   "to": "cash",
+   "why": "Cashing out a retirement account counts as income or a resource for Cash Assistance and SNAP; report it."
+  },
+  {
+   "from": "donations",
+   "to": "cash",
+   "why": "Gifts of money may need to be reported to HRA."
+  },
+  {
+   "from": "transit",
+   "to": "accommodation",
+   "why": "Access-A-Ride is available for people who can't use buses or subways because of a disability.",
+   "when": [
+    "disability"
+   ]
+  },
+  {
+   "from": "documents",
+   "to": "legal-help",
+   "why": "A denial or cut in a notice can be appealed; the notice gives the deadline."
+  },
+  {
+   "from": "hiv",
+   "to": "rental-assistance",
+   "why": "HASA provides rental assistance and housing for people living with HIV."
+  },
+  {
+   "from": "hiv",
+   "to": "cash",
+   "why": "HASA clients get Cash Assistance through HASA, not a regular center."
+  },
+  {
+   "from": "hiv",
+   "to": "supportive-housing",
+   "why": "People living with HIV are a supportive housing population."
+  },
+  {
+   "from": "phone",
+   "to": "documents",
+   "why": "A working phone keeps appointments and interviews from being missed."
+  }
+ ]
+}

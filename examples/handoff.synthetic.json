@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "source": "e2ebt",
+  "observedAt": "2026-01-01T12:00:00Z",
+  "reviewed": true,
+  "events": [
+    {
+      "id": "local-a",
+      "program": "snap",
+      "kind": "document",
+      "status": "required",
+      "date": "2026-01-01",
+      "deadline": "2026-01-10",
+      "evidenceType": "official-notice"
+    }
+  ]
+}

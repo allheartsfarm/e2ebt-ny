@@ -1,0 +1,149 @@
+{
+ "id": "replace-id-documents",
+ "title": "Replace a birth certificate, Social Security card or state ID",
+ "category": "id-documents",
+ "basis": "public-guidance",
+ "summary": "Order the document from the right office; many applications need one of the others first, so start with whichever is available.",
+ "tips": [
+  "Timers are typical waits, not promises",
+  "Shelters and case managers can often pay fees or write letters"
+ ],
+ "related": [
+  "idnyc"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC birth certificates",
+   "url": "https://www.nyc.gov/site/doh/services/birth-certificates.page"
+  },
+  {
+   "title": "SSA replacement card",
+   "url": "https://www.ssa.gov/number-card/replace-card"
+  },
+  {
+   "title": "NYS DMV non-driver ID",
+   "url": "https://dmv.ny.gov/non-driver-id-card"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Missing an identity document",
+   "to": [
+    "which"
+   ]
+  },
+  {
+   "id": "which",
+   "role": "helper",
+   "type": "xor",
+   "name": "Which document?",
+   "to": [
+    "bc|Birth certificate",
+    "ss|Social Security card",
+    "sid|State ID"
+   ]
+  },
+  {
+   "id": "bc",
+   "role": "helper",
+   "type": "task",
+   "name": "Order from the birthplace's vital records office",
+   "to": [
+    "bcw"
+   ]
+  },
+  {
+   "id": "bcw",
+   "role": "helper",
+   "type": "wait",
+   "name": "Certificate arrives by mail",
+   "to": [
+    "end1"
+   ],
+   "timer": "P21D"
+  },
+  {
+   "id": "ss",
+   "role": "advocate",
+   "type": "task",
+   "name": "Request a replacement card (online or office)",
+   "to": [
+    "ssw"
+   ],
+   "portal": "my-ssa"
+  },
+  {
+   "id": "ssw",
+   "role": "helper",
+   "type": "wait",
+   "name": "Card arrives by mail",
+   "to": [
+    "end2"
+   ],
+   "timer": "P14D"
+  },
+  {
+   "id": "sid",
+   "role": "applicant",
+   "type": "task",
+   "name": "Apply at the DMV for a non-driver ID with proofs",
+   "to": [
+    "sidw"
+   ]
+  },
+  {
+   "id": "sidw",
+   "role": "helper",
+   "type": "wait",
+   "name": "ID arrives by mail",
+   "to": [
+    "end3"
+   ],
+   "timer": "P14D"
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Birth certificate"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "SS card"
+  },
+  {
+   "id": "end3",
+   "role": "helper",
+   "type": "end",
+   "name": "State ID"
+  }
+ ]
+}

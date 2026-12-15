@@ -1,0 +1,338 @@
+{
+ "id": "ssa-disability-with-representative",
+ "title": "Apply for Social Security disability with a representative",
+ "category": "disability",
+ "basis": "case-observed",
+ "summary": "Hire a disability representative, sign the appointment and release forms, report treatment and daily limits, attend exams, and appeal a denial.",
+ "agencies": [
+  "Social Security Administration",
+  "NYS Disability Determination Services",
+  "Disability law firms"
+ ],
+ "documents": [
+  "List of doctors and clinics with dates",
+  "Medications",
+  "Work history",
+  "Signed SSA-1696, SSA-827 and fee agreement"
+ ],
+ "deadlines": [
+  "Appeals are due 60 days after the notice (plus mailing time)"
+ ],
+ "tips": [
+  "SSI and SSDI are different programs; a representative can file both",
+  "Keep every SSA envelope; dates matter"
+ ],
+ "related": [
+  "medicaid-application",
+  "reduced-fare-metrocard"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "rep",
+   "name": "Disability representative (lawyer or advocate)"
+  },
+  {
+   "id": "ssa",
+   "name": "Social Security Administration"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "rp",
+   "name": "Representative",
+   "pool": "rep"
+  },
+  {
+   "id": "fo",
+   "name": "SSA field office",
+   "pool": "ssa"
+  },
+  {
+   "id": "dds",
+   "name": "Disability Determination Services",
+   "pool": "ssa"
+  }
+ ],
+ "sources": [
+  {
+   "title": "SSA disability benefits",
+   "url": "https://www.ssa.gov/disability/"
+  },
+  {
+   "title": "SSA-1696 appointment of representative",
+   "url": "https://www.ssa.gov/forms/ssa-1696.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Health limits work",
+   "to": [
+    "find"
+   ]
+  },
+  {
+   "id": "find",
+   "role": "helper",
+   "type": "task",
+   "name": "Find a representative",
+   "to": [
+    "ask"
+   ],
+   "note": "Fees are capped and usually come from back pay"
+  },
+  {
+   "id": "ask",
+   "role": "helper",
+   "type": "send",
+   "name": "Ask the firm to take the case",
+   "to": [
+    "r_st",
+    "sign"
+   ]
+  },
+  {
+   "id": "sign",
+   "role": "applicant",
+   "type": "task",
+   "name": "Sign appointment of representative and fee agreement",
+   "to": [
+    "rel"
+   ],
+   "form": "ssa-1696"
+  },
+  {
+   "id": "rel",
+   "role": "applicant",
+   "type": "task",
+   "name": "Sign the medical release",
+   "to": [
+    "info"
+   ],
+   "form": "ssa-827"
+  },
+  {
+   "id": "info",
+   "role": "helper",
+   "type": "task",
+   "name": "List providers, dates and medications",
+   "to": [
+    "fr"
+   ]
+  },
+  {
+   "id": "fr",
+   "role": "applicant",
+   "type": "task",
+   "name": "Function report, with help",
+   "to": [
+    "ce"
+   ],
+   "form": "ssa-3373-bk"
+  },
+  {
+   "id": "ce",
+   "role": "helper",
+   "type": "catch",
+   "name": "Exam or information request",
+   "to": [
+    "att"
+   ]
+  },
+  {
+   "id": "att",
+   "role": "applicant",
+   "type": "task",
+   "name": "Attend the consultative exam",
+   "to": [
+    "dec"
+   ],
+   "portal": "my-ssa"
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Approved?",
+   "to": [
+    "pay|Yes",
+    "appeal|Denied"
+   ]
+  },
+  {
+   "id": "pay",
+   "role": "helper",
+   "type": "task",
+   "name": "Check payment start and health coverage",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "appeal",
+   "role": "applicant",
+   "type": "task",
+   "name": "Approve the appeal",
+   "to": [
+    "r_app",
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Benefits awarded"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Appeal filed"
+  },
+  {
+   "id": "r_st",
+   "role": "rp",
+   "type": "start:message",
+   "name": "Case request",
+   "to": [
+    "r_acc"
+   ]
+  },
+  {
+   "id": "r_acc",
+   "role": "rp",
+   "type": "task",
+   "name": "Accept case; send forms",
+   "to": [
+    "r_file"
+   ]
+  },
+  {
+   "id": "r_file",
+   "role": "rp",
+   "type": "send",
+   "name": "File application and forms",
+   "to": [
+    "fo_st",
+    "r_ev"
+   ]
+  },
+  {
+   "id": "r_ev",
+   "role": "rp",
+   "type": "task",
+   "name": "Request medical records",
+   "to": [
+    "r_app"
+   ]
+  },
+  {
+   "id": "r_app",
+   "role": "rp",
+   "type": "task",
+   "name": "File reconsideration or hearing request if denied",
+   "to": [
+    "r_end"
+   ]
+  },
+  {
+   "id": "r_end",
+   "role": "rp",
+   "type": "end",
+   "name": "Case handled"
+  },
+  {
+   "id": "fo_st",
+   "role": "fo",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "fo_chk"
+   ]
+  },
+  {
+   "id": "fo_chk",
+   "role": "fo",
+   "type": "task",
+   "name": "Check non-medical rules",
+   "to": [
+    "dds_dev"
+   ]
+  },
+  {
+   "id": "dds_dev",
+   "role": "dds",
+   "type": "task",
+   "name": "Gather medical evidence",
+   "to": [
+    "dds_ce"
+   ]
+  },
+  {
+   "id": "dds_ce",
+   "role": "dds",
+   "type": "send",
+   "name": "Schedule exam or ask for information",
+   "to": [
+    "ce",
+    "dds_dec"
+   ]
+  },
+  {
+   "id": "dds_dec",
+   "role": "dds",
+   "type": "task",
+   "name": "Decide medical eligibility",
+   "to": [
+    "fo_n"
+   ]
+  },
+  {
+   "id": "fo_n",
+   "role": "fo",
+   "type": "send",
+   "name": "Send decision notice",
+   "to": [
+    "dec",
+    "fo_end"
+   ]
+  },
+  {
+   "id": "fo_end",
+   "role": "fo",
+   "type": "end",
+   "name": "Decided"
+  }
+ ]
+}

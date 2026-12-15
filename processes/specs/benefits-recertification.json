@@ -1,0 +1,212 @@
+{
+ "id": "benefits-recertification",
+ "title": "Renew SNAP, Cash Assistance or Medicaid on time",
+ "category": "cash",
+ "basis": "public-guidance",
+ "summary": "Act on the renewal notice before its due date: report changes, submit the form and proofs, do any interview and watch for the decision.",
+ "agencies": [
+  "NYC Human Resources Administration"
+ ],
+ "deadlines": [
+  "The due date on the renewal notice"
+ ],
+ "tips": [
+  "Medicaid, SNAP and Cash Assistance can renew on different dates"
+ ],
+ "related": [
+  "fair-hearing",
+  "hra-document-request"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hra",
+   "name": "NYC HRA"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "rw",
+   "name": "Renewal worker",
+   "pool": "hra"
+  }
+ ],
+ "sources": [
+  {
+   "title": "ACCESS HRA",
+   "url": "https://a069-access.nyc.gov/accesshra/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start:message",
+   "name": "Renewal notice",
+   "to": [
+    "dl"
+   ]
+  },
+  {
+   "id": "dl",
+   "role": "helper",
+   "type": "task",
+   "name": "Note the due date and any interview",
+   "to": [
+    "form"
+   ],
+   "route": "recertify"
+  },
+  {
+   "id": "form",
+   "role": "helper",
+   "type": "task",
+   "name": "Prefill answers; list what changed",
+   "to": [
+    "app"
+   ]
+  },
+  {
+   "id": "app",
+   "role": "applicant",
+   "type": "task",
+   "name": "Approve the answers",
+   "to": [
+    "sub"
+   ]
+  },
+  {
+   "id": "sub",
+   "role": "advocate",
+   "type": "send",
+   "name": "Submit the renewal and proofs",
+   "to": [
+    "a_rec",
+    "int"
+   ],
+   "portal": "accesshra"
+  },
+  {
+   "id": "int",
+   "role": "applicant",
+   "type": "task",
+   "name": "Interview if required",
+   "to": [
+    "a_int",
+    "dec"
+   ]
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Continued?",
+   "to": [
+    "end1|Yes",
+    "hear|Closed or reduced"
+   ]
+  },
+  {
+   "id": "hear",
+   "role": "advocate",
+   "type": "call",
+   "name": "Request a fair hearing",
+   "to": [
+    "end2"
+   ],
+   "process": "fair-hearing"
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Renewed"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Hearing requested"
+  },
+  {
+   "id": "a_st",
+   "role": "rw",
+   "type": "start",
+   "name": "Certification period ending",
+   "to": [
+    "a_n"
+   ]
+  },
+  {
+   "id": "a_n",
+   "role": "rw",
+   "type": "send",
+   "name": "Send renewal notice",
+   "to": [
+    "st",
+    "a_rec"
+   ]
+  },
+  {
+   "id": "a_rec",
+   "role": "rw",
+   "type": "receive",
+   "name": "Receive renewal",
+   "to": [
+    "a_int"
+   ]
+  },
+  {
+   "id": "a_int",
+   "role": "rw",
+   "type": "task",
+   "name": "Interview",
+   "to": [
+    "a_d"
+   ]
+  },
+  {
+   "id": "a_d",
+   "role": "rw",
+   "type": "send",
+   "name": "Send decision",
+   "to": [
+    "dec",
+    "a_end"
+   ]
+  },
+  {
+   "id": "a_end",
+   "role": "rw",
+   "type": "end",
+   "name": "Decided"
+  }
+ ]
+}

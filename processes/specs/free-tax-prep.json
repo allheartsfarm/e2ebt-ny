@@ -1,0 +1,132 @@
+{
+ "id": "free-tax-prep",
+ "title": "File taxes for free and get credits",
+ "category": "money",
+ "basis": "public-guidance",
+ "summary": "Collect tax forms and use NYC Free Tax Prep to file and claim credits like the EITC.",
+ "related": [
+  "retirement-account-cash-out"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "tp",
+   "name": "NYC Free Tax Prep site"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "pr",
+   "name": "Preparer",
+   "pool": "tp"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC Free Tax Prep",
+   "url": "https://www.nyc.gov/site/dca/consumers/file-your-taxes.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Tax season or old returns to file",
+   "to": [
+    "docs"
+   ]
+  },
+  {
+   "id": "docs",
+   "role": "helper",
+   "type": "task",
+   "name": "Collect W-2s, 1099s and ID",
+   "to": [
+    "book"
+   ]
+  },
+  {
+   "id": "book",
+   "role": "helper",
+   "type": "send",
+   "name": "Book in person, drop-off or virtual",
+   "to": [
+    "p_st",
+    "prep"
+   ]
+  },
+  {
+   "id": "prep",
+   "role": "applicant",
+   "type": "task",
+   "name": "Meet the preparer",
+   "to": [
+    "p_prep",
+    "ret"
+   ]
+  },
+  {
+   "id": "ret",
+   "role": "helper",
+   "type": "catch",
+   "name": "Return filed; refund",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Filed"
+  },
+  {
+   "id": "p_st",
+   "role": "pr",
+   "type": "start:message",
+   "name": "Appointment request",
+   "to": [
+    "p_prep"
+   ]
+  },
+  {
+   "id": "p_prep",
+   "role": "pr",
+   "type": "task",
+   "name": "Prepare and e-file",
+   "to": [
+    "p_r"
+   ]
+  },
+  {
+   "id": "p_r",
+   "role": "pr",
+   "type": "send",
+   "name": "Confirm filing",
+   "to": [
+    "ret",
+    "p_end"
+   ]
+  },
+  {
+   "id": "p_end",
+   "role": "pr",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

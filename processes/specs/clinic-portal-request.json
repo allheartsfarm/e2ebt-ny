@@ -1,0 +1,231 @@
+{
+ "id": "clinic-portal-request",
+ "title": "Ask a clinic for help through its patient portal",
+ "category": "health",
+ "basis": "case-observed",
+ "summary": "Send a short request through the patient portal, wait a few business days, and escalate to care coordination or patient experience when there is no answer.",
+ "agencies": [
+  "Community health centers and clinics"
+ ],
+ "tips": [
+  "One request per message",
+  "Name the date you need it by"
+ ],
+ "related": [
+  "medicaid-plan-coverage",
+  "health-home-enrollment"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "clinic",
+   "name": "Clinic"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ct",
+   "name": "Care team",
+   "pool": "clinic"
+  },
+  {
+   "id": "px",
+   "name": "Patient experience",
+   "pool": "clinic"
+  }
+ ],
+ "sources": [
+  {
+   "title": "MyChart (OCHIN community health centers)",
+   "url": "https://mychart.ochin.org/mychart/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need something from a clinic",
+   "to": [
+    "draft"
+   ]
+  },
+  {
+   "id": "draft",
+   "role": "helper",
+   "type": "task",
+   "name": "Draft a short message: what, why, by when",
+   "to": [
+    "send"
+   ]
+  },
+  {
+   "id": "send",
+   "role": "applicant",
+   "type": "send",
+   "name": "Send it through the patient portal",
+   "to": [
+    "c_st",
+    "gw"
+   ],
+   "portal": "mychart",
+   "note": "Many clinics ask that requests go through the portal, not email"
+  },
+  {
+   "id": "gw",
+   "role": "helper",
+   "type": "event",
+   "name": "Reply or silence?",
+   "to": [
+    "reply|Reply",
+    "tmo|No reply"
+   ]
+  },
+  {
+   "id": "reply",
+   "role": "helper",
+   "type": "catch",
+   "name": "Portal reply",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "tmo",
+   "role": "helper",
+   "type": "wait",
+   "name": "Three business days pass",
+   "to": [
+    "esc"
+   ],
+   "timer": "P3D"
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Resolved?",
+   "to": [
+    "end1|Yes",
+    "esc|No"
+   ]
+  },
+  {
+   "id": "esc",
+   "role": "advocate",
+   "type": "send",
+   "name": "Escalate to care coordination or patient experience",
+   "to": [
+    "px_st",
+    "esc_wait"
+   ]
+  },
+  {
+   "id": "esc_wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Escalation answer",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Resolved"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Escalated"
+  },
+  {
+   "id": "c_st",
+   "role": "ct",
+   "type": "start:message",
+   "name": "Message received",
+   "to": [
+    "c_tri"
+   ]
+  },
+  {
+   "id": "c_tri",
+   "role": "ct",
+   "type": "task",
+   "name": "Route to the right staff",
+   "to": [
+    "c_rep"
+   ]
+  },
+  {
+   "id": "c_rep",
+   "role": "ct",
+   "type": "send",
+   "name": "Reply in the portal",
+   "to": [
+    "reply",
+    "c_end"
+   ]
+  },
+  {
+   "id": "c_end",
+   "role": "ct",
+   "type": "end",
+   "name": "Answered"
+  },
+  {
+   "id": "px_st",
+   "role": "px",
+   "type": "start:message",
+   "name": "Escalation received",
+   "to": [
+    "px_rev"
+   ]
+  },
+  {
+   "id": "px_rev",
+   "role": "px",
+   "type": "task",
+   "name": "Review with care coordination",
+   "to": [
+    "px_rep"
+   ]
+  },
+  {
+   "id": "px_rep",
+   "role": "px",
+   "type": "send",
+   "name": "Write back with next steps",
+   "to": [
+    "esc_wait",
+    "px_end"
+   ]
+  },
+  {
+   "id": "px_end",
+   "role": "px",
+   "type": "end",
+   "name": "Closed"
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "id": "cityfheps-voucher",
+ "title": "Get and use a CityFHEPS rental voucher",
+ "category": "housing",
+ "basis": "public-guidance",
+ "summary": "A provider (shelter, Homebase or other) submits the CityFHEPS application; after approval, find a unit within rent limits, pass inspection, sign the lease and renew yearly.",
+ "agencies": [
+  "NYC Human Resources Administration",
+  "NYC Department of Homeless Services"
+ ],
+ "related": [
+  "dhs-single-adult-shelter",
+  "homebase-prevention",
+  "housing-connect-lottery"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hra",
+   "name": "NYC HRA rental assistance"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ra",
+   "name": "Rental assistance unit",
+   "pool": "hra"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC HRA CityFHEPS",
+   "url": "https://www.nyc.gov/site/hra/help/cityfheps.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need help paying rent",
+   "to": [
+    "elig"
+   ]
+  },
+  {
+   "id": "elig",
+   "role": "helper",
+   "type": "task",
+   "name": "Check which eligibility path applies",
+   "to": [
+    "prov"
+   ],
+   "route": "city-initial"
+  },
+  {
+   "id": "prov",
+   "role": "advocate",
+   "type": "task",
+   "name": "Work with the provider who submits",
+   "to": [
+    "sub"
+   ]
+  },
+  {
+   "id": "sub",
+   "role": "advocate",
+   "type": "send",
+   "name": "Provider submits the application",
+   "to": [
+    "h_st",
+    "shop"
+   ]
+  },
+  {
+   "id": "shop",
+   "role": "helper",
+   "type": "catch",
+   "name": "Approval or shopping letter",
+   "to": [
+    "find"
+   ]
+  },
+  {
+   "id": "find",
+   "role": "advocate",
+   "type": "task",
+   "name": "Find a unit within rent limits",
+   "to": [
+    "pkt"
+   ]
+  },
+  {
+   "id": "pkt",
+   "role": "advocate",
+   "type": "send",
+   "name": "Send landlord packet; inspection",
+   "to": [
+    "h_rev",
+    "lease"
+   ]
+  },
+  {
+   "id": "lease",
+   "role": "helper",
+   "type": "catch",
+   "name": "Lease approved",
+   "to": [
+    "sign"
+   ]
+  },
+  {
+   "id": "sign",
+   "role": "applicant",
+   "type": "task",
+   "name": "Sign the lease and move in",
+   "to": [
+    "renew"
+   ]
+  },
+  {
+   "id": "renew",
+   "role": "helper",
+   "type": "task",
+   "name": "Track the yearly renewal",
+   "to": [
+    "end"
+   ],
+   "route": "cityfheps"
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Housed"
+  },
+  {
+   "id": "h_st",
+   "role": "ra",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "h_d"
+   ]
+  },
+  {
+   "id": "h_d",
+   "role": "ra",
+   "type": "send",
+   "name": "Approve; issue shopping letter",
+   "to": [
+    "shop",
+    "h_rev"
+   ]
+  },
+  {
+   "id": "h_rev",
+   "role": "ra",
+   "type": "task",
+   "name": "Review unit packet and inspection",
+   "to": [
+    "h_l"
+   ]
+  },
+  {
+   "id": "h_l",
+   "role": "ra",
+   "type": "send",
+   "name": "Approve lease; start payments",
+   "to": [
+    "lease",
+    "h_end"
+   ]
+  },
+  {
+   "id": "h_end",
+   "role": "ra",
+   "type": "end",
+   "name": "Payments active"
+  }
+ ]
+}

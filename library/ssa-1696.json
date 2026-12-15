@@ -1,0 +1,24 @@
+{
+  "id": "ssa-1696",
+  "title": "SSA-1696 Claimant's Appointment of a Representative",
+  "issuer": "Social Security Administration",
+  "source": "https://www.ssa.gov/forms/ssa-1696.pdf",
+  "blank": {
+    "sha256": null,
+    "pages": null,
+    "fillable": true
+  },
+  "reviewed": true,
+  "expect": [
+    "first_name",
+    "middle_name",
+    "last_name",
+    "ssn"
+  ],
+  "fields": [],
+  "custom": {},
+  "manual": [],
+  "unmapped": [],
+  "prefilledInBlank": [],
+  "notes": "Only Section 1 (claimant name and SSN) is filled. Sections 3, 4 and 7 are the claimant's choices; Sections 2, 5 and 6 are the representative's; Section 8 is signatures. Edition checked: SSA-1696 (12-2024). Download it from the source URL and fill with --new-edition-ok."
+}

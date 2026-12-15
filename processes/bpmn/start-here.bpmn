@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_start_here" targetNamespace="urn:e2ebt:processes" exporter="e2ebt processes.py" exporterVersion="1">
+  <bpmn:collaboration id="Collab">
+    <bpmn:documentation>Ask about access needs and what is urgent today, then open the matching process. Safety first, then shelter, food, money, health coverage and paperwork help.</bpmn:documentation>
+    <bpmn:participant id="Pool_side" name="Applicant side" processRef="Process_side" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_side" name="Applicant side" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_side">
+      <bpmn:lane id="Lane_applicant" name="Applicant">
+        <bpmn:flowNodeRef>crisis</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>shelter</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_helper" name="Helper (AI assistant or trusted person)">
+        <bpmn:flowNodeRef>st</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>acc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>tri</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>urgent</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>food</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>cm</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>done</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_advocate" name="Advocate or case manager">
+        <bpmn:flowNodeRef>cash</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>health</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="st" name="Someone needs help">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="acc" name="Ask about access needs and the best way to reach them">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="tri" name="Ask what is urgent today">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="urgent" name="Most urgent need?">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="crisis" name="Crisis support" calledElement="Process_mental-health-crisis-support">
+      <bpmn:documentation>Process: processes/bpmn/mental-health-crisis-support.bpmn</bpmn:documentation>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="shelter" name="Shelter intake" calledElement="Process_dhs-single-adult-shelter">
+      <bpmn:documentation>Process: processes/bpmn/dhs-single-adult-shelter.bpmn</bpmn:documentation>
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="food" name="Food today" calledElement="Process_food-pantry-emergency-food">
+      <bpmn:documentation>Process: processes/bpmn/food-pantry-emergency-food.bpmn</bpmn:documentation>
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="cash" name="Cash Assistance with SNAP" calledElement="Process_hra-cash-assistance-application">
+      <bpmn:documentation>Process: processes/bpmn/hra-cash-assistance-application.bpmn</bpmn:documentation>
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="health" name="Medicaid" calledElement="Process_medicaid-application">
+      <bpmn:documentation>Process: processes/bpmn/medicaid-application.bpmn</bpmn:documentation>
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="cm" name="Find a case manager" calledElement="Process_case-management-intake">
+      <bpmn:documentation>Process: processes/bpmn/case-management-intake.bpmn</bpmn:documentation>
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="done" name="Next process started">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="st" targetRef="acc" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="acc" targetRef="tri" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="tri" targetRef="urgent" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="urgent" targetRef="crisis" name="Safety" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="urgent" targetRef="shelter" name="No place to sleep" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="urgent" targetRef="food" name="Food today" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="urgent" targetRef="cash" name="Money" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="urgent" targetRef="health" name="Health coverage" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="urgent" targetRef="cm" name="Paperwork help" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="crisis" targetRef="done" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="shelter" targetRef="done" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="food" targetRef="done" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="cash" targetRef="done" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="health" targetRef="done" />
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="cm" targetRef="done" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collab">
+      <bpmndi:BPMNShape id="Pool_side_di" bpmnElement="Pool_side" isHorizontal="true">
+        <dc:Bounds x="90" y="40" width="1150" height="750" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_applicant_di" bpmnElement="Lane_applicant" isHorizontal="true">
+        <dc:Bounds x="120" y="40" width="1120" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_helper_di" bpmnElement="Lane_helper" isHorizontal="true">
+        <dc:Bounds x="120" y="290" width="1120" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_advocate_di" bpmnElement="Lane_advocate" isHorizontal="true">
+        <dc:Bounds x="120" y="540" width="1120" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st_di" bpmnElement="st">
+        <dc:Bounds x="242" y="339" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="200" y="379" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="acc_di" bpmnElement="acc">
+        <dc:Bounds x="365" y="317" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="tri_di" bpmnElement="tri">
+        <dc:Bounds x="540" y="317" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="urgent_di" bpmnElement="urgent">
+        <dc:Bounds x="760" y="332" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="725" y="386" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="crisis_di" bpmnElement="crisis">
+        <dc:Bounds x="890" y="67" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="shelter_di" bpmnElement="shelter">
+        <dc:Bounds x="890" y="182" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="food_di" bpmnElement="food">
+        <dc:Bounds x="890" y="317" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="cash_di" bpmnElement="cash">
+        <dc:Bounds x="890" y="567" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="health_di" bpmnElement="health">
+        <dc:Bounds x="890" y="682" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="cm_di" bpmnElement="cm">
+        <dc:Bounds x="890" y="432" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="done_di" bpmnElement="done">
+        <dc:Bounds x="1117" y="339" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1075" y="379" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="278" y="357" />
+        <di:waypoint x="365" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="505" y="357" />
+        <di:waypoint x="540" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="680" y="357" />
+        <di:waypoint x="760" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="810" y="357" />
+        <di:waypoint x="865" y="357" />
+        <di:waypoint x="865" y="107" />
+        <di:waypoint x="890" y="107" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="814" y="341" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="810" y="357" />
+        <di:waypoint x="865" y="357" />
+        <di:waypoint x="865" y="222" />
+        <di:waypoint x="890" y="222" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="814" y="341" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="810" y="357" />
+        <di:waypoint x="890" y="357" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="814" y="341" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="785" y="382" />
+        <di:waypoint x="785" y="607" />
+        <di:waypoint x="890" y="607" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="791" y="591" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="785" y="382" />
+        <di:waypoint x="785" y="722" />
+        <di:waypoint x="890" y="722" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="791" y="706" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="785" y="382" />
+        <di:waypoint x="785" y="472" />
+        <di:waypoint x="890" y="472" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="791" y="456" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="1030" y="107" />
+        <di:waypoint x="1092" y="107" />
+        <di:waypoint x="1092" y="357" />
+        <di:waypoint x="1117" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="1030" y="222" />
+        <di:waypoint x="1092" y="222" />
+        <di:waypoint x="1092" y="357" />
+        <di:waypoint x="1117" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="1030" y="357" />
+        <di:waypoint x="1117" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="1030" y="607" />
+        <di:waypoint x="1092" y="607" />
+        <di:waypoint x="1092" y="357" />
+        <di:waypoint x="1117" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="1030" y="722" />
+        <di:waypoint x="1092" y="722" />
+        <di:waypoint x="1092" y="357" />
+        <di:waypoint x="1117" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="1030" y="472" />
+        <di:waypoint x="1092" y="472" />
+        <di:waypoint x="1092" y="357" />
+        <di:waypoint x="1117" y="357" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

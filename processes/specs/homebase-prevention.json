@@ -1,0 +1,149 @@
+{
+ "id": "homebase-prevention",
+ "title": "Stay housed with Homebase eviction prevention",
+ "category": "housing",
+ "basis": "public-guidance",
+ "summary": "Homebase offices help people at risk of losing housing with emergency grants, legal referrals, mediation and budgeting.",
+ "related": [
+  "one-shot-deal",
+  "tenant-legal-help",
+  "cityfheps-voucher"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hb",
+   "name": "Homebase office"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "hw",
+   "name": "Homebase caseworker",
+   "pool": "hb"
+  }
+ ],
+ "sources": [
+  {
+   "title": "DHS Homebase",
+   "url": "https://www.nyc.gov/site/dhs/prevention/homebase.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Risk of losing housing",
+   "to": [
+    "find"
+   ]
+  },
+  {
+   "id": "find",
+   "role": "helper",
+   "type": "task",
+   "name": "Find the Homebase office for the zip code",
+   "to": [
+    "contact"
+   ],
+   "route": "service-dir712"
+  },
+  {
+   "id": "contact",
+   "role": "advocate",
+   "type": "send",
+   "name": "Contact Homebase (311 or walk in)",
+   "to": [
+    "h_st",
+    "int"
+   ]
+  },
+  {
+   "id": "int",
+   "role": "applicant",
+   "type": "task",
+   "name": "Intake with lease, income and court papers",
+   "to": [
+    "h_ass",
+    "plan"
+   ]
+  },
+  {
+   "id": "plan",
+   "role": "helper",
+   "type": "catch",
+   "name": "Service plan",
+   "to": [
+    "act"
+   ]
+  },
+  {
+   "id": "act",
+   "role": "advocate",
+   "type": "task",
+   "name": "Follow the plan: grant, mediation, legal help, budget",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Plan in progress"
+  },
+  {
+   "id": "h_st",
+   "role": "hw",
+   "type": "start:message",
+   "name": "Contact received",
+   "to": [
+    "h_ass"
+   ]
+  },
+  {
+   "id": "h_ass",
+   "role": "hw",
+   "type": "task",
+   "name": "Assess eligibility and risk",
+   "to": [
+    "h_p"
+   ]
+  },
+  {
+   "id": "h_p",
+   "role": "hw",
+   "type": "send",
+   "name": "Make a service plan",
+   "to": [
+    "plan",
+    "h_end"
+   ]
+  },
+  {
+   "id": "h_end",
+   "role": "hw",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

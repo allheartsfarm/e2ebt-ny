@@ -1,0 +1,142 @@
+{
+ "id": "mental-health-crisis-support",
+ "title": "Get help in a mental health crisis",
+ "category": "mental-health",
+ "basis": "public-guidance",
+ "summary": "In danger now: call 911 or go to an emergency room. Otherwise call, text or chat 988 for support, a mobile crisis visit or a follow-up.",
+ "related": [
+  "case-management-intake",
+  "adult-spoa-referral"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "c988",
+   "name": "988 Suicide and Crisis Lifeline (NYC 988)"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "cc",
+   "name": "Crisis counselor",
+   "pool": "c988"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC 988",
+   "url": "https://988.nyc.gov/"
+  },
+  {
+   "title": "988 Lifeline",
+   "url": "https://988lifeline.org/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "applicant",
+   "type": "start",
+   "name": "Crisis or urgent mental health need",
+   "to": [
+    "c"
+   ]
+  },
+  {
+   "id": "c",
+   "role": "applicant",
+   "type": "xor",
+   "name": "Danger right now?",
+   "to": [
+    "e|Yes",
+    "l|No"
+   ]
+  },
+  {
+   "id": "e",
+   "role": "applicant",
+   "type": "task",
+   "name": "Call 911 or go to an emergency room",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "l",
+   "role": "applicant",
+   "type": "send",
+   "name": "Call, text or chat 988",
+   "to": [
+    "c_st",
+    "plan"
+   ]
+  },
+  {
+   "id": "plan",
+   "role": "applicant",
+   "type": "task",
+   "name": "Follow the plan: mobile crisis, clinic or follow-up",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "applicant",
+   "type": "end",
+   "name": "Emergency care"
+  },
+  {
+   "id": "end2",
+   "role": "applicant",
+   "type": "end",
+   "name": "Connected to care"
+  },
+  {
+   "id": "c_st",
+   "role": "cc",
+   "type": "start:message",
+   "name": "Contact received",
+   "to": [
+    "c_t"
+   ]
+  },
+  {
+   "id": "c_t",
+   "role": "cc",
+   "type": "task",
+   "name": "Talk and assess",
+   "to": [
+    "c_r"
+   ]
+  },
+  {
+   "id": "c_r",
+   "role": "cc",
+   "type": "task",
+   "name": "Connect to mobile crisis or services",
+   "to": [
+    "c_end"
+   ]
+  },
+  {
+   "id": "c_end",
+   "role": "cc",
+   "type": "end",
+   "name": "Connected"
+  }
+ ]
+}

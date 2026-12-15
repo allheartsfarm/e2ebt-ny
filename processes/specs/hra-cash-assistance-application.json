@@ -1,0 +1,351 @@
+{
+ "id": "hra-cash-assistance-application",
+ "title": "Apply for Cash Assistance (with SNAP and Medicaid)",
+ "category": "cash",
+ "basis": "case-observed",
+ "summary": "Apply through ACCESS HRA, take the eligibility interview, answer the W-113K documentation request by its due date and act on the decision notice.",
+ "who": "NYC residents with low or no income",
+ "agencies": [
+  "NYC Human Resources Administration"
+ ],
+ "documents": [
+  "Photo ID",
+  "Proof of address or a statement of where you stay",
+  "Income and bank records",
+  "Rent or shelter costs",
+  "Medical documentation if health limits work"
+ ],
+ "deadlines": [
+  "Documents are due by the date on the W-113K (often about 10 days)",
+  "Missing the interview can lead to denial; ask to reschedule before it"
+ ],
+ "tips": [
+  "A pending Cash Assistance application also decides SNAP and can include Medicaid",
+  "An upload is not acceptance; check the case shows it",
+  "Ask for a reasonable accommodation in writing if phone calls or office visits are hard"
+ ],
+ "related": [
+  "hra-document-request",
+  "hra-employment-requirements",
+  "fair-hearing",
+  "hra-reasonable-accommodation",
+  "snap-application",
+  "one-shot-deal"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hra",
+   "name": "NYC HRA"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "hra_intake",
+   "name": "HRA intake",
+   "pool": "hra"
+  },
+  {
+   "id": "hra_worker",
+   "name": "HRA eligibility worker",
+   "pool": "hra"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC HRA Cash Assistance",
+   "url": "https://www.nyc.gov/site/hra/help/cash-assistance.page"
+  },
+  {
+   "title": "ACCESS HRA",
+   "url": "https://a069-access.nyc.gov/accesshra/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s_start",
+   "role": "helper",
+   "type": "start",
+   "name": "Need cash, food or health help",
+   "to": [
+    "triage"
+   ]
+  },
+  {
+   "id": "triage",
+   "role": "helper",
+   "type": "task",
+   "name": "Check existing cases, drafts and notices",
+   "to": [
+    "have"
+   ],
+   "route": "cases",
+   "portal": "accesshra"
+  },
+  {
+   "id": "have",
+   "role": "helper",
+   "type": "xor",
+   "name": "Application already open?",
+   "to": [
+    "resume|Saved draft",
+    "prep|None"
+   ]
+  },
+  {
+   "id": "resume",
+   "role": "helper",
+   "type": "task",
+   "name": "Resume the saved draft",
+   "to": [
+    "review"
+   ],
+   "route": "drafts"
+  },
+  {
+   "id": "prep",
+   "role": "helper",
+   "type": "task",
+   "name": "Propose answers from confirmed facts",
+   "to": [
+    "review"
+   ],
+   "note": "gather.py proposes answers with a source for each; the applicant confirms once"
+  },
+  {
+   "id": "review",
+   "role": "applicant",
+   "type": "task",
+   "name": "Approve the answers",
+   "to": [
+    "submit"
+   ]
+  },
+  {
+   "id": "submit",
+   "role": "advocate",
+   "type": "send",
+   "name": "Submit on ACCESS HRA with the applicant",
+   "to": [
+    "h_recv",
+    "receipt"
+   ],
+   "portal": "accesshra",
+   "route": "cash",
+   "note": "The applicant signs and attests; helpers never do"
+  },
+  {
+   "id": "receipt",
+   "role": "helper",
+   "type": "task",
+   "name": "Save the confirmation number privately",
+   "to": [
+    "interview_wait"
+   ]
+  },
+  {
+   "id": "interview_wait",
+   "role": "applicant",
+   "type": "catch",
+   "name": "Interview appointment notice",
+   "to": [
+    "interview"
+   ]
+  },
+  {
+   "id": "interview",
+   "role": "applicant",
+   "type": "task",
+   "name": "Eligibility interview",
+   "to": [
+    "docs_req"
+   ],
+   "note": "Ask for a reasonable accommodation, a callback window or a helper on the line if calls are hard"
+  },
+  {
+   "id": "docs_req",
+   "role": "helper",
+   "type": "catch",
+   "name": "Documentation request (W-113K)",
+   "to": [
+    "docs"
+   ]
+  },
+  {
+   "id": "docs",
+   "role": "advocate",
+   "type": "call",
+   "name": "Answer the documentation request",
+   "to": [
+    "h_docs_recv",
+    "decision_wait"
+   ],
+   "process": "hra-document-request"
+  },
+  {
+   "id": "decision_wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision notice",
+   "to": [
+    "outcome"
+   ]
+  },
+  {
+   "id": "outcome",
+   "role": "helper",
+   "type": "xor",
+   "name": "Outcome?",
+   "to": [
+    "award|Approved",
+    "appeal|Denied or reduced"
+   ]
+  },
+  {
+   "id": "award",
+   "role": "helper",
+   "type": "task",
+   "name": "Check grant, EBT card and next recertification date",
+   "to": [
+    "employ"
+   ]
+  },
+  {
+   "id": "employ",
+   "role": "advocate",
+   "type": "call",
+   "name": "Handle employment appointments or exemption",
+   "to": [
+    "s_end"
+   ],
+   "process": "hra-employment-requirements"
+  },
+  {
+   "id": "appeal",
+   "role": "advocate",
+   "type": "call",
+   "name": "Request a fair hearing",
+   "to": [
+    "s_end2"
+   ],
+   "process": "fair-hearing"
+  },
+  {
+   "id": "s_end",
+   "role": "helper",
+   "type": "end",
+   "name": "Benefits active"
+  },
+  {
+   "id": "s_end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Hearing requested"
+  },
+  {
+   "id": "h_recv",
+   "role": "hra_intake",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "h_sched"
+   ]
+  },
+  {
+   "id": "h_sched",
+   "role": "hra_intake",
+   "type": "send",
+   "name": "Schedule interview",
+   "to": [
+    "interview_wait",
+    "h_interview"
+   ]
+  },
+  {
+   "id": "h_interview",
+   "role": "hra_worker",
+   "type": "task",
+   "name": "Conduct interview",
+   "to": [
+    "h_need"
+   ]
+  },
+  {
+   "id": "h_need",
+   "role": "hra_worker",
+   "type": "xor",
+   "name": "Proof missing?",
+   "to": [
+    "h_w113|Yes",
+    "h_decide|No"
+   ]
+  },
+  {
+   "id": "h_w113",
+   "role": "hra_worker",
+   "type": "send",
+   "name": "Send W-113K documentation request",
+   "to": [
+    "docs_req",
+    "h_docs_recv"
+   ]
+  },
+  {
+   "id": "h_docs_recv",
+   "role": "hra_worker",
+   "type": "receive",
+   "name": "Receive documents",
+   "to": [
+    "h_decide"
+   ],
+   "deadline": {
+    "after": "P10D",
+    "to": "h_decide",
+    "name": "Due date on notice passes"
+   }
+  },
+  {
+   "id": "h_decide",
+   "role": "hra_worker",
+   "type": "task",
+   "name": "Decide eligibility for each program",
+   "to": [
+    "h_notice"
+   ]
+  },
+  {
+   "id": "h_notice",
+   "role": "hra_worker",
+   "type": "send",
+   "name": "Post and mail the decision notice",
+   "to": [
+    "decision_wait",
+    "h_end"
+   ]
+  },
+  {
+   "id": "h_end",
+   "role": "hra_worker",
+   "type": "end",
+   "name": "Case decided"
+  }
+ ]
+}

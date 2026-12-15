@@ -1,0 +1,189 @@
+{
+ "id": "heap-energy-assistance",
+ "title": "Get help with heating bills (HEAP)",
+ "category": "utilities",
+ "basis": "public-guidance",
+ "summary": "Apply for regular HEAP during the season, or emergency HEAP or a One Shot Deal when there is a shutoff or no fuel.",
+ "related": [
+  "one-shot-deal",
+  "lifeline-phone"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "heap",
+   "name": "HEAP office"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "hp",
+   "name": "HEAP worker",
+   "pool": "heap"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYS HEAP",
+   "url": "https://otda.ny.gov/programs/heap/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Heating bill help needed",
+   "to": [
+    "which"
+   ]
+  },
+  {
+   "id": "which",
+   "role": "helper",
+   "type": "xor",
+   "name": "What is needed?",
+   "to": [
+    "reg|Regular help",
+    "emg|Shutoff or no fuel"
+   ]
+  },
+  {
+   "id": "reg",
+   "role": "advocate",
+   "type": "send",
+   "name": "Apply for regular HEAP",
+   "to": [
+    "h_st",
+    "d"
+   ],
+   "route": "heap"
+  },
+  {
+   "id": "d",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision; benefit paid to the utility",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "emg",
+   "role": "advocate",
+   "type": "send",
+   "name": "Apply for emergency HEAP or a One Shot Deal now",
+   "to": [
+    "e_st",
+    "d2"
+   ]
+  },
+  {
+   "id": "d2",
+   "role": "helper",
+   "type": "catch",
+   "name": "Emergency decision",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Benefit paid"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Emergency handled"
+  },
+  {
+   "id": "h_st",
+   "role": "hp",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "h_v"
+   ]
+  },
+  {
+   "id": "h_v",
+   "role": "hp",
+   "type": "task",
+   "name": "Check eligibility",
+   "to": [
+    "h_d"
+   ]
+  },
+  {
+   "id": "h_d",
+   "role": "hp",
+   "type": "send",
+   "name": "Send decision",
+   "to": [
+    "d",
+    "h_end"
+   ]
+  },
+  {
+   "id": "h_end",
+   "role": "hp",
+   "type": "end",
+   "name": "Done"
+  },
+  {
+   "id": "e_st",
+   "role": "hp",
+   "type": "start:message",
+   "name": "Emergency request",
+   "to": [
+    "e_v"
+   ]
+  },
+  {
+   "id": "e_v",
+   "role": "hp",
+   "type": "task",
+   "name": "Check shutoff notice and eligibility",
+   "to": [
+    "e_d"
+   ]
+  },
+  {
+   "id": "e_d",
+   "role": "hp",
+   "type": "send",
+   "name": "Send emergency decision",
+   "to": [
+    "d2",
+    "e_end"
+   ]
+  },
+  {
+   "id": "e_end",
+   "role": "hp",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

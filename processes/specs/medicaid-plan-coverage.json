@@ -1,0 +1,288 @@
+{
+ "id": "medicaid-plan-coverage",
+ "title": "Get a service covered by a Medicaid health plan",
+ "category": "health",
+ "basis": "case-observed",
+ "summary": "Ask the clinician for a referral or prior authorization, ask the plan whether the service is covered and in network, and appeal a denial.",
+ "agencies": [
+  "Medicaid managed care plans",
+  "NYS Department of Health",
+  "Clinics"
+ ],
+ "documents": [
+  "Plan member ID",
+  "Referral or prescription",
+  "Denial letter"
+ ],
+ "deadlines": [
+  "The appeal deadline printed on the denial letter"
+ ],
+ "tips": [
+  "Ask the plan for the in-network list in writing",
+  "Some plans have care coordinators who can make the calls"
+ ],
+ "related": [
+  "clinic-portal-request",
+  "fair-hearing",
+  "medicaid-application",
+  "medicaid-transportation"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "clinic",
+   "name": "Clinic or provider"
+  },
+  {
+   "id": "plan",
+   "name": "Medicaid managed care plan"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "cl",
+   "name": "Clinician and referral staff",
+   "pool": "clinic"
+  },
+  {
+   "id": "pl",
+   "name": "Plan member services and utilization review",
+   "pool": "plan"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYS DFS external appeals",
+   "url": "https://www.dfs.ny.gov/complaints/file_external_appeal"
+  },
+  {
+   "title": "NYS Medicaid managed care",
+   "url": "https://www.health.ny.gov/health_care/managed_care/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need a service covered",
+   "to": [
+    "ask"
+   ]
+  },
+  {
+   "id": "ask",
+   "role": "helper",
+   "type": "task",
+   "name": "Write the service, codes if known and the reason in plain words",
+   "to": [
+    "ref"
+   ]
+  },
+  {
+   "id": "ref",
+   "role": "advocate",
+   "type": "send",
+   "name": "Ask the clinician for a referral or prior authorization",
+   "to": [
+    "c_st",
+    "planq"
+   ]
+  },
+  {
+   "id": "planq",
+   "role": "advocate",
+   "type": "send",
+   "name": "Ask member services: covered, and who is in network?",
+   "to": [
+    "p_st",
+    "wait"
+   ]
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Plan answer or determination",
+   "to": [
+    "cov"
+   ]
+  },
+  {
+   "id": "cov",
+   "role": "helper",
+   "type": "xor",
+   "name": "Covered?",
+   "to": [
+    "book|Yes",
+    "appeal|Denied"
+   ]
+  },
+  {
+   "id": "book",
+   "role": "helper",
+   "type": "task",
+   "name": "Book an in-network provider; keep the authorization number",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "appeal",
+   "role": "advocate",
+   "type": "send",
+   "name": "File an internal appeal with the plan",
+   "to": [
+    "p_ap",
+    "aw"
+   ],
+   "note": "The denial letter gives the appeal deadline"
+  },
+  {
+   "id": "aw",
+   "role": "helper",
+   "type": "catch",
+   "name": "Appeal decision",
+   "to": [
+    "won"
+   ]
+  },
+  {
+   "id": "won",
+   "role": "helper",
+   "type": "xor",
+   "name": "Approved on appeal?",
+   "to": [
+    "book|Yes",
+    "ext|No"
+   ]
+  },
+  {
+   "id": "ext",
+   "role": "advocate",
+   "type": "task",
+   "name": "Ask for a fair hearing or external appeal",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Service booked"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Escalated"
+  },
+  {
+   "id": "c_st",
+   "role": "cl",
+   "type": "start:message",
+   "name": "Referral request",
+   "to": [
+    "c_do"
+   ]
+  },
+  {
+   "id": "c_do",
+   "role": "cl",
+   "type": "task",
+   "name": "Write referral; send prior authorization to plan",
+   "to": [
+    "p_rev",
+    "c_end"
+   ]
+  },
+  {
+   "id": "c_end",
+   "role": "cl",
+   "type": "end",
+   "name": "Referral sent"
+  },
+  {
+   "id": "p_st",
+   "role": "pl",
+   "type": "start:message",
+   "name": "Question or authorization received",
+   "to": [
+    "p_rev"
+   ]
+  },
+  {
+   "id": "p_rev",
+   "role": "pl",
+   "type": "task",
+   "name": "Review coverage and medical necessity",
+   "to": [
+    "p_dec"
+   ]
+  },
+  {
+   "id": "p_dec",
+   "role": "pl",
+   "type": "send",
+   "name": "Send determination",
+   "to": [
+    "wait",
+    "p_more"
+   ]
+  },
+  {
+   "id": "p_more",
+   "role": "pl",
+   "type": "xor",
+   "name": "Appeal filed?",
+   "to": [
+    "p_ap|Yes",
+    "p_end|No"
+   ]
+  },
+  {
+   "id": "p_ap",
+   "role": "pl",
+   "type": "task",
+   "name": "Review appeal",
+   "to": [
+    "p_apd"
+   ]
+  },
+  {
+   "id": "p_apd",
+   "role": "pl",
+   "type": "send",
+   "name": "Send appeal decision",
+   "to": [
+    "aw",
+    "p_end"
+   ]
+  },
+  {
+   "id": "p_end",
+   "role": "pl",
+   "type": "end",
+   "name": "Closed"
+  }
+ ]
+}

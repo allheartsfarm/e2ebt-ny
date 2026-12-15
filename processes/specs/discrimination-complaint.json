@@ -1,0 +1,254 @@
+{
+ "id": "discrimination-complaint",
+ "title": "File a disability discrimination complaint about a job",
+ "category": "legal",
+ "basis": "case-observed",
+ "summary": "Check the deadline, choose the right agency, do an intake interview, sign the charge, and go through mediation or investigation.",
+ "agencies": [
+  "EEOC",
+  "NYS Division of Human Rights",
+  "NYC Commission on Human Rights",
+  "Other state civil rights agencies"
+ ],
+ "deadlines": [
+  "EEOC: usually 180 or 300 days from the event; state and city deadlines differ"
+ ],
+ "related": [
+  "advocacy-legal-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "agency",
+   "name": "Civil rights agency (EEOC, state or city)"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "cr",
+   "name": "Intake and investigator",
+   "pool": "agency"
+  }
+ ],
+ "sources": [
+  {
+   "title": "EEOC: filing a charge",
+   "url": "https://www.eeoc.gov/filing-charge-discrimination"
+  },
+  {
+   "title": "NYS Division of Human Rights",
+   "url": "https://dhr.ny.gov/"
+  },
+  {
+   "title": "NYC Commission on Human Rights",
+   "url": "https://www.nyc.gov/site/cchr/index.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Treated unfairly at work because of disability",
+   "to": [
+    "dl"
+   ]
+  },
+  {
+   "id": "dl",
+   "role": "helper",
+   "type": "task",
+   "name": "Check filing deadlines (they differ by agency)",
+   "to": [
+    "where"
+   ]
+  },
+  {
+   "id": "where",
+   "role": "helper",
+   "type": "task",
+   "name": "Choose the agency for where the job was",
+   "to": [
+    "intake"
+   ]
+  },
+  {
+   "id": "intake",
+   "role": "advocate",
+   "type": "send",
+   "name": "Submit an intake inquiry",
+   "to": [
+    "a_st",
+    "interview"
+   ]
+  },
+  {
+   "id": "interview",
+   "role": "applicant",
+   "type": "task",
+   "name": "Intake interview",
+   "to": [
+    "a_int",
+    "wait"
+   ]
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Charge drafted for signature",
+   "to": [
+    "sign"
+   ]
+  },
+  {
+   "id": "sign",
+   "role": "applicant",
+   "type": "task",
+   "name": "Review and sign the charge",
+   "to": [
+    "a_rec",
+    "med"
+   ]
+  },
+  {
+   "id": "med",
+   "role": "helper",
+   "type": "catch",
+   "name": "Mediation offer or update",
+   "to": [
+    "mx"
+   ]
+  },
+  {
+   "id": "mx",
+   "role": "helper",
+   "type": "xor",
+   "name": "Mediate?",
+   "to": [
+    "mediate|Yes",
+    "inv|No"
+   ]
+  },
+  {
+   "id": "mediate",
+   "role": "applicant",
+   "type": "task",
+   "name": "Mediation with support",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "inv",
+   "role": "helper",
+   "type": "catch",
+   "name": "Findings or right-to-sue notice",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Mediated"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Findings received"
+  },
+  {
+   "id": "a_st",
+   "role": "cr",
+   "type": "start:message",
+   "name": "Inquiry received",
+   "to": [
+    "a_int"
+   ]
+  },
+  {
+   "id": "a_int",
+   "role": "cr",
+   "type": "task",
+   "name": "Intake interview",
+   "to": [
+    "a_ch"
+   ]
+  },
+  {
+   "id": "a_ch",
+   "role": "cr",
+   "type": "send",
+   "name": "Draft the charge",
+   "to": [
+    "wait",
+    "a_rec"
+   ]
+  },
+  {
+   "id": "a_rec",
+   "role": "cr",
+   "type": "receive",
+   "name": "Receive signed charge",
+   "to": [
+    "a_notify"
+   ]
+  },
+  {
+   "id": "a_notify",
+   "role": "cr",
+   "type": "send",
+   "name": "Notify employer; offer mediation",
+   "to": [
+    "med",
+    "a_invg"
+   ]
+  },
+  {
+   "id": "a_invg",
+   "role": "cr",
+   "type": "task",
+   "name": "Investigate",
+   "to": [
+    "a_res"
+   ]
+  },
+  {
+   "id": "a_res",
+   "role": "cr",
+   "type": "send",
+   "name": "Issue findings or notice",
+   "to": [
+    "inv",
+    "a_end"
+   ]
+  },
+  {
+   "id": "a_end",
+   "role": "cr",
+   "type": "end",
+   "name": "Closed"
+  }
+ ]
+}

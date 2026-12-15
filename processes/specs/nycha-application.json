@@ -1,0 +1,179 @@
+{
+ "id": "nycha-application",
+ "title": "Apply for NYCHA public housing",
+ "category": "housing",
+ "basis": "public-guidance",
+ "summary": "Apply through NYCHA, keep the application updated while on the waitlist, and complete the eligibility interview when invited.",
+ "related": [
+  "housing-connect-lottery"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "nycha",
+   "name": "NYCHA"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "nc",
+   "name": "Applications staff",
+   "pool": "nycha"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYCHA apply for housing",
+   "url": "https://www.nyc.gov/site/nycha/eligibility/apply.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Want public housing",
+   "to": [
+    "app"
+   ]
+  },
+  {
+   "id": "app",
+   "role": "helper",
+   "type": "send",
+   "name": "Apply online",
+   "to": [
+    "n_st",
+    "conf"
+   ]
+  },
+  {
+   "id": "conf",
+   "role": "helper",
+   "type": "catch",
+   "name": "Application number",
+   "to": [
+    "upd"
+   ]
+  },
+  {
+   "id": "upd",
+   "role": "helper",
+   "type": "task",
+   "name": "Update the application when anything changes",
+   "to": [
+    "inv"
+   ]
+  },
+  {
+   "id": "inv",
+   "role": "helper",
+   "type": "catch",
+   "name": "Eligibility interview invite",
+   "to": [
+    "int"
+   ]
+  },
+  {
+   "id": "int",
+   "role": "applicant",
+   "type": "task",
+   "name": "Interview with documents",
+   "to": [
+    "n_r",
+    "res"
+   ]
+  },
+  {
+   "id": "res",
+   "role": "helper",
+   "type": "catch",
+   "name": "Offer or decision",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Decided"
+  },
+  {
+   "id": "n_st",
+   "role": "nc",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "n_c"
+   ]
+  },
+  {
+   "id": "n_c",
+   "role": "nc",
+   "type": "send",
+   "name": "Confirm application",
+   "to": [
+    "conf",
+    "n_w"
+   ]
+  },
+  {
+   "id": "n_w",
+   "role": "nc",
+   "type": "task",
+   "name": "Waitlist by priority",
+   "to": [
+    "n_i"
+   ]
+  },
+  {
+   "id": "n_i",
+   "role": "nc",
+   "type": "send",
+   "name": "Invite to interview",
+   "to": [
+    "inv",
+    "n_r"
+   ]
+  },
+  {
+   "id": "n_r",
+   "role": "nc",
+   "type": "task",
+   "name": "Verify eligibility",
+   "to": [
+    "n_o"
+   ]
+  },
+  {
+   "id": "n_o",
+   "role": "nc",
+   "type": "send",
+   "name": "Offer or decision",
+   "to": [
+    "res",
+    "n_end"
+   ]
+  },
+  {
+   "id": "n_end",
+   "role": "nc",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

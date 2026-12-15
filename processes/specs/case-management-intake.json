@@ -1,0 +1,189 @@
+{
+ "id": "case-management-intake",
+ "title": "Find hands-on help with paperwork (case management)",
+ "category": "care-management",
+ "basis": "case-observed",
+ "summary": "Send one short request to several programs, sort the replies (intake offered, phone only, not eligible), ask for accommodations and follow referrals until someone takes the case.",
+ "agencies": [
+  "Care coordination programs",
+  "Transitional services",
+  "HIV/AIDS service organizations",
+  "Family service agencies"
+ ],
+ "tips": [
+  "Some programs only take referrals through a central phone line; ask whether email works",
+  "Tell each program only what was tried, not who else is helping"
+ ],
+ "related": [
+  "health-home-enrollment",
+  "aps-referral",
+  "document-first-intake",
+  "advocacy-legal-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "org",
+   "name": "Case management program"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ci",
+   "name": "Intake or central registration",
+   "pool": "org"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC Well and 988 (connections to care)",
+   "url": "https://988.nyc.gov/"
+  },
+  {
+   "title": "Health Homes",
+   "url": "https://www.health.ny.gov/health_care/medicaid/program/medicaid_health_homes/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need hands-on help with paperwork",
+   "to": [
+    "list"
+   ]
+  },
+  {
+   "id": "list",
+   "role": "helper",
+   "type": "task",
+   "name": "List what needs doing and the deadlines",
+   "to": [
+    "ask"
+   ]
+  },
+  {
+   "id": "ask",
+   "role": "helper",
+   "type": "send",
+   "name": "Email programs one short request each",
+   "to": [
+    "o_st",
+    "rep"
+   ]
+  },
+  {
+   "id": "rep",
+   "role": "helper",
+   "type": "catch",
+   "name": "Reply",
+   "to": [
+    "kind"
+   ]
+  },
+  {
+   "id": "kind",
+   "role": "helper",
+   "type": "xor",
+   "name": "Reply type?",
+   "to": [
+    "book|Intake offered",
+    "call|Phone only",
+    "ref|Not eligible or referral"
+   ]
+  },
+  {
+   "id": "call",
+   "role": "helper",
+   "type": "send",
+   "name": "Ask for a supported call or in-person option",
+   "to": [
+    "o_scr",
+    "rep"
+   ]
+  },
+  {
+   "id": "book",
+   "role": "applicant",
+   "type": "task",
+   "name": "Attend intake, in person if possible",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "ref",
+   "role": "helper",
+   "type": "task",
+   "name": "Follow the referral",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Case manager found"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Referred"
+  },
+  {
+   "id": "o_st",
+   "role": "ci",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "o_scr"
+   ]
+  },
+  {
+   "id": "o_scr",
+   "role": "ci",
+   "type": "task",
+   "name": "Check eligibility and capacity",
+   "to": [
+    "o_rep"
+   ]
+  },
+  {
+   "id": "o_rep",
+   "role": "ci",
+   "type": "send",
+   "name": "Offer intake, phone screen or referral",
+   "to": [
+    "rep",
+    "o_end"
+   ]
+  },
+  {
+   "id": "o_end",
+   "role": "ci",
+   "type": "end",
+   "name": "Answered"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "id": "aps-referral",
+ "title": "Refer an adult to Adult Protective Services",
+ "category": "disability",
+ "basis": "case-observed",
+ "summary": "Refer an adult who cannot manage their own needs, money or safety without help; APS screens, visits, assesses and may provide a caseworker.",
+ "agencies": [
+  "NYC Human Resources Administration"
+ ],
+ "tips": [
+  "APS serves adults 18+ who cannot protect themselves and have no one willing and able to help"
+ ],
+ "related": [
+  "case-management-intake",
+  "health-home-enrollment"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "aps",
+   "name": "NYC Adult Protective Services"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ap",
+   "name": "APS caseworker",
+   "pool": "aps"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC HRA Adult Protective Services",
+   "url": "https://www.nyc.gov/site/hra/help/adult-protective-services.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Adult at risk without help",
+   "to": [
+    "assess"
+   ]
+  },
+  {
+   "id": "assess",
+   "role": "helper",
+   "type": "task",
+   "name": "Describe the risk: needs, money, safety",
+   "to": [
+    "who"
+   ]
+  },
+  {
+   "id": "who",
+   "role": "helper",
+   "type": "xor",
+   "name": "Who refers?",
+   "to": [
+    "send|Self or helper",
+    "prof|Provider or agency"
+   ]
+  },
+  {
+   "id": "prof",
+   "role": "advocate",
+   "type": "task",
+   "name": "Ask the provider or agency to refer",
+   "to": [
+    "send"
+   ]
+  },
+  {
+   "id": "send",
+   "role": "advocate",
+   "type": "send",
+   "name": "Send the referral (phone, online or email)",
+   "to": [
+    "a_st",
+    "wait"
+   ],
+   "route": "service-dir910"
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Visit scheduled",
+   "to": [
+    "visit"
+   ]
+  },
+  {
+   "id": "visit",
+   "role": "applicant",
+   "type": "task",
+   "name": "Home or field visit",
+   "to": [
+    "a_ass",
+    "res"
+   ]
+  },
+  {
+   "id": "res",
+   "role": "helper",
+   "type": "catch",
+   "name": "Eligibility decision",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Accepted?",
+   "to": [
+    "plan|Yes",
+    "else|No"
+   ]
+  },
+  {
+   "id": "plan",
+   "role": "advocate",
+   "type": "task",
+   "name": "Work with the APS caseworker on a service plan",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "else",
+   "role": "helper",
+   "type": "task",
+   "name": "Ask about other services named in the decision",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "APS services"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Other help"
+  },
+  {
+   "id": "a_st",
+   "role": "ap",
+   "type": "start:message",
+   "name": "Referral received",
+   "to": [
+    "a_scr"
+   ]
+  },
+  {
+   "id": "a_scr",
+   "role": "ap",
+   "type": "task",
+   "name": "Screen the referral",
+   "to": [
+    "a_vis"
+   ]
+  },
+  {
+   "id": "a_vis",
+   "role": "ap",
+   "type": "send",
+   "name": "Arrange a visit",
+   "to": [
+    "wait",
+    "a_ass"
+   ]
+  },
+  {
+   "id": "a_ass",
+   "role": "ap",
+   "type": "task",
+   "name": "Assess",
+   "to": [
+    "a_dec"
+   ]
+  },
+  {
+   "id": "a_dec",
+   "role": "ap",
+   "type": "send",
+   "name": "Decide and notify",
+   "to": [
+    "res",
+    "a_end"
+   ]
+  },
+  {
+   "id": "a_end",
+   "role": "ap",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

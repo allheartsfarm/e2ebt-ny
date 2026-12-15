@@ -1,0 +1,419 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_fair_hearing" targetNamespace="urn:e2ebt:processes" exporter="e2ebt processes.py" exporterVersion="1">
+  <bpmn:collaboration id="Collab">
+    <bpmn:documentation>Ask the NYS Office of Temporary and Disability Assistance for a hearing, keep aid continuing when possible, prepare evidence, attend and make sure the agency complies.</bpmn:documentation>
+    <bpmn:participant id="Pool_side" name="Applicant side" processRef="Process_side" />
+    <bpmn:participant id="Pool_otda" name="NYS OTDA and the local agency" processRef="Process_otda" />
+    <bpmn:messageFlow id="Msg_1" sourceRef="req" targetRef="o_st" />
+    <bpmn:messageFlow id="Msg_2" sourceRef="attend" targetRef="o_hold" />
+    <bpmn:messageFlow id="Msg_3" sourceRef="o_sched" targetRef="wait" />
+    <bpmn:messageFlow id="Msg_4" sourceRef="o_dec" targetRef="dec" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_side" name="Applicant side" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_side">
+      <bpmn:lane id="Lane_applicant" name="Applicant">
+        <bpmn:flowNodeRef>attend</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_helper" name="Helper (AI assistant or trusted person)">
+        <bpmn:flowNodeRef>st</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>read</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>evid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>conf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>settle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dec</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>won</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end3</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_advocate" name="Advocate or case manager">
+        <bpmn:flowNodeRef>req</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>comply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>more</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="st" name="Adverse notice arrives">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="st_def" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="read" name="Find the hearing deadline on the notice">
+      <bpmn:documentation>Asking before the effective date can keep aid continuing</bpmn:documentation>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="req" name="Request a hearing (online, phone, fax or mail)">
+      <bpmn:documentation>HRA route: node run.mjs route hearing</bpmn:documentation>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="wait" name="Hearing notice with date">
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="wait_def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="evid" name="Request the case file and gather evidence">
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="conf" name="Agency offers to fix it first?">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_6</bpmn:outgoing>
+      <bpmn:outgoing>Flow_7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="settle" name="Get the fix in writing and confirm it on the case">
+      <bpmn:incoming>Flow_6</bpmn:incoming>
+      <bpmn:outgoing>Flow_8</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="attend" name="Attend the hearing with an advocate">
+      <bpmn:incoming>Flow_7</bpmn:incoming>
+      <bpmn:outgoing>Flow_9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:intermediateCatchEvent id="dec" name="Decision after hearing">
+      <bpmn:incoming>Flow_9</bpmn:incoming>
+      <bpmn:outgoing>Flow_10</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="dec_def" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:exclusiveGateway id="won" name="Won?">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+      <bpmn:outgoing>Flow_12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="comply" name="Check compliance; report if not done">
+      <bpmn:incoming>Flow_11</bpmn:incoming>
+      <bpmn:outgoing>Flow_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="more" name="Ask a legal service about next options">
+      <bpmn:incoming>Flow_12</bpmn:incoming>
+      <bpmn:outgoing>Flow_14</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="end1" name="Resolved before hearing">
+      <bpmn:incoming>Flow_8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end2" name="Decision carried out">
+      <bpmn:incoming>Flow_13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end3" name="Referred for legal options">
+      <bpmn:incoming>Flow_14</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="st" targetRef="read" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="read" targetRef="req" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="req" targetRef="wait" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="wait" targetRef="evid" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="evid" targetRef="conf" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="conf" targetRef="settle" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="conf" targetRef="attend" name="No" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="settle" targetRef="end1" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="attend" targetRef="dec" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="dec" targetRef="won" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="won" targetRef="comply" name="Yes" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="won" targetRef="more" name="No" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="comply" targetRef="end2" />
+    <bpmn:sequenceFlow id="Flow_14" sourceRef="more" targetRef="end3" />
+  </bpmn:process>
+  <bpmn:process id="Process_otda" name="NYS OTDA and the local agency" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_otda">
+      <bpmn:lane id="Lane_oah" name="OTDA Office of Administrative Hearings">
+        <bpmn:flowNodeRef>o_st</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_sched</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_hold</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_dec</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_hu" name="Agency hearing unit">
+        <bpmn:flowNodeRef>hu_conf</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hu_comply</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>o_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="o_st" name="Request received">
+      <bpmn:outgoing>Flow_15</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="o_st_def" />
+    </bpmn:startEvent>
+    <bpmn:sendTask id="o_sched" name="Schedule and send hearing notice">
+      <bpmn:incoming>Flow_15</bpmn:incoming>
+      <bpmn:outgoing>Flow_16</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="hu_conf" name="Review case; may offer to fix it">
+      <bpmn:incoming>Flow_16</bpmn:incoming>
+      <bpmn:outgoing>Flow_17</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="o_hold" name="Hold hearing">
+      <bpmn:incoming>Flow_17</bpmn:incoming>
+      <bpmn:outgoing>Flow_18</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="o_dec" name="Issue decision">
+      <bpmn:incoming>Flow_18</bpmn:incoming>
+      <bpmn:outgoing>Flow_19</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="hu_comply" name="Carry out the decision">
+      <bpmn:incoming>Flow_19</bpmn:incoming>
+      <bpmn:outgoing>Flow_20</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="o_end" name="Closed">
+      <bpmn:incoming>Flow_20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_15" sourceRef="o_st" targetRef="o_sched" />
+    <bpmn:sequenceFlow id="Flow_16" sourceRef="o_sched" targetRef="hu_conf" />
+    <bpmn:sequenceFlow id="Flow_17" sourceRef="hu_conf" targetRef="o_hold" />
+    <bpmn:sequenceFlow id="Flow_18" sourceRef="o_hold" targetRef="o_dec" />
+    <bpmn:sequenceFlow id="Flow_19" sourceRef="o_dec" targetRef="hu_comply" />
+    <bpmn:sequenceFlow id="Flow_20" sourceRef="hu_comply" targetRef="o_end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collab">
+      <bpmndi:BPMNShape id="Pool_side_di" bpmnElement="Pool_side" isHorizontal="true">
+        <dc:Bounds x="90" y="40" width="2725" height="635" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_otda_di" bpmnElement="Pool_otda" isHorizontal="true">
+        <dc:Bounds x="90" y="715" width="2725" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_applicant_di" bpmnElement="Lane_applicant" isHorizontal="true">
+        <dc:Bounds x="120" y="40" width="2695" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_helper_di" bpmnElement="Lane_helper" isHorizontal="true">
+        <dc:Bounds x="120" y="175" width="2695" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_advocate_di" bpmnElement="Lane_advocate" isHorizontal="true">
+        <dc:Bounds x="120" y="425" width="2695" height="250" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_oah_di" bpmnElement="Lane_oah" isHorizontal="true">
+        <dc:Bounds x="120" y="715" width="2695" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_hu_di" bpmnElement="Lane_hu" isHorizontal="true">
+        <dc:Bounds x="120" y="850" width="2695" height="135" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st_di" bpmnElement="st">
+        <dc:Bounds x="242" y="224" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="200" y="264" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="read_di" bpmnElement="read">
+        <dc:Bounds x="365" y="202" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="req_di" bpmnElement="req">
+        <dc:Bounds x="540" y="452" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="wait_di" bpmnElement="wait">
+        <dc:Bounds x="1117" y="224" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1075" y="264" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="evid_di" bpmnElement="evid">
+        <dc:Bounds x="1240" y="202" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="conf_di" bpmnElement="conf">
+        <dc:Bounds x="1460" y="217" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1425" y="271" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="settle_di" bpmnElement="settle">
+        <dc:Bounds x="1590" y="202" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="attend_di" bpmnElement="attend">
+        <dc:Bounds x="1590" y="67" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dec_di" bpmnElement="dec">
+        <dc:Bounds x="2167" y="224" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2125" y="264" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="won_di" bpmnElement="won">
+        <dc:Bounds x="2335" y="217" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2300" y="271" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="comply_di" bpmnElement="comply">
+        <dc:Bounds x="2465" y="452" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="more_di" bpmnElement="more">
+        <dc:Bounds x="2465" y="567" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end1_di" bpmnElement="end1">
+        <dc:Bounds x="1817" y="224" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1775" y="264" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end2_di" bpmnElement="end2">
+        <dc:Bounds x="2692" y="224" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2650" y="264" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end3_di" bpmnElement="end3">
+        <dc:Bounds x="2692" y="339" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2650" y="379" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o_st_di" bpmnElement="o_st">
+        <dc:Bounds x="767" y="764" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="725" y="804" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o_sched_di" bpmnElement="o_sched">
+        <dc:Bounds x="890" y="742" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hu_conf_di" bpmnElement="hu_conf">
+        <dc:Bounds x="1065" y="877" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o_hold_di" bpmnElement="o_hold">
+        <dc:Bounds x="1765" y="742" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o_dec_di" bpmnElement="o_dec">
+        <dc:Bounds x="1940" y="742" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hu_comply_di" bpmnElement="hu_comply">
+        <dc:Bounds x="2115" y="877" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="o_end_di" bpmnElement="o_end">
+        <dc:Bounds x="2342" y="899" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2300" y="939" width="120" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="278" y="242" />
+        <di:waypoint x="365" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="505" y="242" />
+        <di:waypoint x="515" y="242" />
+        <di:waypoint x="515" y="492" />
+        <di:waypoint x="540" y="492" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3">
+        <di:waypoint x="680" y="492" />
+        <di:waypoint x="1092" y="492" />
+        <di:waypoint x="1092" y="242" />
+        <di:waypoint x="1117" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4">
+        <di:waypoint x="1153" y="242" />
+        <di:waypoint x="1240" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5">
+        <di:waypoint x="1380" y="242" />
+        <di:waypoint x="1460" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6">
+        <di:waypoint x="1510" y="242" />
+        <di:waypoint x="1590" y="242" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1514" y="226" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7">
+        <di:waypoint x="1510" y="242" />
+        <di:waypoint x="1565" y="242" />
+        <di:waypoint x="1565" y="107" />
+        <di:waypoint x="1590" y="107" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1514" y="226" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_8_di" bpmnElement="Flow_8">
+        <di:waypoint x="1730" y="242" />
+        <di:waypoint x="1817" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_9_di" bpmnElement="Flow_9">
+        <di:waypoint x="1730" y="107" />
+        <di:waypoint x="2142" y="107" />
+        <di:waypoint x="2142" y="242" />
+        <di:waypoint x="2167" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10">
+        <di:waypoint x="2203" y="242" />
+        <di:waypoint x="2335" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11">
+        <di:waypoint x="2360" y="267" />
+        <di:waypoint x="2360" y="492" />
+        <di:waypoint x="2465" y="492" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2366" y="476" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12">
+        <di:waypoint x="2360" y="267" />
+        <di:waypoint x="2360" y="607" />
+        <di:waypoint x="2465" y="607" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2366" y="591" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13">
+        <di:waypoint x="2605" y="492" />
+        <di:waypoint x="2667" y="492" />
+        <di:waypoint x="2667" y="242" />
+        <di:waypoint x="2692" y="242" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14">
+        <di:waypoint x="2605" y="607" />
+        <di:waypoint x="2667" y="607" />
+        <di:waypoint x="2667" y="357" />
+        <di:waypoint x="2692" y="357" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15">
+        <di:waypoint x="803" y="782" />
+        <di:waypoint x="890" y="782" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16">
+        <di:waypoint x="1030" y="782" />
+        <di:waypoint x="1040" y="782" />
+        <di:waypoint x="1040" y="917" />
+        <di:waypoint x="1065" y="917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17">
+        <di:waypoint x="1205" y="917" />
+        <di:waypoint x="1740" y="917" />
+        <di:waypoint x="1740" y="782" />
+        <di:waypoint x="1765" y="782" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18">
+        <di:waypoint x="1905" y="782" />
+        <di:waypoint x="1940" y="782" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19">
+        <di:waypoint x="2080" y="782" />
+        <di:waypoint x="2090" y="782" />
+        <di:waypoint x="2090" y="917" />
+        <di:waypoint x="2115" y="917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20">
+        <di:waypoint x="2255" y="917" />
+        <di:waypoint x="2342" y="917" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_1_di" bpmnElement="Msg_1">
+        <di:waypoint x="610" y="532" />
+        <di:waypoint x="610" y="648" />
+        <di:waypoint x="785" y="648" />
+        <di:waypoint x="785" y="764" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2">
+        <di:waypoint x="1660" y="147" />
+        <di:waypoint x="1660" y="444" />
+        <di:waypoint x="1835" y="444" />
+        <di:waypoint x="1835" y="742" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_3_di" bpmnElement="Msg_3">
+        <di:waypoint x="960" y="742" />
+        <di:waypoint x="960" y="501" />
+        <di:waypoint x="1135" y="501" />
+        <di:waypoint x="1135" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Msg_4_di" bpmnElement="Msg_4">
+        <di:waypoint x="2010" y="742" />
+        <di:waypoint x="2010" y="501" />
+        <di:waypoint x="2185" y="501" />
+        <di:waypoint x="2185" y="260" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

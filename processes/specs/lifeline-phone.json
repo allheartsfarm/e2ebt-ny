@@ -1,0 +1,132 @@
+{
+ "id": "lifeline-phone",
+ "title": "Get a Lifeline discount on phone or internet",
+ "category": "utilities",
+ "basis": "public-guidance",
+ "summary": "People on SNAP, Medicaid, SSI and other programs qualify for a monthly phone or internet discount through a Lifeline provider.",
+ "related": [
+  "snap-application",
+  "medicaid-application"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "nv",
+   "name": "Lifeline National Verifier"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "lv",
+   "name": "Verifier",
+   "pool": "nv"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Lifeline",
+   "url": "https://www.lifelinesupport.org/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need an affordable phone",
+   "to": [
+    "elig"
+   ]
+  },
+  {
+   "id": "elig",
+   "role": "helper",
+   "type": "task",
+   "name": "Check eligibility through a qualifying program",
+   "to": [
+    "app"
+   ]
+  },
+  {
+   "id": "app",
+   "role": "helper",
+   "type": "send",
+   "name": "Apply via the National Verifier or a provider",
+   "to": [
+    "v_st",
+    "d"
+   ]
+  },
+  {
+   "id": "d",
+   "role": "helper",
+   "type": "catch",
+   "name": "Approval",
+   "to": [
+    "pick"
+   ]
+  },
+  {
+   "id": "pick",
+   "role": "applicant",
+   "type": "task",
+   "name": "Choose a provider; recertify every year",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Discount active"
+  },
+  {
+   "id": "v_st",
+   "role": "lv",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "v_c"
+   ]
+  },
+  {
+   "id": "v_c",
+   "role": "lv",
+   "type": "task",
+   "name": "Check eligibility",
+   "to": [
+    "v_d"
+   ]
+  },
+  {
+   "id": "v_d",
+   "role": "lv",
+   "type": "send",
+   "name": "Send result",
+   "to": [
+    "d",
+    "v_end"
+   ]
+  },
+  {
+   "id": "v_end",
+   "role": "lv",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

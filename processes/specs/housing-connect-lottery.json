@@ -1,0 +1,204 @@
+{
+ "id": "housing-connect-lottery",
+ "title": "Apply for affordable housing lotteries",
+ "category": "housing",
+ "basis": "public-guidance",
+ "summary": "Keep a Housing Connect profile, apply to lotteries that fit the household income, and complete the eligibility review when selected.",
+ "related": [
+  "nycha-application",
+  "cityfheps-voucher"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "dev",
+   "name": "Building marketing agent"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "ma",
+   "name": "Marketing agent",
+   "pool": "dev"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC Housing Connect",
+   "url": "https://housingconnect.nyc.gov/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Looking for affordable housing",
+   "to": [
+    "prof"
+   ]
+  },
+  {
+   "id": "prof",
+   "role": "helper",
+   "type": "task",
+   "name": "Create and update a Housing Connect profile",
+   "to": [
+    "app"
+   ]
+  },
+  {
+   "id": "app",
+   "role": "helper",
+   "type": "send",
+   "name": "Apply to open lotteries that fit",
+   "to": [
+    "l_st",
+    "w"
+   ]
+  },
+  {
+   "id": "w",
+   "role": "helper",
+   "type": "catch",
+   "name": "Selected for review",
+   "to": [
+    "docs"
+   ]
+  },
+  {
+   "id": "docs",
+   "role": "helper",
+   "type": "task",
+   "name": "Gather eligibility documents",
+   "to": [
+    "int"
+   ]
+  },
+  {
+   "id": "int",
+   "role": "applicant",
+   "type": "task",
+   "name": "Eligibility interview",
+   "to": [
+    "l_rev",
+    "res"
+   ]
+  },
+  {
+   "id": "res",
+   "role": "helper",
+   "type": "catch",
+   "name": "Result",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Approved?",
+   "to": [
+    "lease|Yes",
+    "keep|No"
+   ]
+  },
+  {
+   "id": "lease",
+   "role": "applicant",
+   "type": "task",
+   "name": "Sign lease",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "keep",
+   "role": "helper",
+   "type": "task",
+   "name": "Keep applying",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Housed"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Still applying"
+  },
+  {
+   "id": "l_st",
+   "role": "ma",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "l_lot"
+   ]
+  },
+  {
+   "id": "l_lot",
+   "role": "ma",
+   "type": "task",
+   "name": "Run lottery; review in log order",
+   "to": [
+    "l_inv"
+   ]
+  },
+  {
+   "id": "l_inv",
+   "role": "ma",
+   "type": "send",
+   "name": "Invite for review",
+   "to": [
+    "w",
+    "l_rev"
+   ]
+  },
+  {
+   "id": "l_rev",
+   "role": "ma",
+   "type": "task",
+   "name": "Verify income and documents",
+   "to": [
+    "l_r"
+   ]
+  },
+  {
+   "id": "l_r",
+   "role": "ma",
+   "type": "send",
+   "name": "Send result",
+   "to": [
+    "res",
+    "l_end"
+   ]
+  },
+  {
+   "id": "l_end",
+   "role": "ma",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

@@ -1,0 +1,243 @@
+{
+ "id": "advocacy-legal-intake",
+ "title": "Get help from a legal or disability-rights organization",
+ "category": "legal",
+ "basis": "case-observed",
+ "summary": "Send a short written request to a legal aid, disability-rights or independent living organization, answer its intake questionnaire and work with the assigned advocate or follow its referral.",
+ "agencies": [
+  "Legal aid groups",
+  "Disability Rights New York",
+  "Independent living centers",
+  "Urban Justice Center and similar"
+ ],
+ "tips": [
+  "Do not name other organizations you are working with unless needed; say what was tried and what did not work"
+ ],
+ "related": [
+  "fair-hearing",
+  "tenant-legal-help",
+  "discrimination-complaint",
+  "case-management-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "org",
+   "name": "Legal or advocacy organization"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "oi",
+   "name": "Intake",
+   "pool": "org"
+  },
+  {
+   "id": "oa",
+   "name": "Advocate or attorney",
+   "pool": "org"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Disability Rights New York",
+   "url": "https://www.drny.org/"
+  },
+  {
+   "title": "Center for Independence of the Disabled, NY",
+   "url": "https://www.cidny.org/"
+  },
+  {
+   "title": "LawHelpNY",
+   "url": "https://www.lawhelpny.org/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Problem needs an advocate",
+   "to": [
+    "choose"
+   ]
+  },
+  {
+   "id": "choose",
+   "role": "helper",
+   "type": "task",
+   "name": "Pick the right kind of group",
+   "to": [
+    "contact"
+   ],
+   "note": "Legal aid, disability rights, independent living center or benefits advocate"
+  },
+  {
+   "id": "contact",
+   "role": "helper",
+   "type": "send",
+   "name": "Send a short request: problem, deadline, what was tried",
+   "to": [
+    "o_st",
+    "q"
+   ]
+  },
+  {
+   "id": "q",
+   "role": "helper",
+   "type": "catch",
+   "name": "Intake questionnaire or call",
+   "to": [
+    "ans"
+   ]
+  },
+  {
+   "id": "ans",
+   "role": "helper",
+   "type": "task",
+   "name": "Draft answers to the questionnaire",
+   "to": [
+    "appr"
+   ]
+  },
+  {
+   "id": "appr",
+   "role": "applicant",
+   "type": "task",
+   "name": "Approve the answers",
+   "to": [
+    "ret"
+   ]
+  },
+  {
+   "id": "ret",
+   "role": "helper",
+   "type": "send",
+   "name": "Return the questionnaire",
+   "to": [
+    "o_rev",
+    "wait"
+   ]
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Accepted, referred or declined",
+   "to": [
+    "acc"
+   ]
+  },
+  {
+   "id": "acc",
+   "role": "helper",
+   "type": "xor",
+   "name": "Accepted?",
+   "to": [
+    "work|Yes",
+    "next|No"
+   ]
+  },
+  {
+   "id": "work",
+   "role": "advocate",
+   "type": "task",
+   "name": "Work with the assigned advocate; share notices",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "next",
+   "role": "helper",
+   "type": "task",
+   "name": "Follow the referral given",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Represented"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Referred"
+  },
+  {
+   "id": "o_st",
+   "role": "oi",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "o_q"
+   ]
+  },
+  {
+   "id": "o_q",
+   "role": "oi",
+   "type": "send",
+   "name": "Send questionnaire or book a call",
+   "to": [
+    "q",
+    "o_rev"
+   ]
+  },
+  {
+   "id": "o_rev",
+   "role": "oi",
+   "type": "task",
+   "name": "Review answers, conflicts and priority",
+   "to": [
+    "o_dec"
+   ]
+  },
+  {
+   "id": "o_dec",
+   "role": "oi",
+   "type": "send",
+   "name": "Accept, refer or decline",
+   "to": [
+    "wait",
+    "o_as"
+   ]
+  },
+  {
+   "id": "o_as",
+   "role": "oa",
+   "type": "task",
+   "name": "Assign an advocate if accepted",
+   "to": [
+    "o_end"
+   ]
+  },
+  {
+   "id": "o_end",
+   "role": "oa",
+   "type": "end",
+   "name": "Closed intake"
+  }
+ ]
+}

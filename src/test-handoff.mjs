@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {validateHandoff,reconcileHandoffs} from './handoff.mjs';
+const sample={"schemaVersion":1,"source":"e2ebt","observedAt":"2026-01-01T12:00:00Z","reviewed":true,"events":[{"id":"local-a","program":"snap","kind":"document","status":"required","date":"2026-01-01","deadline":"2026-01-10","evidenceType":"official-notice"}]};
+assert.equal(validateHandoff(sample).events.length,1);
+assert.equal(reconcileHandoffs([sample],sample).length,1);
+assert.throws(()=>validateHandoff({...sample,reviewed:false}));
+assert.throws(()=>validateHandoff({...sample,accountNumber:"1234"}));
+assert.throws(()=>validateHandoff({...sample,events:[{...sample.events[0],id:"local-123456789"}]}));
+assert.throws(()=>validateHandoff({...sample,events:[{...sample.events[0],status:"accepted",evidenceType:"user-report"}]}));
+assert.throws(()=>validateHandoff({...sample,events:[{...sample.events[0],deadline:"2026-02-30"}]}));
+assert.throws(()=>reconcileHandoffs([sample],{...sample,events:[]}));
+assert.throws(()=>validateHandoff({...sample,events:[sample.events[0],sample.events[0]]}));
+console.log("9 handoff assertions passed");

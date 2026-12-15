@@ -1,0 +1,163 @@
+{
+ "id": "unemployment-insurance",
+ "title": "Claim unemployment insurance",
+ "category": "work",
+ "basis": "public-guidance",
+ "summary": "File a claim with the NYS Department of Labor, certify every week, and request a hearing if denied.",
+ "related": [
+  "hra-cash-assistance-application"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "dol",
+   "name": "NYS Department of Labor"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "dl",
+   "name": "Claims staff",
+   "pool": "dol"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYS DOL unemployment",
+   "url": "https://dol.ny.gov/unemployment/unemployment-insurance-assistance"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Lost work through no fault",
+   "to": [
+    "file"
+   ]
+  },
+  {
+   "id": "file",
+   "role": "advocate",
+   "type": "send",
+   "name": "File a claim online or by phone",
+   "to": [
+    "d_st",
+    "cert"
+   ]
+  },
+  {
+   "id": "cert",
+   "role": "helper",
+   "type": "task",
+   "name": "Certify every week",
+   "to": [
+    "dec"
+   ],
+   "note": "Missing a weekly certification stops payment"
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Determination",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Eligible?",
+   "to": [
+    "end1|Yes",
+    "app|No"
+   ]
+  },
+  {
+   "id": "app",
+   "role": "advocate",
+   "type": "send",
+   "name": "Request a hearing by the notice deadline",
+   "to": [
+    "d_h",
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Paid"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Hearing requested"
+  },
+  {
+   "id": "d_st",
+   "role": "dl",
+   "type": "start:message",
+   "name": "Claim received",
+   "to": [
+    "d_v"
+   ]
+  },
+  {
+   "id": "d_v",
+   "role": "dl",
+   "type": "task",
+   "name": "Verify wages and separation",
+   "to": [
+    "d_d"
+   ]
+  },
+  {
+   "id": "d_d",
+   "role": "dl",
+   "type": "send",
+   "name": "Send determination",
+   "to": [
+    "dec",
+    "d_h"
+   ]
+  },
+  {
+   "id": "d_h",
+   "role": "dl",
+   "type": "task",
+   "name": "Refer hearing requests",
+   "to": [
+    "d_end"
+   ]
+  },
+  {
+   "id": "d_end",
+   "role": "dl",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

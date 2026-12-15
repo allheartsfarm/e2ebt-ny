@@ -1,0 +1,208 @@
+{
+ "id": "supportive-housing-2010e",
+ "title": "Apply for supportive housing (NYC 2010e)",
+ "category": "housing",
+ "basis": "public-guidance",
+ "summary": "An approved provider completes the 2010e application with psychosocial and psychiatric evaluations; after an eligibility determination the applicant interviews with housing providers.",
+ "agencies": [
+  "NYC Human Resources Administration",
+  "Supportive housing providers"
+ ],
+ "related": [
+  "adult-spoa-referral",
+  "dhs-single-adult-shelter",
+  "hasa-services"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hra",
+   "name": "NYC HRA supportive housing"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "sh",
+   "name": "Placement unit",
+   "pool": "hra"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC HRA supportive housing",
+   "url": "https://www.nyc.gov/site/hra/help/supportive-housing.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need supportive housing",
+   "to": [
+    "prov"
+   ]
+  },
+  {
+   "id": "prov",
+   "role": "advocate",
+   "type": "task",
+   "name": "Find an approved provider to complete the 2010e",
+   "to": [
+    "docs"
+   ],
+   "route": "supportive"
+  },
+  {
+   "id": "docs",
+   "role": "advocate",
+   "type": "task",
+   "name": "Gather psychosocial, psychiatric evaluation and history",
+   "to": [
+    "sub"
+   ]
+  },
+  {
+   "id": "sub",
+   "role": "advocate",
+   "type": "send",
+   "name": "Submit the 2010e",
+   "to": [
+    "s_st",
+    "det"
+   ]
+  },
+  {
+   "id": "det",
+   "role": "helper",
+   "type": "catch",
+   "name": "Eligibility determination",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Approved?",
+   "to": [
+    "int|Yes",
+    "fix|Not approved"
+   ]
+  },
+  {
+   "id": "fix",
+   "role": "advocate",
+   "type": "task",
+   "name": "Fix gaps and resubmit",
+   "to": [
+    "sub"
+   ]
+  },
+  {
+   "id": "int",
+   "role": "applicant",
+   "type": "task",
+   "name": "Interview with housing providers",
+   "to": [
+    "off"
+   ]
+  },
+  {
+   "id": "off",
+   "role": "helper",
+   "type": "catch",
+   "name": "Housing offer",
+   "to": [
+    "move"
+   ]
+  },
+  {
+   "id": "move",
+   "role": "applicant",
+   "type": "task",
+   "name": "Accept and move in",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Housed"
+  },
+  {
+   "id": "s_st",
+   "role": "sh",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "s_rev"
+   ]
+  },
+  {
+   "id": "s_rev",
+   "role": "sh",
+   "type": "task",
+   "name": "Review application",
+   "to": [
+    "s_d"
+   ]
+  },
+  {
+   "id": "s_d",
+   "role": "sh",
+   "type": "send",
+   "name": "Send determination",
+   "to": [
+    "det",
+    "s_m"
+   ]
+  },
+  {
+   "id": "s_m",
+   "role": "sh",
+   "type": "task",
+   "name": "Match to housing providers",
+   "to": [
+    "s_o"
+   ]
+  },
+  {
+   "id": "s_o",
+   "role": "sh",
+   "type": "send",
+   "name": "Interviews and housing offer",
+   "to": [
+    "off",
+    "s_end"
+   ]
+  },
+  {
+   "id": "s_end",
+   "role": "sh",
+   "type": "end",
+   "name": "Placed"
+  }
+ ]
+}

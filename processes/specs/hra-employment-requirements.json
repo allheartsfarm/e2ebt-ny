@@ -1,0 +1,252 @@
+{
+ "id": "hra-employment-requirements",
+ "title": "Handle work appointments, job search logs or a medical exemption",
+ "category": "cash",
+ "basis": "case-observed",
+ "summary": "After Cash Assistance starts, HRA may schedule an employment appointment (for example a CS-4 notice). Attend, reschedule, keep job search records, or ask for a medical assessment if health limits work.",
+ "agencies": [
+  "NYC Human Resources Administration",
+  "Employment contractors (for example PACE or WeCARE providers)"
+ ],
+ "documents": [
+  "Appointment notice",
+  "Photo ID",
+  "Medical documentation if health limits work",
+  "Job search record"
+ ],
+ "deadlines": [
+  "Call to reschedule before the appointment, using the number on the notice"
+ ],
+ "tips": [
+  "Missing an appointment without good cause can lead to a sanction",
+  "A health condition can mean assessment instead of work activities"
+ ],
+ "related": [
+  "hra-cash-assistance-application",
+  "fair-hearing",
+  "hra-reasonable-accommodation"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "emp",
+   "name": "HRA employment services and contractors"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "es",
+   "name": "Employment program staff",
+   "pool": "emp"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC HRA Cash Assistance",
+   "url": "https://www.nyc.gov/site/hra/help/cash-assistance.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start:message",
+   "name": "Appointment notice arrives",
+   "to": [
+    "read"
+   ]
+  },
+  {
+   "id": "read",
+   "role": "helper",
+   "type": "task",
+   "name": "Note date, place and what to bring",
+   "to": [
+    "able"
+   ]
+  },
+  {
+   "id": "able",
+   "role": "helper",
+   "type": "xor",
+   "name": "Can the applicant attend and work?",
+   "to": [
+    "attend|Yes",
+    "medical|Health limits work",
+    "resched|Date conflict"
+   ]
+  },
+  {
+   "id": "resched",
+   "role": "advocate",
+   "type": "send",
+   "name": "Ask to reschedule before the date",
+   "to": [
+    "es_meet",
+    "attend"
+   ]
+  },
+  {
+   "id": "medical",
+   "role": "advocate",
+   "type": "task",
+   "name": "Get medical documentation from a provider",
+   "to": [
+    "exempt"
+   ]
+  },
+  {
+   "id": "exempt",
+   "role": "advocate",
+   "type": "send",
+   "name": "Ask for a medical assessment and accommodation",
+   "to": [
+    "es_meet",
+    "wait_res"
+   ]
+  },
+  {
+   "id": "attend",
+   "role": "applicant",
+   "type": "task",
+   "name": "Attend with a support person",
+   "to": [
+    "es_meet",
+    "log"
+   ],
+   "note": "Bring ID and the notice"
+  },
+  {
+   "id": "log",
+   "role": "helper",
+   "type": "task",
+   "name": "Keep the job search record",
+   "to": [
+    "submitlog"
+   ],
+   "note": "HRA forms FIA-1021b and FIA-1021x; job_search.py builds a draft"
+  },
+  {
+   "id": "submitlog",
+   "role": "advocate",
+   "type": "send",
+   "name": "Submit the job search record",
+   "to": [
+    "es_review",
+    "wait_res"
+   ]
+  },
+  {
+   "id": "wait_res",
+   "role": "helper",
+   "type": "catch",
+   "name": "Result notice",
+   "to": [
+    "res"
+   ]
+  },
+  {
+   "id": "res",
+   "role": "helper",
+   "type": "xor",
+   "name": "Result?",
+   "to": [
+    "done|Compliant or exempt",
+    "hearing|Sanction or failure notice"
+   ]
+  },
+  {
+   "id": "hearing",
+   "role": "advocate",
+   "type": "call",
+   "name": "Request a fair hearing",
+   "to": [
+    "end2"
+   ],
+   "process": "fair-hearing"
+  },
+  {
+   "id": "done",
+   "role": "helper",
+   "type": "end",
+   "name": "Requirement met"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Hearing requested"
+  },
+  {
+   "id": "es_st",
+   "role": "es",
+   "type": "start",
+   "name": "Case requires engagement",
+   "to": [
+    "es_notice"
+   ]
+  },
+  {
+   "id": "es_notice",
+   "role": "es",
+   "type": "send",
+   "name": "Send appointment notice",
+   "to": [
+    "st",
+    "es_meet"
+   ]
+  },
+  {
+   "id": "es_meet",
+   "role": "es",
+   "type": "task",
+   "name": "Hold appointment or assessment",
+   "to": [
+    "es_review"
+   ]
+  },
+  {
+   "id": "es_review",
+   "role": "es",
+   "type": "task",
+   "name": "Review records and medical information",
+   "to": [
+    "es_dec"
+   ]
+  },
+  {
+   "id": "es_dec",
+   "role": "es",
+   "type": "send",
+   "name": "Send result notice",
+   "to": [
+    "wait_res",
+    "es_end"
+   ]
+  },
+  {
+   "id": "es_end",
+   "role": "es",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

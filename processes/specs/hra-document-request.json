@@ -1,0 +1,254 @@
+{
+ "id": "hra-document-request",
+ "title": "Answer a documentation request before its due date",
+ "category": "cash",
+ "basis": "case-observed",
+ "summary": "Turn a request for proof (for example HRA W-113K) into a checklist, gather missing items, send one labeled packet and confirm it reached the case.",
+ "agencies": [
+  "NYC Human Resources Administration",
+  "Any agency that asks for proof"
+ ],
+ "documents": [
+  "The notice itself, every page",
+  "Each item it lists"
+ ],
+ "deadlines": [
+  "The due date printed on the notice"
+ ],
+ "tips": [
+  "Ask for more time before the due date, not after",
+  "Send one combined, indexed PDF so nothing is lost"
+ ],
+ "related": [
+  "hra-cash-assistance-application",
+  "snap-application",
+  "document-first-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "agency",
+   "name": "Benefits agency"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ag",
+   "name": "Agency worker",
+   "pool": "agency"
+  }
+ ],
+ "sources": [
+  {
+   "title": "HRA document upload help",
+   "url": "https://www.nyc.gov/site/hra/help/snap-application-documents.page"
+  },
+  {
+   "title": "ACCESS HRA",
+   "url": "https://a069-access.nyc.gov/accesshra/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start:message",
+   "name": "Documentation request arrives",
+   "to": [
+    "read"
+   ]
+  },
+  {
+   "id": "read",
+   "role": "helper",
+   "type": "task",
+   "name": "Read the whole notice: items, due date, how to send",
+   "to": [
+    "list"
+   ]
+  },
+  {
+   "id": "list",
+   "role": "helper",
+   "type": "task",
+   "name": "Checklist: match each item to what is on file",
+   "to": [
+    "have"
+   ],
+   "note": "Scans live in the private case folder, never in Git"
+  },
+  {
+   "id": "have",
+   "role": "helper",
+   "type": "xor",
+   "name": "Everything on hand?",
+   "to": [
+    "packet|Yes",
+    "time|Missing items"
+   ]
+  },
+  {
+   "id": "time",
+   "role": "advocate",
+   "type": "send",
+   "name": "Ask for more time or help getting proofs",
+   "to": [
+    "ag_review",
+    "get"
+   ]
+  },
+  {
+   "id": "get",
+   "role": "advocate",
+   "type": "task",
+   "name": "Get missing proofs or a written statement",
+   "to": [
+    "packet"
+   ],
+   "note": "Ask the issuer for a letter; a signed statement can explain what cannot be obtained"
+  },
+  {
+   "id": "packet",
+   "role": "helper",
+   "type": "task",
+   "name": "Build one labeled packet with an index page",
+   "to": [
+    "approve"
+   ]
+  },
+  {
+   "id": "approve",
+   "role": "applicant",
+   "type": "task",
+   "name": "Approve the packet",
+   "to": [
+    "send"
+   ]
+  },
+  {
+   "id": "send",
+   "role": "advocate",
+   "type": "send",
+   "name": "Upload, fax or bring it in",
+   "to": [
+    "ag_recv",
+    "conf"
+   ],
+   "portal": "accesshra",
+   "route": "upload-app"
+  },
+  {
+   "id": "conf",
+   "role": "helper",
+   "type": "task",
+   "name": "Keep the confirmation; check the case shows it",
+   "to": [
+    "wait"
+   ],
+   "route": "upload-confirm"
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Agency response or next notice",
+   "to": [
+    "more"
+   ]
+  },
+  {
+   "id": "more",
+   "role": "helper",
+   "type": "xor",
+   "name": "More requested?",
+   "to": [
+    "list|Yes",
+    "done|No"
+   ]
+  },
+  {
+   "id": "done",
+   "role": "helper",
+   "type": "end",
+   "name": "Request answered"
+  },
+  {
+   "id": "ag_recv",
+   "role": "ag",
+   "type": "start:message",
+   "name": "Documents received",
+   "to": [
+    "ag_review"
+   ]
+  },
+  {
+   "id": "ag_review",
+   "role": "ag",
+   "type": "task",
+   "name": "Review documents",
+   "to": [
+    "ag_ok"
+   ]
+  },
+  {
+   "id": "ag_ok",
+   "role": "ag",
+   "type": "xor",
+   "name": "Complete?",
+   "to": [
+    "ag_post|Yes",
+    "ag_more|No"
+   ]
+  },
+  {
+   "id": "ag_more",
+   "role": "ag",
+   "type": "send",
+   "name": "Request more",
+   "to": [
+    "wait",
+    "ag_end1"
+   ]
+  },
+  {
+   "id": "ag_post",
+   "role": "ag",
+   "type": "send",
+   "name": "Record result on the case",
+   "to": [
+    "wait",
+    "ag_end2"
+   ]
+  },
+  {
+   "id": "ag_end1",
+   "role": "ag",
+   "type": "end",
+   "name": "Waiting on applicant"
+  },
+  {
+   "id": "ag_end2",
+   "role": "ag",
+   "type": "end",
+   "name": "Proof accepted"
+  }
+ ]
+}

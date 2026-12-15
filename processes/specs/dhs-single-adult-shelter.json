@@ -1,0 +1,159 @@
+{
+ "id": "dhs-single-adult-shelter",
+ "title": "Get into a NYC shelter as a single adult",
+ "category": "shelter",
+ "basis": "public-guidance",
+ "summary": "Go to the DHS intake shelter for single adults (open every day, all day), do the intake interview, get assigned a shelter and start a housing plan.",
+ "agencies": [
+  "NYC Department of Homeless Services"
+ ],
+ "documents": [
+  "Any ID (not required to get in)",
+  "Medications"
+ ],
+ "tips": [
+  "Ask about mental health, medical or accessible shelters as an accommodation",
+  "Shelter residence opens the CityFHEPS path"
+ ],
+ "related": [
+  "cityfheps-voucher",
+  "supportive-housing-2010e",
+  "dhs-family-shelter"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "dhs",
+   "name": "NYC Department of Homeless Services"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "di",
+   "name": "DHS intake",
+   "pool": "dhs"
+  }
+ ],
+ "sources": [
+  {
+   "title": "DHS single adults",
+   "url": "https://www.nyc.gov/site/dhs/shelter/singleadults/single-adults.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Nowhere safe to sleep tonight",
+   "to": [
+    "go"
+   ]
+  },
+  {
+   "id": "go",
+   "role": "applicant",
+   "type": "task",
+   "name": "Go to the single adult intake shelter",
+   "to": [
+    "int"
+   ],
+   "note": "Men and women use different intake sites; outreach teams and 311 can help with transport"
+  },
+  {
+   "id": "int",
+   "role": "applicant",
+   "type": "task",
+   "name": "Intake interview; ask for any accommodation needed",
+   "to": [
+    "d_st",
+    "asg"
+   ]
+  },
+  {
+   "id": "asg",
+   "role": "helper",
+   "type": "catch",
+   "name": "Shelter assignment",
+   "to": [
+    "stay"
+   ]
+  },
+  {
+   "id": "stay",
+   "role": "applicant",
+   "type": "task",
+   "name": "Go to the assigned shelter",
+   "to": [
+    "cm"
+   ]
+  },
+  {
+   "id": "cm",
+   "role": "advocate",
+   "type": "task",
+   "name": "Make a housing plan with the shelter case manager",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Sheltered"
+  },
+  {
+   "id": "d_st",
+   "role": "di",
+   "type": "start:message",
+   "name": "Person arrives",
+   "to": [
+    "d_ass"
+   ]
+  },
+  {
+   "id": "d_ass",
+   "role": "di",
+   "type": "task",
+   "name": "Assess needs and history",
+   "to": [
+    "d_a"
+   ]
+  },
+  {
+   "id": "d_a",
+   "role": "di",
+   "type": "send",
+   "name": "Assign a shelter",
+   "to": [
+    "asg",
+    "d_end"
+   ]
+  },
+  {
+   "id": "d_end",
+   "role": "di",
+   "type": "end",
+   "name": "Assigned"
+  }
+ ]
+}

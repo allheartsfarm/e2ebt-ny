@@ -1,0 +1,190 @@
+{
+ "id": "storage-fee-grant",
+ "title": "Ask HRA to pay storage fees so belongings are not auctioned",
+ "category": "cash",
+ "basis": "case-observed",
+ "summary": "People with an open or pending Cash Assistance case can ask HRA for a special grant to pay storage fees, including arrears before an auction. Send the storage bill and lien or auction notice with the request.",
+ "documents": [
+  "Storage bill or statement of arrears",
+  "Lien or auction notice, if any",
+  "Storage contract",
+  "FIA-1127d storage documents (Special Grant Document Guide)"
+ ],
+ "tips": [
+  "Ask the storage company in writing for an auction hold while the grant is pending",
+  "Ask about storage when someone enters shelter or applies for Cash Assistance; most people do not know this exists"
+ ],
+ "related": [
+  "hra-cash-assistance-application",
+  "one-shot-deal",
+  "dhs-single-adult-shelter",
+  "fair-hearing"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hra",
+   "name": "NYC HRA"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "w",
+   "name": "Benefits worker",
+   "pool": "hra"
+  }
+ ],
+ "sources": [
+  {
+   "title": "HRA Special Grant Document Guide: storage",
+   "url": "https://www.nyc.gov/site/hra/help/special-grant-document-guide.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Belongings in storage at risk",
+   "to": [
+    "ca"
+   ]
+  },
+  {
+   "id": "ca",
+   "role": "helper",
+   "type": "xor",
+   "name": "Cash Assistance open or pending?",
+   "to": [
+    "docs|Yes",
+    "apply|No"
+   ]
+  },
+  {
+   "id": "apply",
+   "role": "advocate",
+   "type": "call",
+   "name": "Apply for Cash Assistance",
+   "process": "hra-cash-assistance-application",
+   "to": [
+    "docs"
+   ]
+  },
+  {
+   "id": "docs",
+   "role": "helper",
+   "type": "task",
+   "name": "Collect the bill, contract and any auction notice",
+   "to": [
+    "hold"
+   ]
+  },
+  {
+   "id": "hold",
+   "role": "advocate",
+   "type": "send",
+   "name": "Ask the storage company for an auction hold",
+   "to": [
+    "req"
+   ]
+  },
+  {
+   "id": "req",
+   "role": "advocate",
+   "type": "send",
+   "name": "Request the storage special grant with documents",
+   "to": [
+    "w_st",
+    "dec"
+   ],
+   "route": "storage"
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision notice",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Approved?",
+   "to": [
+    "end|Yes",
+    "fh|No"
+   ]
+  },
+  {
+   "id": "fh",
+   "role": "advocate",
+   "type": "call",
+   "name": "Request a fair hearing",
+   "process": "fair-hearing",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Storage paid or appealed"
+  },
+  {
+   "id": "w_st",
+   "role": "w",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "w_r"
+   ]
+  },
+  {
+   "id": "w_r",
+   "role": "w",
+   "type": "task",
+   "name": "Review need and documents",
+   "to": [
+    "w_n"
+   ]
+  },
+  {
+   "id": "w_n",
+   "role": "w",
+   "type": "send",
+   "name": "Mail decision; pay vendor if approved",
+   "to": [
+    "dec",
+    "w_end"
+   ]
+  },
+  {
+   "id": "w_end",
+   "role": "w",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

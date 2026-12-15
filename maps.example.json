@@ -1,0 +1,117 @@
+[
+  {
+    "id": "HRA-102c",
+    "file": "HRA-102c.pdf",
+    "sha": "8bf0fc7f6eebe6ebaebca6c5eba970538876b6e09ee259fb15351c2356e2031c",
+    "fields": [
+      {
+        "page": 2,
+        "key": "name",
+        "kind": "text",
+        "owner": "applicant",
+        "rect": [
+          93,
+          148,
+          382,
+          161
+        ]
+      },
+      {
+        "page": 2,
+        "key": "case",
+        "kind": "text",
+        "owner": "applicant",
+        "rect": [
+          132,
+          168,
+          380,
+          182
+        ]
+      },
+      {
+        "page": 2,
+        "key": "access1",
+        "kind": "text",
+        "owner": "applicant",
+        "rect": [
+          57,
+          283,
+          553,
+          297
+        ]
+      },
+      {
+        "page": 2,
+        "key": "access2",
+        "kind": "text",
+        "owner": "applicant",
+        "rect": [
+          57,
+          298,
+          553,
+          310
+        ]
+      },
+      {
+        "page": 2,
+        "key": "access3",
+        "kind": "text",
+        "owner": "applicant",
+        "rect": [
+          80,
+          566,
+          550,
+          580
+        ]
+      },
+      {
+        "page": 2,
+        "key": "phone",
+        "kind": "text",
+        "owner": "applicant",
+        "rect": [
+          147,
+          189,
+          284,
+          203
+        ]
+      },
+      {
+        "page": 2,
+        "key": "mailing",
+        "kind": "text",
+        "owner": "applicant",
+        "rect": [
+          111,
+          209,
+          546,
+          223
+        ]
+      },
+      {
+        "page": 2,
+        "key": "dob",
+        "kind": "text",
+        "owner": "applicant",
+        "rect": [
+          462,
+          168,
+          545,
+          182
+        ]
+      }
+    ],
+    "review": "Review draft wording and case number. Choose request boxes, confirm contact information and date.",
+    "questions": {
+      "mailing": "What mailing address can HRA use for you now?",
+      "phone": "What phone number, if any, should HRA use?",
+      "dob": "Enter your birth date privately or skip.",
+      "name": "What should I put for name on this form?",
+      "case": "What case number applies to this request?",
+      "access1": "How does your condition affect access to benefits?",
+      "access2": "What help do you need?",
+      "access3": "What accommodation would you like to request?"
+    },
+    "reviewedBlank": false
+  }
+]

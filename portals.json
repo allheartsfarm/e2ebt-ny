@@ -1,0 +1,20 @@
+{
+  "accesshra": {
+    "name": "ACCESS HRA (NYC benefits)",
+    "home": "https://a069-access.nyc.gov/accesshra/",
+    "origins": ["https://a069-access.nyc.gov"],
+    "signInPaths": ["/login", "/signin", "/sign-in", "/auth", "/register", "/mfa", "/verify"]
+  },
+  "mychart": {
+    "name": "MyChart (OCHIN, used by Callen-Lorde and other community health centers)",
+    "home": "https://mychart.ochin.org/mychart/Home/",
+    "origins": ["https://mychart.ochin.org"],
+    "signInPaths": ["/authentication", "/login", "/signup", "/twofactor", "/verify"]
+  },
+  "my-ssa": {
+    "name": "my Social Security",
+    "home": "https://secure.ssa.gov/myssa/myprofile-ui/main",
+    "origins": ["https://secure.ssa.gov"],
+    "signInPaths": ["/rip/", "/login", "/signin", "/authenticate"]
+  }
+}

@@ -1,0 +1,228 @@
+{
+ "id": "clubhouse-application",
+ "title": "Join a mental health clubhouse",
+ "category": "mental-health",
+ "basis": "case-observed",
+ "summary": "Pick a clubhouse, get a recent psychiatric or psychosocial evaluation, send the referral packet, attend an intake meeting and tour, and get a membership decision.",
+ "agencies": [
+  "Clubhouses (for example Fountain House, Phoenix House, BCS)",
+  "NYS Office of Mental Health"
+ ],
+ "documents": [
+  "Referral or application form",
+  "Psychiatric or psychosocial evaluation from the last year",
+  "Medicaid ID if any"
+ ],
+ "tips": [
+  "Clubhouses often help members with benefits and housing paperwork once enrolled"
+ ],
+ "related": [
+  "health-home-enrollment",
+  "adult-spoa-referral"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "club",
+   "name": "Clubhouse"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ci",
+   "name": "Clubhouse intake",
+   "pool": "club"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Clubhouse International directory",
+   "url": "https://clubhouse-intl.org/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Want a clubhouse community",
+   "to": [
+    "pick"
+   ]
+  },
+  {
+   "id": "pick",
+   "role": "helper",
+   "type": "task",
+   "name": "Choose a clubhouse and get its referral packet",
+   "to": [
+    "eval"
+   ]
+  },
+  {
+   "id": "eval",
+   "role": "advocate",
+   "type": "task",
+   "name": "Get a recent psychiatric or psychosocial evaluation",
+   "to": [
+    "fill"
+   ]
+  },
+  {
+   "id": "fill",
+   "role": "helper",
+   "type": "task",
+   "name": "Prefill the referral or application",
+   "to": [
+    "sign"
+   ],
+   "form": "nys-clubhouse-application-2025",
+   "note": "Other clubhouses use library/fountain-house-core-referral.json or bcs-greater-heights-intake.json"
+  },
+  {
+   "id": "sign",
+   "role": "applicant",
+   "type": "task",
+   "name": "Review and sign",
+   "to": [
+    "send"
+   ]
+  },
+  {
+   "id": "send",
+   "role": "advocate",
+   "type": "send",
+   "name": "Send the packet",
+   "to": [
+    "c_st",
+    "wait"
+   ]
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Intake meeting invite",
+   "to": [
+    "meet"
+   ]
+  },
+  {
+   "id": "meet",
+   "role": "applicant",
+   "type": "task",
+   "name": "Intake meeting and tour",
+   "to": [
+    "c_meet",
+    "wait2"
+   ],
+   "note": "Ask for in person or video, whichever works"
+  },
+  {
+   "id": "wait2",
+   "role": "helper",
+   "type": "catch",
+   "name": "Membership decision",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Decision received"
+  },
+  {
+   "id": "c_st",
+   "role": "ci",
+   "type": "start:message",
+   "name": "Referral received",
+   "to": [
+    "c_chk"
+   ]
+  },
+  {
+   "id": "c_chk",
+   "role": "ci",
+   "type": "xor",
+   "name": "Packet complete?",
+   "to": [
+    "c_inv|Yes",
+    "c_ask|No"
+   ]
+  },
+  {
+   "id": "c_ask",
+   "role": "ci",
+   "type": "send",
+   "name": "Ask for missing evaluation or forms",
+   "to": [
+    "eval",
+    "c_wait"
+   ]
+  },
+  {
+   "id": "c_wait",
+   "role": "ci",
+   "type": "receive",
+   "name": "Receive missing items",
+   "to": [
+    "c_inv"
+   ]
+  },
+  {
+   "id": "c_inv",
+   "role": "ci",
+   "type": "send",
+   "name": "Invite to intake meeting",
+   "to": [
+    "wait",
+    "c_meet"
+   ]
+  },
+  {
+   "id": "c_meet",
+   "role": "ci",
+   "type": "task",
+   "name": "Hold intake meeting",
+   "to": [
+    "c_dec"
+   ]
+  },
+  {
+   "id": "c_dec",
+   "role": "ci",
+   "type": "send",
+   "name": "Decide membership",
+   "to": [
+    "wait2",
+    "c_end"
+   ]
+  },
+  {
+   "id": "c_end",
+   "role": "ci",
+   "type": "end",
+   "name": "Decided"
+  }
+ ]
+}

@@ -1,0 +1,1970 @@
+[
+ {
+  "id": "access-a-ride",
+  "title": "Get Access-A-Ride paratransit",
+  "category": "transport",
+  "basis": "public-guidance",
+  "summary": "Ask the MTA for an application, attend an in-person functional assessment, and book trips once eligible.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "reduced-fare-metrocard",
+   "medicaid-transportation"
+  ],
+  "sources": [
+   {
+    "title": "MTA paratransit",
+    "url": "https://www.mta.info/accessibility/paratransit"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Eligibility unit"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/access-a-ride.bpmn"
+ },
+ {
+  "id": "adult-spoa-referral",
+  "title": "Get an Adult SPOA referral for care coordination or housing",
+  "category": "mental-health",
+  "basis": "case-observed",
+  "summary": "Ask a provider to send a referral with a recent evaluation to NYC's Adult Single Point of Access, check it is on file, and meet the assigned program.",
+  "who": null,
+  "agencies": [
+   "NYC Department of Health and Mental Hygiene",
+   "Mental health providers"
+  ],
+  "documents": [
+   "SPOA referral form",
+   "Psychosocial assessment",
+   "Psychiatric evaluation"
+  ],
+  "deadlines": null,
+  "tips": [
+   "Say if phone calls are a barrier and ask for email updates"
+  ],
+  "related": [
+   "supportive-housing-2010e",
+   "health-home-enrollment",
+   "clubhouse-application"
+  ],
+  "sources": [
+   {
+    "title": "NYC DOHMH mental health services",
+    "url": "https://www.nyc.gov/site/doh/health/health-topics/mental-health.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "SPOA staff"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/adult-spoa-referral.bpmn"
+ },
+ {
+  "id": "advocacy-legal-intake",
+  "title": "Get help from a legal or disability-rights organization",
+  "category": "legal",
+  "basis": "case-observed",
+  "summary": "Send a short written request to a legal aid, disability-rights or independent living organization, answer its intake questionnaire and work with the assigned advocate or follow its referral.",
+  "who": null,
+  "agencies": [
+   "Legal aid groups",
+   "Disability Rights New York",
+   "Independent living centers",
+   "Urban Justice Center and similar"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "Do not name other organizations you are working with unless needed; say what was tried and what did not work"
+  ],
+  "related": [
+   "fair-hearing",
+   "tenant-legal-help",
+   "discrimination-complaint",
+   "case-management-intake"
+  ],
+  "sources": [
+   {
+    "title": "Disability Rights New York",
+    "url": "https://www.drny.org/"
+   },
+   {
+    "title": "Center for Independence of the Disabled, NY",
+    "url": "https://www.cidny.org/"
+   },
+   {
+    "title": "LawHelpNY",
+    "url": "https://www.lawhelpny.org/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Intake",
+   "Advocate or attorney"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/advocacy-legal-intake.bpmn"
+ },
+ {
+  "id": "aps-referral",
+  "title": "Refer an adult to Adult Protective Services",
+  "category": "disability",
+  "basis": "case-observed",
+  "summary": "Refer an adult who cannot manage their own needs, money or safety without help; APS screens, visits, assesses and may provide a caseworker.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "APS serves adults 18+ who cannot protect themselves and have no one willing and able to help"
+  ],
+  "related": [
+   "case-management-intake",
+   "health-home-enrollment"
+  ],
+  "sources": [
+   {
+    "title": "NYC HRA Adult Protective Services",
+    "url": "https://www.nyc.gov/site/hra/help/adult-protective-services.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "APS caseworker"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "service-dir910"
+  ],
+  "bpmn": "processes/bpmn/aps-referral.bpmn"
+ },
+ {
+  "id": "benefits-recertification",
+  "title": "Renew SNAP, Cash Assistance or Medicaid on time",
+  "category": "cash",
+  "basis": "public-guidance",
+  "summary": "Act on the renewal notice before its due date: report changes, submit the form and proofs, do any interview and watch for the decision.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration"
+  ],
+  "documents": null,
+  "deadlines": [
+   "The due date on the renewal notice"
+  ],
+  "tips": [
+   "Medicaid, SNAP and Cash Assistance can renew on different dates"
+  ],
+  "related": [
+   "fair-hearing",
+   "hra-document-request"
+  ],
+  "sources": [
+   {
+    "title": "ACCESS HRA",
+    "url": "https://a069-access.nyc.gov/accesshra/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Renewal worker"
+  ],
+  "forms": [],
+  "portals": [
+   "accesshra"
+  ],
+  "routes": [
+   "recertify"
+  ],
+  "bpmn": "processes/bpmn/benefits-recertification.bpmn"
+ },
+ {
+  "id": "case-management-intake",
+  "title": "Find hands-on help with paperwork (case management)",
+  "category": "care-management",
+  "basis": "case-observed",
+  "summary": "Send one short request to several programs, sort the replies (intake offered, phone only, not eligible), ask for accommodations and follow referrals until someone takes the case.",
+  "who": null,
+  "agencies": [
+   "Care coordination programs",
+   "Transitional services",
+   "HIV/AIDS service organizations",
+   "Family service agencies"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "Some programs only take referrals through a central phone line; ask whether email works",
+   "Tell each program only what was tried, not who else is helping"
+  ],
+  "related": [
+   "health-home-enrollment",
+   "aps-referral",
+   "document-first-intake",
+   "advocacy-legal-intake"
+  ],
+  "sources": [
+   {
+    "title": "NYC Well and 988 (connections to care)",
+    "url": "https://988.nyc.gov/"
+   },
+   {
+    "title": "Health Homes",
+    "url": "https://www.health.ny.gov/health_care/medicaid/program/medicaid_health_homes/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Intake or central registration"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/case-management-intake.bpmn"
+ },
+ {
+  "id": "cityfheps-voucher",
+  "title": "Get and use a CityFHEPS rental voucher",
+  "category": "housing",
+  "basis": "public-guidance",
+  "summary": "A provider (shelter, Homebase or other) submits the CityFHEPS application; after approval, find a unit within rent limits, pass inspection, sign the lease and renew yearly.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration",
+   "NYC Department of Homeless Services"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "dhs-single-adult-shelter",
+   "homebase-prevention",
+   "housing-connect-lottery"
+  ],
+  "sources": [
+   {
+    "title": "NYC HRA CityFHEPS",
+    "url": "https://www.nyc.gov/site/hra/help/cityfheps.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Rental assistance unit"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "city-initial",
+   "cityfheps"
+  ],
+  "bpmn": "processes/bpmn/cityfheps-voucher.bpmn"
+ },
+ {
+  "id": "clinic-portal-request",
+  "title": "Ask a clinic for help through its patient portal",
+  "category": "health",
+  "basis": "case-observed",
+  "summary": "Send a short request through the patient portal, wait a few business days, and escalate to care coordination or patient experience when there is no answer.",
+  "who": null,
+  "agencies": [
+   "Community health centers and clinics"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "One request per message",
+   "Name the date you need it by"
+  ],
+  "related": [
+   "medicaid-plan-coverage",
+   "health-home-enrollment"
+  ],
+  "sources": [
+   {
+    "title": "MyChart (OCHIN community health centers)",
+    "url": "https://mychart.ochin.org/mychart/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Care team",
+   "Patient experience"
+  ],
+  "forms": [],
+  "portals": [
+   "mychart"
+  ],
+  "routes": [],
+  "bpmn": "processes/bpmn/clinic-portal-request.bpmn"
+ },
+ {
+  "id": "clubhouse-application",
+  "title": "Join a mental health clubhouse",
+  "category": "mental-health",
+  "basis": "case-observed",
+  "summary": "Pick a clubhouse, get a recent psychiatric or psychosocial evaluation, send the referral packet, attend an intake meeting and tour, and get a membership decision.",
+  "who": null,
+  "agencies": [
+   "Clubhouses (for example Fountain House, Phoenix House, BCS)",
+   "NYS Office of Mental Health"
+  ],
+  "documents": [
+   "Referral or application form",
+   "Psychiatric or psychosocial evaluation from the last year",
+   "Medicaid ID if any"
+  ],
+  "deadlines": null,
+  "tips": [
+   "Clubhouses often help members with benefits and housing paperwork once enrolled"
+  ],
+  "related": [
+   "health-home-enrollment",
+   "adult-spoa-referral"
+  ],
+  "sources": [
+   {
+    "title": "Clubhouse International directory",
+    "url": "https://clubhouse-intl.org/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Clubhouse intake"
+  ],
+  "forms": [
+   "nys-clubhouse-application-2025"
+  ],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/clubhouse-application.bpmn"
+ },
+ {
+  "id": "community-donation-request",
+  "title": "Ask congregations and nonprofits for donations or supplies",
+  "category": "community",
+  "basis": "case-observed",
+  "summary": "Name the exact need, send short personal requests to groups that help with it, follow up once, arrange pickup or payment and thank people.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "Small, specific asks get more yes answers than open-ended ones"
+  ],
+  "related": [
+   "housing-connect-lottery",
+   "one-shot-deal"
+  ],
+  "sources": [
+   {
+    "title": "NYC Human Resources Administration help directory",
+    "url": "https://www.nyc.gov/site/hra/help/i-need-help.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Outreach or mission team"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/community-donation-request.bpmn"
+ },
+ {
+  "id": "dhs-family-shelter",
+  "title": "Get into a NYC shelter as a family",
+  "category": "shelter",
+  "basis": "public-guidance",
+  "summary": "Families with children apply at the PATH intake center, get a conditional placement while DHS investigates, then an eligibility decision.",
+  "who": null,
+  "agencies": [
+   "NYC Department of Homeless Services"
+  ],
+  "documents": [
+   "IDs and birth certificates for the family",
+   "Housing history for the last two years"
+  ],
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "dhs-single-adult-shelter",
+   "fair-hearing",
+   "cityfheps-voucher"
+  ],
+  "sources": [
+   {
+    "title": "DHS families with children",
+    "url": "https://www.nyc.gov/site/dhs/shelter/families/families-with-children-applying.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "PATH intake"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/dhs-family-shelter.bpmn"
+ },
+ {
+  "id": "dhs-shelter-history-letter",
+  "title": "Get a DHS shelter history letter (proof of time homeless)",
+  "category": "shelter",
+  "basis": "case-observed",
+  "summary": "Fill the DHS-119 record release, sign it in front of shelter staff or a notary, and send it to DHS Records Access. The letter proves time in shelter for supportive housing, CityFHEPS and chronic homelessness.",
+  "who": null,
+  "agencies": null,
+  "documents": [
+   "DHS-119 (E) Record Release Authorization Form",
+   "Photo ID for the notary or witness"
+  ],
+  "deadlines": null,
+  "tips": [
+   "The signature must be notarized or witnessed by DHS or shelter staff, or DHS will not release records",
+   "Ask for the letter early: supportive housing and CityFHEPS both need proof of homeless time",
+   "Street homelessness needs separate letters from outreach teams or drop-in centers"
+  ],
+  "related": [
+   "supportive-housing-2010e",
+   "cityfheps-voucher",
+   "dhs-single-adult-shelter"
+  ],
+  "sources": [
+   {
+    "title": "DHS-119 Record Release Authorization (printed instructions on the form)",
+    "url": "https://www.nyc.gov/site/dhs/index.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Records Access unit"
+  ],
+  "forms": [
+   "dhs-119-record-release"
+  ],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/dhs-shelter-history-letter.bpmn"
+ },
+ {
+  "id": "dhs-single-adult-shelter",
+  "title": "Get into a NYC shelter as a single adult",
+  "category": "shelter",
+  "basis": "public-guidance",
+  "summary": "Go to the DHS intake shelter for single adults (open every day, all day), do the intake interview, get assigned a shelter and start a housing plan.",
+  "who": null,
+  "agencies": [
+   "NYC Department of Homeless Services"
+  ],
+  "documents": [
+   "Any ID (not required to get in)",
+   "Medications"
+  ],
+  "deadlines": null,
+  "tips": [
+   "Ask about mental health, medical or accessible shelters as an accommodation",
+   "Shelter residence opens the CityFHEPS path"
+  ],
+  "related": [
+   "cityfheps-voucher",
+   "supportive-housing-2010e",
+   "dhs-family-shelter"
+  ],
+  "sources": [
+   {
+    "title": "DHS single adults",
+    "url": "https://www.nyc.gov/site/dhs/shelter/singleadults/single-adults.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "DHS intake"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/dhs-single-adult-shelter.bpmn"
+ },
+ {
+  "id": "discrimination-complaint",
+  "title": "File a disability discrimination complaint about a job",
+  "category": "legal",
+  "basis": "case-observed",
+  "summary": "Check the deadline, choose the right agency, do an intake interview, sign the charge, and go through mediation or investigation.",
+  "who": null,
+  "agencies": [
+   "EEOC",
+   "NYS Division of Human Rights",
+   "NYC Commission on Human Rights",
+   "Other state civil rights agencies"
+  ],
+  "documents": null,
+  "deadlines": [
+   "EEOC: usually 180 or 300 days from the event; state and city deadlines differ"
+  ],
+  "tips": null,
+  "related": [
+   "advocacy-legal-intake"
+  ],
+  "sources": [
+   {
+    "title": "EEOC: filing a charge",
+    "url": "https://www.eeoc.gov/filing-charge-discrimination"
+   },
+   {
+    "title": "NYS Division of Human Rights",
+    "url": "https://dhr.ny.gov/"
+   },
+   {
+    "title": "NYC Commission on Human Rights",
+    "url": "https://www.nyc.gov/site/cchr/index.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Intake and investigator"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/discrimination-complaint.bpmn"
+ },
+ {
+  "id": "document-first-intake",
+  "title": "Complete an intake that needs all documents first",
+  "category": "how-to",
+  "basis": "case-observed",
+  "summary": "Some organizations only schedule an intake after every document on their list arrives. Send documents in batches, track what is missing and then do the phone or in-person intake.",
+  "who": null,
+  "agencies": [
+   "Community-based organizations with document-first intake"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "Walk-in intake is often first-come, first-served; arrive early or ask for an appointment as an accommodation"
+  ],
+  "related": [
+   "hra-document-request",
+   "case-management-intake"
+  ],
+  "sources": [
+   {
+    "title": "Example document list (GMHC intake)",
+    "url": "https://www.gmhc.org/intake-docs/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Intake staff"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/document-first-intake.bpmn"
+ },
+ {
+  "id": "esign-consent-release",
+  "title": "Sign a consent or HIPAA release sent by e-signature",
+  "category": "how-to",
+  "basis": "case-observed",
+  "summary": "Check that a DocuSign, Dropbox Sign or SignNow request is real and expected, read what it allows, have the applicant sign personally and keep a copy.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "A release can usually be limited in time and scope; ask"
+  ],
+  "related": [
+   "document-first-intake"
+  ],
+  "sources": [
+   {
+    "title": "HHS: your HIPAA rights",
+    "url": "https://www.hhs.gov/hipaa/for-individuals/index.html"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Staff member"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/esign-consent-release.bpmn"
+ },
+ {
+  "id": "fair-fares",
+  "title": "Get half-price subway and bus fares (Fair Fares)",
+  "category": "transport",
+  "basis": "public-guidance",
+  "summary": "Apply for Fair Fares NYC if income is under the limit, link the card, and renew before the end date.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "reduced-fare-metrocard"
+  ],
+  "sources": [
+   {
+    "title": "Fair Fares NYC",
+    "url": "https://www.nyc.gov/site/fairfares/index.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Fair Fares staff"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "fair-fares",
+   "ff-link",
+   "ff-renew"
+  ],
+  "bpmn": "processes/bpmn/fair-fares.bpmn"
+ },
+ {
+  "id": "fair-hearing",
+  "title": "Request a fair hearing after a denial, cut or sanction",
+  "category": "legal",
+  "basis": "public-guidance",
+  "summary": "Ask the NYS Office of Temporary and Disability Assistance for a hearing, keep aid continuing when possible, prepare evidence, attend and make sure the agency complies.",
+  "who": null,
+  "agencies": [
+   "NYS Office of Temporary and Disability Assistance",
+   "NYC Human Resources Administration"
+  ],
+  "documents": [
+   "The notice",
+   "Proof that supports your side",
+   "Case file (request it before the hearing)"
+  ],
+  "deadlines": [
+   "Usually 60 days from the notice for SNAP and Cash Assistance; check the notice",
+   "Request before the effective date to keep aid continuing"
+  ],
+  "tips": [
+   "Free legal help is available for hearings",
+   "A conference with the agency may fix the problem sooner"
+  ],
+  "related": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-employment-requirements",
+   "medicaid-plan-coverage"
+  ],
+  "sources": [
+   {
+    "title": "NYS OTDA fair hearings",
+    "url": "https://otda.ny.gov/hearings/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "OTDA Office of Administrative Hearings",
+   "Agency hearing unit"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "hearing"
+  ],
+  "bpmn": "processes/bpmn/fair-hearing.bpmn"
+ },
+ {
+  "id": "food-pantry-emergency-food",
+  "title": "Get food today from a pantry or soup kitchen",
+  "category": "food",
+  "basis": "public-guidance",
+  "summary": "Find an open pantry or soup kitchen nearby, reserve a slot if needed and pick up food.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "snap-application",
+   "wic"
+  ],
+  "sources": [
+   {
+    "title": "NYC food assistance",
+    "url": "https://www.nyc.gov/site/hra/help/food-assistance.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "pantries"
+  ],
+  "bpmn": "processes/bpmn/food-pantry-emergency-food.bpmn"
+ },
+ {
+  "id": "free-tax-prep",
+  "title": "File taxes for free and get credits",
+  "category": "money",
+  "basis": "public-guidance",
+  "summary": "Collect tax forms and use NYC Free Tax Prep to file and claim credits like the EITC.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "retirement-account-cash-out"
+  ],
+  "sources": [
+   {
+    "title": "NYC Free Tax Prep",
+    "url": "https://www.nyc.gov/site/dca/consumers/file-your-taxes.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Preparer"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/free-tax-prep.bpmn"
+ },
+ {
+  "id": "hasa-services",
+  "title": "Get HIV/AIDS Services Administration (HASA) help",
+  "category": "health",
+  "basis": "public-guidance",
+  "summary": "People living with HIV can get HASA help with housing, cash and case management after an intake with medical proof.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "hra-cash-assistance-application",
+   "supportive-housing-2010e"
+  ],
+  "sources": [
+   {
+    "title": "NYC HRA HIV/AIDS services",
+    "url": "https://www.nyc.gov/site/hra/help/hiv-aids-services.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "HASA caseworker"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "service-dir810"
+  ],
+  "bpmn": "processes/bpmn/hasa-services.bpmn"
+ },
+ {
+  "id": "health-home-enrollment",
+  "title": "Enroll in Medicaid care management (Health Home)",
+  "category": "care-management",
+  "basis": "case-observed",
+  "summary": "Get referred to a Health Home care management agency, complete consent and eligibility checks, and get a care manager who helps with appointments, benefits and housing.",
+  "who": null,
+  "agencies": [
+   "Health Home care management agencies",
+   "Clinics",
+   "Medicaid managed care plans"
+  ],
+  "documents": [
+   "Medicaid ID",
+   "Photo ID",
+   "Signed consent"
+  ],
+  "deadlines": null,
+  "tips": [
+   "Many agencies will not help with tasks until enrollment is finished",
+   "Ask the care manager to help with benefits paperwork in person"
+  ],
+  "related": [
+   "clinic-portal-request",
+   "adult-spoa-referral",
+   "clubhouse-application",
+   "case-management-intake"
+  ],
+  "sources": [
+   {
+    "title": "NYS Medicaid Health Homes",
+    "url": "https://www.health.ny.gov/health_care/medicaid/program/medicaid_health_homes/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Intake staff",
+   "Care manager"
+  ],
+  "forms": [
+   "vns-health-home-referral"
+  ],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/health-home-enrollment.bpmn"
+ },
+ {
+  "id": "heap-energy-assistance",
+  "title": "Get help with heating bills (HEAP)",
+  "category": "utilities",
+  "basis": "public-guidance",
+  "summary": "Apply for regular HEAP during the season, or emergency HEAP or a One Shot Deal when there is a shutoff or no fuel.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "one-shot-deal",
+   "lifeline-phone"
+  ],
+  "sources": [
+   {
+    "title": "NYS HEAP",
+    "url": "https://otda.ny.gov/programs/heap/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "HEAP worker"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "heap"
+  ],
+  "bpmn": "processes/bpmn/heap-energy-assistance.bpmn"
+ },
+ {
+  "id": "home-care-services",
+  "title": "Get help at home through Medicaid",
+  "category": "health",
+  "basis": "public-guidance",
+  "summary": "With active Medicaid, request an assessment through the NY Independent Assessor, then choose a plan or program (for example managed long term care or consumer-directed care) and set hours.",
+  "who": null,
+  "agencies": [
+   "NY Independent Assessor",
+   "NYS Department of Health",
+   "Managed long term care plans"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "medicaid-application",
+   "fair-hearing"
+  ],
+  "sources": [
+   {
+    "title": "NY Independent Assessor",
+    "url": "https://nyia.com/"
+   },
+   {
+    "title": "NYS Medicaid long term care",
+    "url": "https://www.health.ny.gov/health_care/medicaid/program/longterm/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Assessor"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/home-care-services.bpmn"
+ },
+ {
+  "id": "homebase-prevention",
+  "title": "Stay housed with Homebase eviction prevention",
+  "category": "housing",
+  "basis": "public-guidance",
+  "summary": "Homebase offices help people at risk of losing housing with emergency grants, legal referrals, mediation and budgeting.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "one-shot-deal",
+   "tenant-legal-help",
+   "cityfheps-voucher"
+  ],
+  "sources": [
+   {
+    "title": "DHS Homebase",
+    "url": "https://www.nyc.gov/site/dhs/prevention/homebase.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Homebase caseworker"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "service-dir712"
+  ],
+  "bpmn": "processes/bpmn/homebase-prevention.bpmn"
+ },
+ {
+  "id": "housing-connect-lottery",
+  "title": "Apply for affordable housing lotteries",
+  "category": "housing",
+  "basis": "public-guidance",
+  "summary": "Keep a Housing Connect profile, apply to lotteries that fit the household income, and complete the eligibility review when selected.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "nycha-application",
+   "cityfheps-voucher"
+  ],
+  "sources": [
+   {
+    "title": "NYC Housing Connect",
+    "url": "https://housingconnect.nyc.gov/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Marketing agent"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/housing-connect-lottery.bpmn"
+ },
+ {
+  "id": "hra-cash-assistance-application",
+  "title": "Apply for Cash Assistance (with SNAP and Medicaid)",
+  "category": "cash",
+  "basis": "case-observed",
+  "summary": "Apply through ACCESS HRA, take the eligibility interview, answer the W-113K documentation request by its due date and act on the decision notice.",
+  "who": "NYC residents with low or no income",
+  "agencies": [
+   "NYC Human Resources Administration"
+  ],
+  "documents": [
+   "Photo ID",
+   "Proof of address or a statement of where you stay",
+   "Income and bank records",
+   "Rent or shelter costs",
+   "Medical documentation if health limits work"
+  ],
+  "deadlines": [
+   "Documents are due by the date on the W-113K (often about 10 days)",
+   "Missing the interview can lead to denial; ask to reschedule before it"
+  ],
+  "tips": [
+   "A pending Cash Assistance application also decides SNAP and can include Medicaid",
+   "An upload is not acceptance; check the case shows it",
+   "Ask for a reasonable accommodation in writing if phone calls or office visits are hard"
+  ],
+  "related": [
+   "hra-document-request",
+   "hra-employment-requirements",
+   "fair-hearing",
+   "hra-reasonable-accommodation",
+   "snap-application",
+   "one-shot-deal"
+  ],
+  "sources": [
+   {
+    "title": "NYC HRA Cash Assistance",
+    "url": "https://www.nyc.gov/site/hra/help/cash-assistance.page"
+   },
+   {
+    "title": "ACCESS HRA",
+    "url": "https://a069-access.nyc.gov/accesshra/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "HRA intake",
+   "HRA eligibility worker"
+  ],
+  "forms": [],
+  "portals": [
+   "accesshra"
+  ],
+  "routes": [
+   "cases",
+   "cash",
+   "drafts"
+  ],
+  "bpmn": "processes/bpmn/hra-cash-assistance-application.bpmn"
+ },
+ {
+  "id": "hra-document-request",
+  "title": "Answer a documentation request before its due date",
+  "category": "cash",
+  "basis": "case-observed",
+  "summary": "Turn a request for proof (for example HRA W-113K) into a checklist, gather missing items, send one labeled packet and confirm it reached the case.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration",
+   "Any agency that asks for proof"
+  ],
+  "documents": [
+   "The notice itself, every page",
+   "Each item it lists"
+  ],
+  "deadlines": [
+   "The due date printed on the notice"
+  ],
+  "tips": [
+   "Ask for more time before the due date, not after",
+   "Send one combined, indexed PDF so nothing is lost"
+  ],
+  "related": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "document-first-intake"
+  ],
+  "sources": [
+   {
+    "title": "HRA document upload help",
+    "url": "https://www.nyc.gov/site/hra/help/snap-application-documents.page"
+   },
+   {
+    "title": "ACCESS HRA",
+    "url": "https://a069-access.nyc.gov/accesshra/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Agency worker"
+  ],
+  "forms": [],
+  "portals": [
+   "accesshra"
+  ],
+  "routes": [
+   "upload-app",
+   "upload-confirm"
+  ],
+  "bpmn": "processes/bpmn/hra-document-request.bpmn"
+ },
+ {
+  "id": "hra-employment-requirements",
+  "title": "Handle work appointments, job search logs or a medical exemption",
+  "category": "cash",
+  "basis": "case-observed",
+  "summary": "After Cash Assistance starts, HRA may schedule an employment appointment (for example a CS-4 notice). Attend, reschedule, keep job search records, or ask for a medical assessment if health limits work.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration",
+   "Employment contractors (for example PACE or WeCARE providers)"
+  ],
+  "documents": [
+   "Appointment notice",
+   "Photo ID",
+   "Medical documentation if health limits work",
+   "Job search record"
+  ],
+  "deadlines": [
+   "Call to reschedule before the appointment, using the number on the notice"
+  ],
+  "tips": [
+   "Missing an appointment without good cause can lead to a sanction",
+   "A health condition can mean assessment instead of work activities"
+  ],
+  "related": [
+   "hra-cash-assistance-application",
+   "fair-hearing",
+   "hra-reasonable-accommodation"
+  ],
+  "sources": [
+   {
+    "title": "NYC HRA Cash Assistance",
+    "url": "https://www.nyc.gov/site/hra/help/cash-assistance.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Employment program staff"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/hra-employment-requirements.bpmn"
+ },
+ {
+  "id": "hra-reasonable-accommodation",
+  "title": "Ask a benefits agency for a disability accommodation",
+  "category": "disability",
+  "basis": "case-observed",
+  "summary": "Ask in writing for a change that makes the process possible, for example email instead of calls, a helper on calls, more time, or a home visit.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration",
+   "Any agency covered by the ADA"
+  ],
+  "documents": null,
+  "deadlines": [
+   "Ask as early as possible; it does not pause other deadlines unless the agency says so"
+  ],
+  "tips": [
+   "Be specific: name the barrier and the change",
+   "Keep a copy and the date sent"
+  ],
+  "related": [
+   "hra-cash-assistance-application",
+   "fair-hearing",
+   "case-management-intake"
+  ],
+  "sources": [
+   {
+    "title": "NYC HRA disability access (I Need Help directory)",
+    "url": "https://www.nyc.gov/site/hra/help/disability-access.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Disability access staff"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "service-dir913"
+  ],
+  "bpmn": "processes/bpmn/hra-reasonable-accommodation.bpmn"
+ },
+ {
+  "id": "idnyc",
+  "title": "Get an IDNYC card",
+  "category": "id-documents",
+  "basis": "public-guidance",
+  "summary": "Book an appointment, bring proof of identity and residency (points system) and get the free city ID by mail.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "A shelter or social service letter can count as proof of residency"
+  ],
+  "related": [
+   "replace-id-documents"
+  ],
+  "sources": [
+   {
+    "title": "IDNYC",
+    "url": "https://www.nyc.gov/site/idnyc/index.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Enrollment center"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "idnyc"
+  ],
+  "bpmn": "processes/bpmn/idnyc.bpmn"
+ },
+ {
+  "id": "lifeline-phone",
+  "title": "Get a Lifeline discount on phone or internet",
+  "category": "utilities",
+  "basis": "public-guidance",
+  "summary": "People on SNAP, Medicaid, SSI and other programs qualify for a monthly phone or internet discount through a Lifeline provider.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "snap-application",
+   "medicaid-application"
+  ],
+  "sources": [
+   {
+    "title": "Lifeline",
+    "url": "https://www.lifelinesupport.org/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Verifier"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/lifeline-phone.bpmn"
+ },
+ {
+  "id": "medicaid-application",
+  "title": "Apply for Medicaid",
+  "category": "health",
+  "basis": "public-guidance",
+  "summary": "Most adults under 65 apply through NY State of Health; people 65 and over, with Medicare, or applying on disability rules apply through HRA.",
+  "who": null,
+  "agencies": [
+   "NY State of Health",
+   "NYC Human Resources Administration"
+  ],
+  "documents": [
+   "ID",
+   "Income proof",
+   "Immigration documents if any"
+  ],
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "medicaid-plan-coverage",
+   "home-care-services",
+   "benefits-recertification"
+  ],
+  "sources": [
+   {
+    "title": "NY State of Health",
+    "url": "https://nystateofhealth.ny.gov/"
+   },
+   {
+    "title": "NYC HRA Medicaid",
+    "url": "https://www.nyc.gov/site/hra/help/health-assistance.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Marketplace",
+   "HRA Medicaid worker"
+  ],
+  "forms": [],
+  "portals": [
+   "accesshra"
+  ],
+  "routes": [
+   "medicaid"
+  ],
+  "bpmn": "processes/bpmn/medicaid-application.bpmn"
+ },
+ {
+  "id": "medicaid-plan-coverage",
+  "title": "Get a service covered by a Medicaid health plan",
+  "category": "health",
+  "basis": "case-observed",
+  "summary": "Ask the clinician for a referral or prior authorization, ask the plan whether the service is covered and in network, and appeal a denial.",
+  "who": null,
+  "agencies": [
+   "Medicaid managed care plans",
+   "NYS Department of Health",
+   "Clinics"
+  ],
+  "documents": [
+   "Plan member ID",
+   "Referral or prescription",
+   "Denial letter"
+  ],
+  "deadlines": [
+   "The appeal deadline printed on the denial letter"
+  ],
+  "tips": [
+   "Ask the plan for the in-network list in writing",
+   "Some plans have care coordinators who can make the calls"
+  ],
+  "related": [
+   "clinic-portal-request",
+   "fair-hearing",
+   "medicaid-application",
+   "medicaid-transportation"
+  ],
+  "sources": [
+   {
+    "title": "NYS DFS external appeals",
+    "url": "https://www.dfs.ny.gov/complaints/file_external_appeal"
+   },
+   {
+    "title": "NYS Medicaid managed care",
+    "url": "https://www.health.ny.gov/health_care/managed_care/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Clinician and referral staff",
+   "Plan member services and utilization review"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/medicaid-plan-coverage.bpmn"
+ },
+ {
+  "id": "medicaid-transportation",
+  "title": "Book a Medicaid ride to a medical appointment",
+  "category": "transport",
+  "basis": "public-guidance",
+  "summary": "Book transportation in advance for a Medicaid-covered appointment and confirm the trip.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "medicaid-plan-coverage",
+   "access-a-ride"
+  ],
+  "sources": [
+   {
+    "title": "Medicaid transportation (Medical Answering Services)",
+    "url": "https://www.medanswering.com/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Trip booking"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/medicaid-transportation.bpmn"
+ },
+ {
+  "id": "mental-health-crisis-support",
+  "title": "Get help in a mental health crisis",
+  "category": "mental-health",
+  "basis": "public-guidance",
+  "summary": "In danger now: call 911 or go to an emergency room. Otherwise call, text or chat 988 for support, a mobile crisis visit or a follow-up.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "case-management-intake",
+   "adult-spoa-referral"
+  ],
+  "sources": [
+   {
+    "title": "NYC 988",
+    "url": "https://988.nyc.gov/"
+   },
+   {
+    "title": "988 Lifeline",
+    "url": "https://988lifeline.org/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Crisis counselor"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/mental-health-crisis-support.bpmn"
+ },
+ {
+  "id": "nycha-application",
+  "title": "Apply for NYCHA public housing",
+  "category": "housing",
+  "basis": "public-guidance",
+  "summary": "Apply through NYCHA, keep the application updated while on the waitlist, and complete the eligibility interview when invited.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "housing-connect-lottery"
+  ],
+  "sources": [
+   {
+    "title": "NYCHA apply for housing",
+    "url": "https://www.nyc.gov/site/nycha/eligibility/apply.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Applications staff"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/nycha-application.bpmn"
+ },
+ {
+  "id": "one-shot-deal",
+  "title": "Get emergency help with rent, utilities or moving (One Shot Deal)",
+  "category": "cash",
+  "basis": "public-guidance",
+  "summary": "Apply for a one-time emergency grant for arrears, a utility shutoff, moving costs or storage, showing the cost will be affordable going forward.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration"
+  ],
+  "documents": [
+   "Bill, arrears statement, court papers or shutoff notice",
+   "Lease",
+   "Income proof"
+  ],
+  "deadlines": null,
+  "tips": [
+   "Some grants must be repaid",
+   "Court dates and shutoff dates make it urgent: say so"
+  ],
+  "related": [
+   "homebase-prevention",
+   "heap-energy-assistance",
+   "fair-hearing",
+   "tenant-legal-help"
+  ],
+  "sources": [
+   {
+    "title": "One Shot Deal (ACCESS NYC)",
+    "url": "https://access.nyc.gov/programs/one-shot-deal/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Emergency assistance worker"
+  ],
+  "forms": [],
+  "portals": [
+   "accesshra"
+  ],
+  "routes": [
+   "one-shot"
+  ],
+  "bpmn": "processes/bpmn/one-shot-deal.bpmn"
+ },
+ {
+  "id": "reduced-fare-metrocard",
+  "title": "Get an MTA Reduced-Fare card for disability",
+  "category": "transport",
+  "basis": "public-guidance",
+  "summary": "People with a qualifying disability (or 65+) apply to the MTA with proof such as Medicare or an SSDI award and get a reduced-fare card by mail.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "fair-fares",
+   "access-a-ride"
+  ],
+  "sources": [
+   {
+    "title": "MTA Reduced-Fare",
+    "url": "https://www.mta.info/fares/reduced-fare"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Reduced-Fare unit"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/reduced-fare-metrocard.bpmn"
+ },
+ {
+  "id": "replace-id-documents",
+  "title": "Replace a birth certificate, Social Security card or state ID",
+  "category": "id-documents",
+  "basis": "public-guidance",
+  "summary": "Order the document from the right office; many applications need one of the others first, so start with whichever is available.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "Timers are typical waits, not promises",
+   "Shelters and case managers can often pay fees or write letters"
+  ],
+  "related": [
+   "idnyc"
+  ],
+  "sources": [
+   {
+    "title": "NYC birth certificates",
+    "url": "https://www.nyc.gov/site/doh/services/birth-certificates.page"
+   },
+   {
+    "title": "SSA replacement card",
+    "url": "https://www.ssa.gov/number-card/replace-card"
+   },
+   {
+    "title": "NYS DMV non-driver ID",
+    "url": "https://dmv.ny.gov/non-driver-id-card"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager"
+  ],
+  "forms": [],
+  "portals": [
+   "my-ssa"
+  ],
+  "routes": [],
+  "bpmn": "processes/bpmn/replace-id-documents.bpmn"
+ },
+ {
+  "id": "retirement-account-cash-out",
+  "title": "Find and cash out an old retirement account",
+  "category": "money",
+  "basis": "case-observed",
+  "summary": "Find old 401(k) plans, get balances and forms from the recordkeeper, check the effect on benefits and taxes, and submit a distribution request.",
+  "who": null,
+  "agencies": [
+   "401(k) recordkeepers",
+   "Former employers"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "Early withdrawals can carry a tax penalty; disability can be an exception",
+   "Resources can affect SSI and Cash Assistance"
+  ],
+  "related": [
+   "free-tax-prep",
+   "hra-cash-assistance-application"
+  ],
+  "sources": [
+   {
+    "title": "US DOL Retirement Savings Lost and Found",
+    "url": "https://lostandfound.ebsa.dol.gov/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Recordkeeper service"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/retirement-account-cash-out.bpmn"
+ },
+ {
+  "id": "snap-application",
+  "title": "Apply for SNAP and respond to a denial",
+  "category": "food",
+  "basis": "case-observed",
+  "summary": "Apply for SNAP, get an expedited decision, take the interview and, after a denial, have a navigator review it before reapplying or asking for a hearing.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration",
+   "SNAP navigator and anti-hunger organizations"
+  ],
+  "documents": [
+   "Photo ID",
+   "Proof of income or no income",
+   "Rent and utility costs"
+  ],
+  "deadlines": [
+   "Hearing requests have a deadline printed on the denial notice"
+  ],
+  "tips": [
+   "Repeated denials for a missed interview are fixable: ask for a set interview time",
+   "Ask the navigator which organizations near you help in person"
+  ],
+  "related": [
+   "hra-cash-assistance-application",
+   "fair-hearing",
+   "food-pantry-emergency-food",
+   "hra-document-request"
+  ],
+  "sources": [
+   {
+    "title": "NYC HRA SNAP",
+    "url": "https://www.nyc.gov/site/hra/help/snap-benefits-food-program.page"
+   },
+   {
+    "title": "ACCESS HRA",
+    "url": "https://a069-access.nyc.gov/accesshra/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "SNAP worker",
+   "Navigator"
+  ],
+  "forms": [],
+  "portals": [
+   "accesshra"
+  ],
+  "routes": [
+   "snap",
+   "snap-interview"
+  ],
+  "bpmn": "processes/bpmn/snap-application.bpmn"
+ },
+ {
+  "id": "ssa-disability-with-representative",
+  "title": "Apply for Social Security disability with a representative",
+  "category": "disability",
+  "basis": "case-observed",
+  "summary": "Hire a disability representative, sign the appointment and release forms, report treatment and daily limits, attend exams, and appeal a denial.",
+  "who": null,
+  "agencies": [
+   "Social Security Administration",
+   "NYS Disability Determination Services",
+   "Disability law firms"
+  ],
+  "documents": [
+   "List of doctors and clinics with dates",
+   "Medications",
+   "Work history",
+   "Signed SSA-1696, SSA-827 and fee agreement"
+  ],
+  "deadlines": [
+   "Appeals are due 60 days after the notice (plus mailing time)"
+  ],
+  "tips": [
+   "SSI and SSDI are different programs; a representative can file both",
+   "Keep every SSA envelope; dates matter"
+  ],
+  "related": [
+   "medicaid-application",
+   "reduced-fare-metrocard"
+  ],
+  "sources": [
+   {
+    "title": "SSA disability benefits",
+    "url": "https://www.ssa.gov/disability/"
+   },
+   {
+    "title": "SSA-1696 appointment of representative",
+    "url": "https://www.ssa.gov/forms/ssa-1696.html"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Representative",
+   "SSA field office",
+   "Disability Determination Services"
+  ],
+  "forms": [
+   "ssa-1696",
+   "ssa-3373-bk",
+   "ssa-827"
+  ],
+  "portals": [
+   "my-ssa"
+  ],
+  "routes": [],
+  "bpmn": "processes/bpmn/ssa-disability-with-representative.bpmn"
+ },
+ {
+  "id": "start-here",
+  "title": "Start here: sort out what someone needs first",
+  "category": "how-to",
+  "basis": "public-guidance",
+  "summary": "Ask about access needs and what is urgent today, then open the matching process. Safety first, then shelter, food, money, health coverage and paperwork help.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": [
+   "One question at a time",
+   "Never hand the applicant a long list of steps to do alone"
+  ],
+  "related": [
+   "mental-health-crisis-support",
+   "dhs-single-adult-shelter",
+   "food-pantry-emergency-food",
+   "hra-cash-assistance-application",
+   "medicaid-application",
+   "case-management-intake"
+  ],
+  "sources": [
+   {
+    "title": "ACCESS NYC benefits screener",
+    "url": "https://access.nyc.gov/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/start-here.bpmn"
+ },
+ {
+  "id": "storage-fee-grant",
+  "title": "Ask HRA to pay storage fees so belongings are not auctioned",
+  "category": "cash",
+  "basis": "case-observed",
+  "summary": "People with an open or pending Cash Assistance case can ask HRA for a special grant to pay storage fees, including arrears before an auction. Send the storage bill and lien or auction notice with the request.",
+  "who": null,
+  "agencies": null,
+  "documents": [
+   "Storage bill or statement of arrears",
+   "Lien or auction notice, if any",
+   "Storage contract",
+   "FIA-1127d storage documents (Special Grant Document Guide)"
+  ],
+  "deadlines": null,
+  "tips": [
+   "Ask the storage company in writing for an auction hold while the grant is pending",
+   "Ask about storage when someone enters shelter or applies for Cash Assistance; most people do not know this exists"
+  ],
+  "related": [
+   "hra-cash-assistance-application",
+   "one-shot-deal",
+   "dhs-single-adult-shelter",
+   "fair-hearing"
+  ],
+  "sources": [
+   {
+    "title": "HRA Special Grant Document Guide: storage",
+    "url": "https://www.nyc.gov/site/hra/help/special-grant-document-guide.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Benefits worker"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "storage"
+  ],
+  "bpmn": "processes/bpmn/storage-fee-grant.bpmn"
+ },
+ {
+  "id": "supportive-housing-2010e",
+  "title": "Apply for supportive housing (NYC 2010e)",
+  "category": "housing",
+  "basis": "public-guidance",
+  "summary": "An approved provider completes the 2010e application with psychosocial and psychiatric evaluations; after an eligibility determination the applicant interviews with housing providers.",
+  "who": null,
+  "agencies": [
+   "NYC Human Resources Administration",
+   "Supportive housing providers"
+  ],
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "adult-spoa-referral",
+   "dhs-single-adult-shelter",
+   "hasa-services"
+  ],
+  "sources": [
+   {
+    "title": "NYC HRA supportive housing",
+    "url": "https://www.nyc.gov/site/hra/help/supportive-housing.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Placement unit"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "supportive"
+  ],
+  "bpmn": "processes/bpmn/supportive-housing-2010e.bpmn"
+ },
+ {
+  "id": "tenant-legal-help",
+  "title": "Get a free lawyer for eviction or landlord problems",
+  "category": "legal",
+  "basis": "public-guidance",
+  "summary": "When court papers arrive, note the court date, call the tenant helpline (311), get connected to a legal services provider and go to court with the lawyer.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": [
+   "The court date on the papers; never miss it"
+  ],
+  "tips": null,
+  "related": [
+   "homebase-prevention",
+   "one-shot-deal"
+  ],
+  "sources": [
+   {
+    "title": "NYC tenant legal services",
+    "url": "https://www.nyc.gov/site/hra/help/legal-services-for-tenants.page"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Landlord",
+   "Tenant lawyer"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [
+   "service-dir711"
+  ],
+  "bpmn": "processes/bpmn/tenant-legal-help.bpmn"
+ },
+ {
+  "id": "unemployment-insurance",
+  "title": "Claim unemployment insurance",
+  "category": "work",
+  "basis": "public-guidance",
+  "summary": "File a claim with the NYS Department of Labor, certify every week, and request a hearing if denied.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "hra-cash-assistance-application"
+  ],
+  "sources": [
+   {
+    "title": "NYS DOL unemployment",
+    "url": "https://dol.ny.gov/unemployment/unemployment-insurance-assistance"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "Advocate or case manager",
+   "Claims staff"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/unemployment-insurance.bpmn"
+ },
+ {
+  "id": "wic",
+  "title": "Get WIC food benefits",
+  "category": "food",
+  "basis": "public-guidance",
+  "summary": "Pregnant people, new parents and children under 5 with low income can get WIC after an appointment at a local site.",
+  "who": null,
+  "agencies": null,
+  "documents": null,
+  "deadlines": null,
+  "tips": null,
+  "related": [
+   "snap-application"
+  ],
+  "sources": [
+   {
+    "title": "NYS WIC",
+    "url": "https://www.health.ny.gov/prevention/nutrition/wic/"
+   }
+  ],
+  "roles": [
+   "Applicant",
+   "Helper (AI assistant or trusted person)",
+   "WIC staff"
+  ],
+  "forms": [],
+  "portals": [],
+  "routes": [],
+  "bpmn": "processes/bpmn/wic.bpmn"
+ }
+]

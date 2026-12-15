@@ -1,0 +1,182 @@
+{
+ "id": "home-care-services",
+ "title": "Get help at home through Medicaid",
+ "category": "health",
+ "basis": "public-guidance",
+ "summary": "With active Medicaid, request an assessment through the NY Independent Assessor, then choose a plan or program (for example managed long term care or consumer-directed care) and set hours.",
+ "agencies": [
+  "NY Independent Assessor",
+  "NYS Department of Health",
+  "Managed long term care plans"
+ ],
+ "related": [
+  "medicaid-application",
+  "fair-hearing"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "nyia",
+   "name": "NY Independent Assessor"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "as",
+   "name": "Assessor",
+   "pool": "nyia"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NY Independent Assessor",
+   "url": "https://nyia.com/"
+  },
+  {
+   "title": "NYS Medicaid long term care",
+   "url": "https://www.health.ny.gov/health_care/medicaid/program/longterm/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need help at home with daily care",
+   "to": [
+    "med"
+   ]
+  },
+  {
+   "id": "med",
+   "role": "helper",
+   "type": "task",
+   "name": "Confirm Medicaid is active",
+   "to": [
+    "req"
+   ]
+  },
+  {
+   "id": "req",
+   "role": "advocate",
+   "type": "send",
+   "name": "Request an assessment",
+   "to": [
+    "n_st",
+    "ca"
+   ]
+  },
+  {
+   "id": "ca",
+   "role": "applicant",
+   "type": "task",
+   "name": "Clinical assessment and practitioner exam",
+   "to": [
+    "n_sch",
+    "res"
+   ]
+  },
+  {
+   "id": "res",
+   "role": "helper",
+   "type": "catch",
+   "name": "Assessment result",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Eligible?",
+   "to": [
+    "plan|Yes",
+    "hear|No"
+   ]
+  },
+  {
+   "id": "plan",
+   "role": "applicant",
+   "type": "task",
+   "name": "Choose plan or program; set hours",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "hear",
+   "role": "advocate",
+   "type": "call",
+   "name": "Request a fair hearing",
+   "to": [
+    "end2"
+   ],
+   "process": "fair-hearing"
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Care started"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Hearing requested"
+  },
+  {
+   "id": "n_st",
+   "role": "as",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "n_sch"
+   ]
+  },
+  {
+   "id": "n_sch",
+   "role": "as",
+   "type": "task",
+   "name": "Schedule and do assessments",
+   "to": [
+    "n_res"
+   ]
+  },
+  {
+   "id": "n_res",
+   "role": "as",
+   "type": "send",
+   "name": "Send result",
+   "to": [
+    "res",
+    "n_end"
+   ]
+  },
+  {
+   "id": "n_end",
+   "role": "as",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

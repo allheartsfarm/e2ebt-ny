@@ -1,0 +1,189 @@
+{
+ "id": "dhs-family-shelter",
+ "title": "Get into a NYC shelter as a family",
+ "category": "shelter",
+ "basis": "public-guidance",
+ "summary": "Families with children apply at the PATH intake center, get a conditional placement while DHS investigates, then an eligibility decision.",
+ "agencies": [
+  "NYC Department of Homeless Services"
+ ],
+ "documents": [
+  "IDs and birth certificates for the family",
+  "Housing history for the last two years"
+ ],
+ "related": [
+  "dhs-single-adult-shelter",
+  "fair-hearing",
+  "cityfheps-voucher"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "dhs",
+   "name": "NYC Department of Homeless Services"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "pi",
+   "name": "PATH intake",
+   "pool": "dhs"
+  }
+ ],
+ "sources": [
+  {
+   "title": "DHS families with children",
+   "url": "https://www.nyc.gov/site/dhs/shelter/families/families-with-children-applying.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Family with children needs shelter",
+   "to": [
+    "path"
+   ]
+  },
+  {
+   "id": "path",
+   "role": "applicant",
+   "type": "task",
+   "name": "Apply at PATH with all family members",
+   "to": [
+    "p_st",
+    "cond"
+   ]
+  },
+  {
+   "id": "cond",
+   "role": "helper",
+   "type": "catch",
+   "name": "Conditional placement",
+   "to": [
+    "stay"
+   ]
+  },
+  {
+   "id": "stay",
+   "role": "applicant",
+   "type": "task",
+   "name": "Stay at conditional placement",
+   "to": [
+    "dec"
+   ]
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Eligibility decision",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Eligible?",
+   "to": [
+    "place|Yes",
+    "re|Found ineligible"
+   ]
+  },
+  {
+   "id": "place",
+   "role": "applicant",
+   "type": "task",
+   "name": "Move to assigned shelter",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "re",
+   "role": "advocate",
+   "type": "task",
+   "name": "Reapply or request a fair hearing with legal help",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Sheltered"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Challenged"
+  },
+  {
+   "id": "p_st",
+   "role": "pi",
+   "type": "start:message",
+   "name": "Family applies",
+   "to": [
+    "p_c"
+   ]
+  },
+  {
+   "id": "p_c",
+   "role": "pi",
+   "type": "send",
+   "name": "Give conditional placement",
+   "to": [
+    "cond",
+    "p_inv"
+   ]
+  },
+  {
+   "id": "p_inv",
+   "role": "pi",
+   "type": "task",
+   "name": "Investigate housing history",
+   "to": [
+    "p_d"
+   ]
+  },
+  {
+   "id": "p_d",
+   "role": "pi",
+   "type": "send",
+   "name": "Decide eligibility",
+   "to": [
+    "dec",
+    "p_end"
+   ]
+  },
+  {
+   "id": "p_end",
+   "role": "pi",
+   "type": "end",
+   "name": "Decided"
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "id": "start-here",
+ "title": "Start here: sort out what someone needs first",
+ "category": "how-to",
+ "basis": "public-guidance",
+ "summary": "Ask about access needs and what is urgent today, then open the matching process. Safety first, then shelter, food, money, health coverage and paperwork help.",
+ "tips": [
+  "One question at a time",
+  "Never hand the applicant a long list of steps to do alone"
+ ],
+ "related": [
+  "mental-health-crisis-support",
+  "dhs-single-adult-shelter",
+  "food-pantry-emergency-food",
+  "hra-cash-assistance-application",
+  "medicaid-application",
+  "case-management-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  }
+ ],
+ "sources": [
+  {
+   "title": "ACCESS NYC benefits screener",
+   "url": "https://access.nyc.gov/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Someone needs help",
+   "to": [
+    "acc"
+   ]
+  },
+  {
+   "id": "acc",
+   "role": "helper",
+   "type": "task",
+   "name": "Ask about access needs and the best way to reach them",
+   "to": [
+    "tri"
+   ]
+  },
+  {
+   "id": "tri",
+   "role": "helper",
+   "type": "task",
+   "name": "Ask what is urgent today",
+   "to": [
+    "urgent"
+   ]
+  },
+  {
+   "id": "urgent",
+   "role": "helper",
+   "type": "xor",
+   "name": "Most urgent need?",
+   "to": [
+    "crisis|Safety",
+    "shelter|No place to sleep",
+    "food|Food today",
+    "cash|Money",
+    "health|Health coverage",
+    "cm|Paperwork help"
+   ]
+  },
+  {
+   "id": "crisis",
+   "role": "applicant",
+   "type": "call",
+   "name": "Crisis support",
+   "to": [
+    "done"
+   ],
+   "process": "mental-health-crisis-support"
+  },
+  {
+   "id": "shelter",
+   "role": "applicant",
+   "type": "call",
+   "name": "Shelter intake",
+   "to": [
+    "done"
+   ],
+   "process": "dhs-single-adult-shelter"
+  },
+  {
+   "id": "food",
+   "role": "helper",
+   "type": "call",
+   "name": "Food today",
+   "to": [
+    "done"
+   ],
+   "process": "food-pantry-emergency-food"
+  },
+  {
+   "id": "cash",
+   "role": "advocate",
+   "type": "call",
+   "name": "Cash Assistance with SNAP",
+   "to": [
+    "done"
+   ],
+   "process": "hra-cash-assistance-application"
+  },
+  {
+   "id": "health",
+   "role": "advocate",
+   "type": "call",
+   "name": "Medicaid",
+   "to": [
+    "done"
+   ],
+   "process": "medicaid-application"
+  },
+  {
+   "id": "cm",
+   "role": "helper",
+   "type": "call",
+   "name": "Find a case manager",
+   "to": [
+    "done"
+   ],
+   "process": "case-management-intake"
+  },
+  {
+   "id": "done",
+   "role": "helper",
+   "type": "end",
+   "name": "Next process started"
+  }
+ ]
+}

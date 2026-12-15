@@ -1,0 +1,186 @@
+{
+ "id": "dhs-shelter-history-letter",
+ "title": "Get a DHS shelter history letter (proof of time homeless)",
+ "category": "shelter",
+ "basis": "case-observed",
+ "summary": "Fill the DHS-119 record release, sign it in front of shelter staff or a notary, and send it to DHS Records Access. The letter proves time in shelter for supportive housing, CityFHEPS and chronic homelessness.",
+ "documents": [
+  "DHS-119 (E) Record Release Authorization Form",
+  "Photo ID for the notary or witness"
+ ],
+ "tips": [
+  "The signature must be notarized or witnessed by DHS or shelter staff, or DHS will not release records",
+  "Ask for the letter early: supportive housing and CityFHEPS both need proof of homeless time",
+  "Street homelessness needs separate letters from outreach teams or drop-in centers"
+ ],
+ "related": [
+  "supportive-housing-2010e",
+  "cityfheps-voucher",
+  "dhs-single-adult-shelter"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "dhs",
+   "name": "DSS Office of Legal Affairs - Records Access"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ra",
+   "name": "Records Access unit",
+   "pool": "dhs"
+  }
+ ],
+ "sources": [
+  {
+   "title": "DHS-119 Record Release Authorization (printed instructions on the form)",
+   "url": "https://www.nyc.gov/site/dhs/index.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need proof of time in shelter",
+   "to": [
+    "fill"
+   ]
+  },
+  {
+   "id": "fill",
+   "role": "helper",
+   "type": "task",
+   "name": "Fill the DHS-119 from confirmed answers",
+   "to": [
+    "sign"
+   ],
+   "form": "dhs-119-record-release"
+  },
+  {
+   "id": "sign",
+   "role": "applicant",
+   "type": "task",
+   "name": "Sign in front of shelter staff or a notary",
+   "to": [
+    "send"
+   ]
+  },
+  {
+   "id": "send",
+   "role": "advocate",
+   "type": "send",
+   "name": "Send to Records Access by email, mail or fax",
+   "to": [
+    "r_st",
+    "wait"
+   ]
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "event",
+   "name": "Letter or question?",
+   "to": [
+    "got|Letter",
+    "late|No answer"
+   ]
+  },
+  {
+   "id": "got",
+   "role": "helper",
+   "type": "catch",
+   "name": "Shelter history letter arrives",
+   "to": [
+    "use"
+   ]
+  },
+  {
+   "id": "late",
+   "role": "helper",
+   "type": "wait",
+   "name": "No answer in 3 weeks",
+   "timer": "P21D",
+   "to": [
+    "follow"
+   ]
+  },
+  {
+   "id": "follow",
+   "role": "advocate",
+   "type": "task",
+   "name": "Follow up with Records Access",
+   "to": [
+    "got"
+   ]
+  },
+  {
+   "id": "use",
+   "role": "advocate",
+   "type": "task",
+   "name": "Attach the letter to the supportive housing or CityFHEPS application",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Proof of homeless time on file"
+  },
+  {
+   "id": "r_st",
+   "role": "ra",
+   "type": "start:message",
+   "name": "Release received",
+   "to": [
+    "r_v"
+   ]
+  },
+  {
+   "id": "r_v",
+   "role": "ra",
+   "type": "task",
+   "name": "Check signature, witness and identity",
+   "to": [
+    "r_s"
+   ]
+  },
+  {
+   "id": "r_s",
+   "role": "ra",
+   "type": "send",
+   "name": "Send letter or records",
+   "to": [
+    "got",
+    "r_end"
+   ]
+  },
+  {
+   "id": "r_end",
+   "role": "ra",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

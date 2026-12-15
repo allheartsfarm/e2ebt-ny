@@ -1,0 +1,128 @@
+{
+ "id": "reduced-fare-metrocard",
+ "title": "Get an MTA Reduced-Fare card for disability",
+ "category": "transport",
+ "basis": "public-guidance",
+ "summary": "People with a qualifying disability (or 65+) apply to the MTA with proof such as Medicare or an SSDI award and get a reduced-fare card by mail.",
+ "related": [
+  "fair-fares",
+  "access-a-ride"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "mta",
+   "name": "MTA"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "mr",
+   "name": "Reduced-Fare unit",
+   "pool": "mta"
+  }
+ ],
+ "sources": [
+  {
+   "title": "MTA Reduced-Fare",
+   "url": "https://www.mta.info/fares/reduced-fare"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Disability or 65+",
+   "to": [
+    "doc"
+   ]
+  },
+  {
+   "id": "doc",
+   "role": "advocate",
+   "type": "task",
+   "name": "Get proof of disability or age",
+   "to": [
+    "app"
+   ]
+  },
+  {
+   "id": "app",
+   "role": "helper",
+   "type": "send",
+   "name": "Apply to MTA Reduced-Fare",
+   "to": [
+    "m_st",
+    "card"
+   ]
+  },
+  {
+   "id": "card",
+   "role": "helper",
+   "type": "catch",
+   "name": "Card by mail",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Card received"
+  },
+  {
+   "id": "m_st",
+   "role": "mr",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "m_v"
+   ]
+  },
+  {
+   "id": "m_v",
+   "role": "mr",
+   "type": "task",
+   "name": "Verify eligibility",
+   "to": [
+    "m_c"
+   ]
+  },
+  {
+   "id": "m_c",
+   "role": "mr",
+   "type": "send",
+   "name": "Mail card",
+   "to": [
+    "card",
+    "m_end"
+   ]
+  },
+  {
+   "id": "m_end",
+   "role": "mr",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

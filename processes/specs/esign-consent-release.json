@@ -1,0 +1,160 @@
+{
+ "id": "esign-consent-release",
+ "title": "Sign a consent or HIPAA release sent by e-signature",
+ "category": "how-to",
+ "basis": "case-observed",
+ "summary": "Check that a DocuSign, Dropbox Sign or SignNow request is real and expected, read what it allows, have the applicant sign personally and keep a copy.",
+ "tips": [
+  "A release can usually be limited in time and scope; ask"
+ ],
+ "related": [
+  "document-first-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "org",
+   "name": "Requesting organization"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "os",
+   "name": "Staff member",
+   "pool": "org"
+  }
+ ],
+ "sources": [
+  {
+   "title": "HHS: your HIPAA rights",
+   "url": "https://www.hhs.gov/hipaa/for-individuals/index.html"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start:message",
+   "name": "Signature request email",
+   "to": [
+    "ver"
+   ]
+  },
+  {
+   "id": "ver",
+   "role": "helper",
+   "type": "task",
+   "name": "Check sender and document are what was discussed",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Expected?",
+   "to": [
+    "read|Yes",
+    "stop|No"
+   ]
+  },
+  {
+   "id": "stop",
+   "role": "helper",
+   "type": "task",
+   "name": "Do not sign; ask the organization directly",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "read",
+   "role": "helper",
+   "type": "task",
+   "name": "Summarize what it allows, to whom, for how long",
+   "to": [
+    "sign"
+   ]
+  },
+  {
+   "id": "sign",
+   "role": "applicant",
+   "type": "task",
+   "name": "Applicant signs personally",
+   "to": [
+    "done"
+   ],
+   "note": "Signatures, initials and attestations are never filled by tools"
+  },
+  {
+   "id": "done",
+   "role": "helper",
+   "type": "send",
+   "name": "Save the signed copy; confirm receipt",
+   "to": [
+    "o_rec",
+    "end1"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Signed"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Not signed"
+  },
+  {
+   "id": "o_st",
+   "role": "os",
+   "type": "start",
+   "name": "Need consent on file",
+   "to": [
+    "o_send"
+   ]
+  },
+  {
+   "id": "o_send",
+   "role": "os",
+   "type": "send",
+   "name": "Send e-sign request",
+   "to": [
+    "st",
+    "o_rec"
+   ]
+  },
+  {
+   "id": "o_rec",
+   "role": "os",
+   "type": "receive",
+   "name": "Receive signed document",
+   "to": [
+    "o_end"
+   ]
+  },
+  {
+   "id": "o_end",
+   "role": "os",
+   "type": "end",
+   "name": "On file"
+  }
+ ]
+}

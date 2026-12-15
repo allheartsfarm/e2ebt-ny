@@ -1,0 +1,353 @@
+{
+  "_about": "Shared answer keys for every form in library/. Labels are regular expressions matched against a PDF field's name or tooltip after punctuation is removed. sensitive keys are only written when the fill command is given --allow KEY. No personal values belong in this file.",
+  "keys": {
+    "first_name": {
+      "question": "First name as it should appear on forms",
+      "labels": [
+        "first name",
+        "given name",
+        "applicant first name"
+      ]
+    },
+    "last_name": {
+      "question": "Last name as it should appear on forms",
+      "labels": [
+        "last name",
+        "surname",
+        "family name"
+      ]
+    },
+    "middle_name": {
+      "question": "Middle name or initial",
+      "labels": [
+        "middle name",
+        "middle initial",
+        "mi",
+        "initial"
+      ]
+    },
+    "full_name": {
+      "question": "Full name",
+      "labels": [
+        "(?:applicant|patient|client|member|participant|requestor|claimant|your|legal) (?:full )?name",
+        "full name",
+        "print(?:ed)? name",
+        "name of (?:applicant|patient|claimant|requestor)",
+        "enter (?:your full )?name(?: of requestor)?(?: here)?",
+        "hipaa patient name",
+        "name \\(print\\)",
+        "name first middle last(?: suffix)?"
+      ]
+    },
+    "alias": {
+      "question": "Other names used (alias, prior name)",
+      "labels": [
+        "alias",
+        "other names? used",
+        "aka",
+        "preferred name"
+      ]
+    },
+    "dob": {
+      "question": "Date of birth (MM/DD/YYYY)",
+      "labels": [
+        "(?:patient |applicant |hipaa )?date of birth",
+        "dob",
+        "birth ?date",
+        "birthday(?: mm dd y+)?"
+      ],
+      "format": "date"
+    },
+    "gender": {
+      "question": "Gender, in your words",
+      "labels": [
+        "gender(?: identity)?"
+      ]
+    },
+    "pronouns": {
+      "question": "Pronouns",
+      "labels": [
+        "pronouns?"
+      ]
+    },
+    "phone": {
+      "question": "Best phone number",
+      "labels": [
+        "(?:cell |mobile |home |daytime |contact )?(?:tele)?phone(?: number)?(?:s)?",
+        "enter your contact telephone number here",
+        "telephone numbers?"
+      ]
+    },
+    "email": {
+      "question": "Email address",
+      "labels": [
+        "e ?mail(?: address)?",
+        "enter your contact email address here"
+      ]
+    },
+    "street": {
+      "question": "Street address for mail",
+      "labels": [
+        "street address",
+        "address line 1"
+      ]
+    },
+    "apt": {
+      "question": "Apartment or unit",
+      "labels": [
+        "apt",
+        "apt #",
+        "apartment",
+        "unit"
+      ]
+    },
+    "city": {
+      "question": "City",
+      "labels": [
+        "city",
+        "town"
+      ]
+    },
+    "state": {
+      "question": "State (two letters)",
+      "labels": [
+        "state"
+      ]
+    },
+    "zip": {
+      "question": "ZIP code",
+      "labels": [
+        "zip(?: code)?",
+        "postal code"
+      ]
+    },
+    "address": {
+      "question": "Full mailing address on one line",
+      "labels": [
+        "(?:mailing |home |patient |hipaa patient )?address",
+        "enter your address here"
+      ]
+    },
+    "borough": {
+      "question": "NYC borough",
+      "labels": [
+        "borough"
+      ]
+    },
+    "language": {
+      "question": "Preferred language",
+      "labels": [
+        "(?:preferred |primary )?language"
+      ]
+    },
+    "ssn": {
+      "question": "Social Security number",
+      "labels": [
+        "ssn",
+        "social security(?: number| no)?",
+        "hipaa social security number",
+        "claimant'?s social security number"
+      ],
+      "sensitive": true
+    },
+    "cin": {
+      "question": "Medicaid CIN",
+      "labels": [
+        "medicaid (?:cin|id|number)",
+        "cin"
+      ],
+      "sensitive": true
+    },
+    "medicare": {
+      "question": "Medicare number",
+      "labels": [
+        "medicare (?:number|id)"
+      ],
+      "sensitive": true
+    },
+    "insurance_plan": {
+      "question": "Health plan name",
+      "labels": [
+        "managed care plan",
+        "(?:health )?insurance(?: plan)?",
+        "plan name"
+      ]
+    },
+    "hra_case": {
+      "question": "HRA case number",
+      "labels": [
+        "(?:hra |cash assistance )?case (?:number|no|#)"
+      ],
+      "sensitive": true
+    },
+    "today": {
+      "question": "Today's date (filled automatically)",
+      "labels": [
+        "today'?s date",
+        "date of (?:request|referral|application)"
+      ],
+      "format": "date",
+      "auto": "today"
+    },
+    "dhs_cares_id": {
+      "question": "DHS CARES ID (from a shelter notice or shelter staff)",
+      "labels": [
+        "cares id",
+        "cares(?: id)? (?:number|no|#)"
+      ],
+      "sensitive": true
+    },
+    "household_size": {
+      "question": "How many people live with you and share meals (count yourself)",
+      "labels": [
+        "household size",
+        "number of (?:people|persons) in (?:the )?household",
+        "(?:total )?household members?"
+      ]
+    },
+    "marital_status": {
+      "question": "Marital status",
+      "labels": [
+        "marital status"
+      ]
+    },
+    "citizenship_status": {
+      "question": "Citizenship or immigration status, as you want it shown",
+      "labels": [
+        "citizenship(?: status)?",
+        "immigration status",
+        "u ?s citizen"
+      ]
+    },
+    "veteran_status": {
+      "question": "Have you served in the U.S. military? (yes or no)",
+      "labels": [
+        "veteran(?: status)?",
+        "(?:are you a )?veteran",
+        "military service"
+      ]
+    },
+    "county": {
+      "question": "County (New York City boroughs: New York, Kings, Bronx, Queens, Richmond)",
+      "labels": [
+        "county(?: of residence)?"
+      ]
+    },
+    "contact_method": {
+      "question": "Best way to reach you (email, text, phone call, mail)",
+      "labels": [
+        "(?:preferred|best) (?:method|way) (?:of|to) (?:contact|reach)(?: you)?",
+        "preferred contact(?: method)?"
+      ]
+    },
+    "emergency_contact_name": {
+      "question": "Emergency contact's name",
+      "labels": [
+        "emergency contact(?: name)?",
+        "emergency contact person",
+        "in case of emergency(?: contact)?"
+      ]
+    },
+    "emergency_contact_phone": {
+      "question": "Emergency contact's phone",
+      "labels": [
+        "emergency (?:contact )?(?:tele)?phone(?: number)?"
+      ]
+    },
+    "emergency_contact_relationship": {
+      "question": "How your emergency contact knows you (friend, relative, etc.)",
+      "labels": [
+        "(?:emergency contact )?relationship(?: to (?:applicant|client|patient|you))?"
+      ]
+    },
+    "living_situation": {
+      "question": "Where you are staying now, in your words (shelter, street, doubled up, apartment, hospital)",
+      "labels": [
+        "(?:current )?(?:living|housing) (?:situation|status|arrangement)",
+        "where (?:are you|do you) (?:currently )?(?:living|staying|stay|live)"
+      ]
+    },
+    "shelter_name": {
+      "question": "Name of the shelter or drop-in center you are staying at, if any",
+      "labels": [
+        "(?:current )?shelter(?: name)?",
+        "name of shelter",
+        "shelter location"
+      ]
+    },
+    "homeless_since": {
+      "question": "Date you last had a place of your own (MM/DD/YYYY or month and year)",
+      "labels": [
+        "(?:date )?homeless since",
+        "date (?:you )?became homeless",
+        "length of (?:time )?homeless(?:ness)?"
+      ],
+      "format": "date"
+    },
+    "last_permanent_address": {
+      "question": "Last address where you had your own home or lease",
+      "labels": [
+        "last permanent address",
+        "previous address",
+        "prior address",
+        "last (?:known |stable )?address"
+      ]
+    },
+    "monthly_income": {
+      "question": "Total monthly income before taxes, from all sources",
+      "labels": [
+        "(?:gross |total )?monthly income",
+        "income per month",
+        "(?:total )?household income"
+      ]
+    },
+    "income_sources": {
+      "question": "Where your income comes from (job, cash assistance, SSI, unemployment, gifts, none)",
+      "labels": [
+        "(?:source|sources|type) of income",
+        "income sources?"
+      ]
+    },
+    "employer_name": {
+      "question": "Current or most recent employer",
+      "labels": [
+        "(?:current |most recent |last )?employer(?: name)?",
+        "name of employer"
+      ]
+    },
+    "occupation": {
+      "question": "Kind of work you do or did most recently",
+      "labels": [
+        "occupation",
+        "job title",
+        "type of work",
+        "usual occupation"
+      ]
+    },
+    "last_worked": {
+      "question": "Date you last worked (MM/DD/YYYY or month and year)",
+      "labels": [
+        "(?:date )?last (?:date )?worked",
+        "last day (?:of )?work(?:ed)?"
+      ],
+      "format": "date"
+    },
+    "education": {
+      "question": "Highest grade or degree completed",
+      "labels": [
+        "(?:highest )?(?:level of )?education(?: completed| level)?",
+        "highest grade completed",
+        "last grade completed"
+      ]
+    },
+    "medications": {
+      "question": "Medicines you take now (name and dose), or none",
+      "labels": [
+        "(?:current )?medications?(?: list)?",
+        "list (?:all )?(?:current )?medications"
+      ],
+      "sensitive": true
+    }
+  },
+  "protected": "\\b(?:signature|sign here|initials?|date signed|witness|attest\\w*|certif\\w*|authoriz\\w*|consent|guardian|representative|referr(?:er|ing)|referral source|provider|clinician|physician|doctor|diagnos\\w*|agency|worker|office use|staff|official use|fee|attorney)\\b"
+}

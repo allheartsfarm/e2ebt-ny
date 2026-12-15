@@ -1,0 +1,216 @@
+{
+ "id": "community-donation-request",
+ "title": "Ask congregations and nonprofits for donations or supplies",
+ "category": "community",
+ "basis": "case-observed",
+ "summary": "Name the exact need, send short personal requests to groups that help with it, follow up once, arrange pickup or payment and thank people.",
+ "tips": [
+  "Small, specific asks get more yes answers than open-ended ones"
+ ],
+ "related": [
+  "housing-connect-lottery",
+  "one-shot-deal"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "org",
+   "name": "Congregation or nonprofit"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "om",
+   "name": "Outreach or mission team",
+   "pool": "org"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC Human Resources Administration help directory",
+   "url": "https://www.nyc.gov/site/hra/help/i-need-help.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "A need no program covers",
+   "to": [
+    "need"
+   ]
+  },
+  {
+   "id": "need",
+   "role": "helper",
+   "type": "task",
+   "name": "Name the exact need and amount",
+   "to": [
+    "list"
+   ]
+  },
+  {
+   "id": "list",
+   "role": "helper",
+   "type": "task",
+   "name": "Pick groups that help with this need",
+   "to": [
+    "ask"
+   ]
+  },
+  {
+   "id": "ask",
+   "role": "helper",
+   "type": "send",
+   "name": "Send one short personal request per group",
+   "to": [
+    "o_st",
+    "gw"
+   ],
+   "note": "Do not mention other groups by name"
+  },
+  {
+   "id": "gw",
+   "role": "helper",
+   "type": "event",
+   "name": "Reply or silence?",
+   "to": [
+    "reply|Reply",
+    "w|No reply"
+   ]
+  },
+  {
+   "id": "w",
+   "role": "helper",
+   "type": "wait",
+   "name": "One week passes",
+   "to": [
+    "fu"
+   ],
+   "timer": "P7D"
+  },
+  {
+   "id": "fu",
+   "role": "helper",
+   "type": "send",
+   "name": "One polite follow-up",
+   "to": [
+    "o_rev",
+    "end3"
+   ]
+  },
+  {
+   "id": "reply",
+   "role": "helper",
+   "type": "catch",
+   "name": "Reply",
+   "to": [
+    "yes"
+   ]
+  },
+  {
+   "id": "yes",
+   "role": "helper",
+   "type": "xor",
+   "name": "Offer?",
+   "to": [
+    "arr|Yes",
+    "thx|No"
+   ]
+  },
+  {
+   "id": "arr",
+   "role": "applicant",
+   "type": "task",
+   "name": "Arrange pickup, delivery or payment",
+   "to": [
+    "thank"
+   ]
+  },
+  {
+   "id": "thank",
+   "role": "helper",
+   "type": "send",
+   "name": "Send thanks and an update",
+   "to": [
+    "o_rev",
+    "end1"
+   ]
+  },
+  {
+   "id": "thx",
+   "role": "helper",
+   "type": "task",
+   "name": "Thank them anyway",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Received"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Declined"
+  },
+  {
+   "id": "end3",
+   "role": "helper",
+   "type": "end",
+   "name": "Followed up"
+  },
+  {
+   "id": "o_st",
+   "role": "om",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "o_rev"
+   ]
+  },
+  {
+   "id": "o_rev",
+   "role": "om",
+   "type": "task",
+   "name": "Review with the team",
+   "to": [
+    "o_rep"
+   ]
+  },
+  {
+   "id": "o_rep",
+   "role": "om",
+   "type": "send",
+   "name": "Reply",
+   "to": [
+    "reply",
+    "o_end"
+   ]
+  },
+  {
+   "id": "o_end",
+   "role": "om",
+   "type": "end",
+   "name": "Answered"
+  }
+ ]
+}

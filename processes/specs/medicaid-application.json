@@ -1,0 +1,222 @@
+{
+ "id": "medicaid-application",
+ "title": "Apply for Medicaid",
+ "category": "health",
+ "basis": "public-guidance",
+ "summary": "Most adults under 65 apply through NY State of Health; people 65 and over, with Medicare, or applying on disability rules apply through HRA.",
+ "agencies": [
+  "NY State of Health",
+  "NYC Human Resources Administration"
+ ],
+ "documents": [
+  "ID",
+  "Income proof",
+  "Immigration documents if any"
+ ],
+ "related": [
+  "medicaid-plan-coverage",
+  "home-care-services",
+  "benefits-recertification"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "nysoh",
+   "name": "NY State of Health"
+  },
+  {
+   "id": "hra",
+   "name": "NYC HRA Medicaid"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "ny",
+   "name": "Marketplace",
+   "pool": "nysoh"
+  },
+  {
+   "id": "hm",
+   "name": "HRA Medicaid worker",
+   "pool": "hra"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NY State of Health",
+   "url": "https://nystateofhealth.ny.gov/"
+  },
+  {
+   "title": "NYC HRA Medicaid",
+   "url": "https://www.nyc.gov/site/hra/help/health-assistance.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need health coverage",
+   "to": [
+    "who"
+   ]
+  },
+  {
+   "id": "who",
+   "role": "helper",
+   "type": "xor",
+   "name": "Which path?",
+   "to": [
+    "nysoh|Under 65, no Medicare",
+    "hra|65+, Medicare or disability rules"
+   ]
+  },
+  {
+   "id": "nysoh",
+   "role": "advocate",
+   "type": "send",
+   "name": "Apply online, by phone or with a navigator",
+   "to": [
+    "n_st",
+    "w1"
+   ]
+  },
+  {
+   "id": "w1",
+   "role": "helper",
+   "type": "catch",
+   "name": "Eligibility; choose a plan",
+   "to": [
+    "pick"
+   ]
+  },
+  {
+   "id": "pick",
+   "role": "applicant",
+   "type": "task",
+   "name": "Choose a health plan",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "hra",
+   "role": "advocate",
+   "type": "send",
+   "name": "Apply through HRA (online or paper)",
+   "to": [
+    "h_st",
+    "w2"
+   ],
+   "route": "medicaid",
+   "portal": "accesshra"
+  },
+  {
+   "id": "w2",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Covered"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Decided"
+  },
+  {
+   "id": "n_st",
+   "role": "ny",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "n_v"
+   ]
+  },
+  {
+   "id": "n_v",
+   "role": "ny",
+   "type": "task",
+   "name": "Verify income and identity",
+   "to": [
+    "n_d"
+   ]
+  },
+  {
+   "id": "n_d",
+   "role": "ny",
+   "type": "send",
+   "name": "Send eligibility and plan choices",
+   "to": [
+    "w1",
+    "n_end"
+   ]
+  },
+  {
+   "id": "n_end",
+   "role": "ny",
+   "type": "end",
+   "name": "Done"
+  },
+  {
+   "id": "h_st",
+   "role": "hm",
+   "type": "start:message",
+   "name": "Application received",
+   "to": [
+    "h_v"
+   ]
+  },
+  {
+   "id": "h_v",
+   "role": "hm",
+   "type": "task",
+   "name": "Review application and proofs",
+   "to": [
+    "h_d"
+   ]
+  },
+  {
+   "id": "h_d",
+   "role": "hm",
+   "type": "send",
+   "name": "Send decision",
+   "to": [
+    "w2",
+    "h_end"
+   ]
+  },
+  {
+   "id": "h_end",
+   "role": "hm",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "id": "hra-reasonable-accommodation",
+ "title": "Ask a benefits agency for a disability accommodation",
+ "category": "disability",
+ "basis": "case-observed",
+ "summary": "Ask in writing for a change that makes the process possible, for example email instead of calls, a helper on calls, more time, or a home visit.",
+ "agencies": [
+  "NYC Human Resources Administration",
+  "Any agency covered by the ADA"
+ ],
+ "deadlines": [
+  "Ask as early as possible; it does not pause other deadlines unless the agency says so"
+ ],
+ "tips": [
+  "Be specific: name the barrier and the change",
+  "Keep a copy and the date sent"
+ ],
+ "related": [
+  "hra-cash-assistance-application",
+  "fair-hearing",
+  "case-management-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "agency",
+   "name": "Benefits agency"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "acc",
+   "name": "Disability access staff",
+   "pool": "agency"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC HRA disability access (I Need Help directory)",
+   "url": "https://www.nyc.gov/site/hra/help/disability-access.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "A disability makes a step hard",
+   "to": [
+    "describe"
+   ]
+  },
+  {
+   "id": "describe",
+   "role": "helper",
+   "type": "task",
+   "name": "Write what is hard and what would help",
+   "to": [
+    "proof"
+   ]
+  },
+  {
+   "id": "proof",
+   "role": "advocate",
+   "type": "task",
+   "name": "Add a provider letter if available",
+   "to": [
+    "approve"
+   ]
+  },
+  {
+   "id": "approve",
+   "role": "applicant",
+   "type": "task",
+   "name": "Approve and sign the request",
+   "to": [
+    "send"
+   ]
+  },
+  {
+   "id": "send",
+   "role": "advocate",
+   "type": "send",
+   "name": "Send the request and ask for a receipt",
+   "to": [
+    "a_st",
+    "wait"
+   ],
+   "route": "service-dir913"
+  },
+  {
+   "id": "wait",
+   "role": "helper",
+   "type": "catch",
+   "name": "Decision on the request",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Granted?",
+   "to": [
+    "use|Yes",
+    "esc|No or no answer"
+   ]
+  },
+  {
+   "id": "use",
+   "role": "helper",
+   "type": "task",
+   "name": "Name the accommodation in every later contact",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "esc",
+   "role": "advocate",
+   "type": "task",
+   "name": "Escalate or raise it at a fair hearing",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Accommodation in place"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Escalated"
+  },
+  {
+   "id": "a_st",
+   "role": "acc",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "a_rev"
+   ]
+  },
+  {
+   "id": "a_rev",
+   "role": "acc",
+   "type": "task",
+   "name": "Review the request",
+   "to": [
+    "a_dec"
+   ]
+  },
+  {
+   "id": "a_dec",
+   "role": "acc",
+   "type": "send",
+   "name": "Send decision",
+   "to": [
+    "wait",
+    "a_end"
+   ]
+  },
+  {
+   "id": "a_end",
+   "role": "acc",
+   "type": "end",
+   "name": "Decided"
+  }
+ ]
+}

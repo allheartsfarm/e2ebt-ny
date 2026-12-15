@@ -1,0 +1,182 @@
+{
+ "id": "document-first-intake",
+ "title": "Complete an intake that needs all documents first",
+ "category": "how-to",
+ "basis": "case-observed",
+ "summary": "Some organizations only schedule an intake after every document on their list arrives. Send documents in batches, track what is missing and then do the phone or in-person intake.",
+ "agencies": [
+  "Community-based organizations with document-first intake"
+ ],
+ "tips": [
+  "Walk-in intake is often first-come, first-served; arrive early or ask for an appointment as an accommodation"
+ ],
+ "related": [
+  "hra-document-request",
+  "case-management-intake"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "org",
+   "name": "Organization"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "oi",
+   "name": "Intake staff",
+   "pool": "org"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Example document list (GMHC intake)",
+   "url": "https://www.gmhc.org/intake-docs/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Organization asks for documents before intake",
+   "to": [
+    "list"
+   ]
+  },
+  {
+   "id": "list",
+   "role": "helper",
+   "type": "task",
+   "name": "Get the organization's document list",
+   "to": [
+    "match"
+   ]
+  },
+  {
+   "id": "match",
+   "role": "helper",
+   "type": "task",
+   "name": "Match the list to documents on file",
+   "to": [
+    "batch"
+   ]
+  },
+  {
+   "id": "batch",
+   "role": "advocate",
+   "type": "send",
+   "name": "Send a batch (email, fax or secure upload)",
+   "to": [
+    "o_rev",
+    "resp"
+   ],
+   "note": "Ask first whether batches are accepted"
+  },
+  {
+   "id": "resp",
+   "role": "helper",
+   "type": "catch",
+   "name": "Reply: missing items or intake time",
+   "to": [
+    "done"
+   ]
+  },
+  {
+   "id": "done",
+   "role": "helper",
+   "type": "xor",
+   "name": "Complete?",
+   "to": [
+    "intake|Yes",
+    "missing|Missing items"
+   ]
+  },
+  {
+   "id": "missing",
+   "role": "advocate",
+   "type": "task",
+   "name": "Get the missing items",
+   "to": [
+    "batch"
+   ]
+  },
+  {
+   "id": "intake",
+   "role": "applicant",
+   "type": "task",
+   "name": "Phone or in-person intake",
+   "to": [
+    "o_int",
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Intake done"
+  },
+  {
+   "id": "o_st",
+   "role": "oi",
+   "type": "start",
+   "name": "Intake requested",
+   "to": [
+    "o_rev"
+   ]
+  },
+  {
+   "id": "o_rev",
+   "role": "oi",
+   "type": "task",
+   "name": "Review documents received",
+   "to": [
+    "o_rep"
+   ]
+  },
+  {
+   "id": "o_rep",
+   "role": "oi",
+   "type": "send",
+   "name": "Ask for missing items or schedule intake",
+   "to": [
+    "resp",
+    "o_int"
+   ]
+  },
+  {
+   "id": "o_int",
+   "role": "oi",
+   "type": "task",
+   "name": "Hold intake assessment",
+   "to": [
+    "o_end"
+   ]
+  },
+  {
+   "id": "o_end",
+   "role": "oi",
+   "type": "end",
+   "name": "Intake complete"
+  }
+ ]
+}

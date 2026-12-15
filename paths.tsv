@@ -1,0 +1,128 @@
+landing|10|view|Start|Choose language and program. Check alerts and maintenance before starting.
+login|11|private|Account|Choose sign-in or registration. Use secure entry for authentication and recovery.
+link|12|private|Account|Find the existing case. Complete matching identifiers privately. Stop on a mismatch.
+recovery|13|private|Account|Check recovery phone and email. Confirm access before changing either.
+home|14|view|Home|Compare My Cases, My Applications, drafts, submissions and upcoming actions.
+navigation|15|view|Home|Use site tabs, profile and help. Inside a form use its own navigation.
+appointments|17|view|Appointments|Select date and event. Check program, time, location, travel and accommodation needs.
+proof|18|view|Documents|Match required evidence to person, case, proof category and due date. Open suggested proofs.
+uploads|18|view|Documents|Compare My Uploads against each request. Receipt alone does not establish acceptance.
+record|18|view|Documents|Check Case Record for existing proof and whether a newer copy is required.
+help|18|view|Documents|Open Document Help. If mobile upload is unavailable use delivery options on the notice.
+payments|19|view|Payments|Review payment details and dates. Use the official external EBT balance channel privately.
+notices|20|view|E-Notices|Open unread PDFs. Capture date, action, deadlines, case and paperless status. Escalate unreadable notices.
+profile|21|view|Profile|Review contact details, notice language and paperless settings.
+contact|22|private|Profile|Separate mailing and residential address. Check linked Fair Fares impact and handle Medicaid separately.
+security|23|private|Profile|Review sign-in verification methods. Owner handles authentication changes.
+benefits|24|view|Benefits|Select AHRA Benefits. Check program card status before choosing an action.
+additional|25|view|Benefits|Open Additional Benefits. Check destination and current availability of each offer.
+citi-bike|25|referral|Benefits|Review discount eligibility, pricing and recurring terms outside the benefits application.
+rent-freeze|25|referral|Benefits|Check regulated tenancy, lease, rent history, household and applicable exemption program.
+bill-payer|25|referral|Benefits|Check current NYC Aging referral availability. This link was absent in the earlier live menu.
+screen|25|referral|Benefits|Use ACCESS NYC screening to discover other services. Screening does not file a claim.
+idnyc|25|referral|Benefits|Follow IDNYC enrollment guidance. Verify supporting identification and residency options.
+pantries|25|referral|Benefits|Find food providers. Confirm hours, geographic limits and visit frequency.
+program|26|view|Benefits|Read program details and determine whether to apply, renew or manage a case.
+actions|27|view|Home|Compare available and future actions. A renewal window can replace a standalone change.
+cases|28|view|Home|Open SNAP or Cash Assistance details. Check people, status, dates and available actions.
+coverage|29|view|Home|Open Medicaid case details. Check effective coverage, end or renewal date, surplus and contact. Verify plan separately.
+partners|30|view|Partners|Review linked organizations, requests, permissions and expiry dates before sharing.
+partner-consent|31|private|Partners|Verify organization and scope. Owner reviews authorization and its duration before granting access.
+partner-renew|32|private|Partners|Check existing link and renewal eligibility. Verify resulting status after owner action.
+snap|34|apply|SNAP|Check bundle first. Review prior case data, food household, income, resources, expenses and urgent food needs.
+snap-review|35|private|SNAP|Check summary and corrections. Owner signs. Retain confirmation, interview and proof instructions.
+recertify|36|renew|SNAP|Check recertification window. Correct prefilled household and financial answers.
+periodic|37|renew|SNAP|Use the report only if requested. Check reporting period, members, income and expenses.
+change|37|change|SNAP|Check for renewal or periodic report first. Identify each change and effective date.
+cash|38|apply|Cash Assistance|Review household, income, expenses and urgent needs. Confirm bundled screening.
+bundle|38|apply|Cash Assistance|Check pending filings before requesting cash, SNAP and Medicaid together.
+ca-renew|38|renew|Cash Assistance|Check the notice and renewal window. Compare current facts with prefilled entries.
+ca-change|39|change|Cash Assistance|Check active case and available actions. Separate a change from a special grant.
+people|39|change|Cash Assistance|Specify who joined or left, date, reason, new income and furniture needs.
+childcare|39|change|Cash Assistance|Identify children, care type, provider, reason, schedule and cost.
+residence|40|change|Cash Assistance|Record move date, actual residence, shelter costs, utilities and cooling bills.
+income|40|change|Cash Assistance|Add, edit or end each income source. Check gross amount, frequency, dates and proof.
+close|40|private|Cash Assistance|Review the consequences of closure and current facts. Owner alone decides whether to proceed.
+modify|40|referral|Housing|Check CityFHEPS modification paperwork for household, income or rent changes. Check FHEPS restoration separately.
+one-shot|41|apply|Emergency|Check current case status first. For standalone emergency help use the Cash Assistance program card.
+arrears|41|grant|Emergency|Identify rent, mortgage or property tax, amount, covered period, court dates and other contributions.
+utilities|41|grant|Emergency|Choose utility and supplier. Check arrears, bill period and shutoff deadline.
+moving|41|grant|Emergency|Separate advance rent, broker, security, transport and furniture. Match each to the proposed lease and vendor proof.
+repairs|41|grant|Emergency|Identify essential item or property, problem, ownership and repair or replacement estimate.
+storage|42|grant|Emergency|Check emergency reason, existing or new unit, date needed, dimensions, facility, cost, inventory and payoff deadline.
+restaurant|42|grant|Emergency|Ask about working cooking facilities, ability to prepare meals, affected people and dates. Confirm availability on the case.
+pregnancy|42|grant|Emergency|Only if requested, confirm due date, expected babies and required verification privately.
+crisis|42|grant|Emergency|Document event, losses, dates and replacement needs. Check other assistance.
+reuse|43|private|Documents|For eligible linked SNAP, CA or HEAP filings check recent head-of-case identity, age or citizenship evidence. Confirm document type before attaching.
+heap|44|apply|Energy|Check current season, heating responsibility, household, supplier, bills and income.
+cooling|44|apply|Energy|Verify open season, equipment need, housing and installation conditions.
+ma-screen|45|view|Health|Use screener for each applicant. Follow the HRA or NY State of Health result without assuming disability certification.
+medicaid|46|apply|Health|Check existing coverage. Follow screener, household, resources, expenses, income and other insurance. Complete embedded DOH-5178A or DOH-4443 only when shown.
+msp|47|apply|Health|Confirm Medicare and existing Medicaid screening. Check income, household, expenses and insurance. Avoid adding a Medicaid resource test to MSP alone.
+ma-renew|48|renew|Health|Use the agency on the renewal notice. Correct household, income, expenses and insurance before review.
+ma-receipt|49|view|Health|Keep confirmation and follow the case-specific document list and due dates.
+cityfheps|50|renew|Housing|Check voucher and renewal window. Review rent and household changes. Initial placements use separate provider channels.
+good-cause|51|renew|Housing|If prompted, distinguish exemption from extension. Ask about applicable reason and proof without assuming eligibility.
+city-receipt|52|view|Housing|Save renewal confirmation. Check evidence requests and follow-up.
+ff-entry|54|view|Fair Fares|Choose the Fair Fares portal. Check prior enrollment and card before applying.
+ff-menu|55|view|Fair Fares|Locate Home, Applications, Required Documents and return to ACCESS HRA.
+ff-mobile|56|view|Fair Fares|Review upload app availability. Ask the program for alternatives if installation is blocked.
+ff-login|57|private|Fair Fares|Use the existing HRA account before considering new registration.
+ff-link|58|private|Fair Fares|Check prior HRA programs. Complete identity matching privately.
+omny|59|view|Fair Fares|Check current discount medium and OMNY information.
+reuse-omny|60|private|Fair Fares|Check card expiry and choose reuse or replacement. Avoid duplicate orders.
+ff-home|61|view|Fair Fares|Check enrollment dates, alerts and available actions.
+fair-fares|62|apply|Fair Fares|Confirm age, NYC residence, household income and other fare discounts. Let the owner decide about external verification.
+ff-next|63|view|Fair Fares|Check next steps and case-specific evidence deadline from the submission alert.
+ff-docs|64|view|Fair Fares|Review outstanding proof and submission methods. Track each item separately.
+ff-history|65|view|Fair Fares|Compare application history with current enrollment and alerts.
+ff-renew|66|renew|Fair Fares|Check renewal alert and current household, income and discount details.
+ff-replace|67|private|Fair Fares|Distinguish lost, stolen, damaged and never received. Confirm delivery address before owner action.
+aar|68|private|Fair Fares|Review Access-A-Ride switch and impact on existing OMNY discount before owner confirmation.
+app-login|70|private|Mobile|Sign in to the self-service app with the existing account.
+app-link|71|private|Mobile|Connect profile to case privately and verify matching household.
+app-home|72|view|Mobile|Review alerts and case shortcuts.
+app-calendar|73|view|Mobile|Check appointments and payments separately.
+app-docs|74|private|Mobile|Select program, person and proof. Check readable pages and verify upload receipt.
+app-cases|75|view|Mobile|Review cases, statuses and next actions.
+app-notices|76|view|Mobile|Check notices and alerts. Record response dates.
+app-profile|77|view|Mobile|Review contact information and program restrictions.
+app-history|78|view|Mobile|Check application status and drafts before opening another request.
+upload-app|79|private|Document upload app|For SNAP or CA only, use the applicable case, client or confirmation identifier privately.
+upload-confirm|80|private|Document upload app|Check recipient, category, image quality, submission result and receipt.
+child-support|82|referral|Child Support|Follow the separate child support service or app. Verify which action is needed.
+cs-connect|83|private|Child Support|Link the correct account and complete verification privately.
+cs-enroll|84|apply|Child Support|Review submitted and in-progress enrollments. Start only when necessary. Check safe contact arrangements.
+cs-copy|85|view|Child Support|Download the enrollment copy privately and check submission details.
+cs-forms|86|change|Child Support|Select the relevant form, existing challenge or other request. Check notice date.
+cs-proof|87|view|Child Support|Track required documents by submission.
+cs-notices|88|view|Child Support|Check appointments, notices and due dates.
+cs-payments|89|view|Child Support|Review history and amounts before considering payment.
+cs-citypay|90|private|Child Support|Verify the official CityPay destination and account before proceeding.
+cs-review|91|private|Child Support|Owner checks amount, fees and payment method. No automatic transactions.
+cs-receipt|92|view|Child Support|Retain confirmation privately and reconcile posted payment before any retry.
+drafts|14|view|Home|Check draft date and program. Resume a matching draft before opening another.
+submitted|14|view|Home|Review submitted applications and summary forms. Handle blocked PDFs as unavailable.
+save|faq17|view|Inside a form|Use Next and Back within the site. Use Save & Exit if offered. Verify the draft exists before relying on it.
+errors|faq17|view|Inside a form|Review required indicators, missing data and validation errors. Correct the relevant entry and check it again.
+interview|faq11|view|Cash Assistance|Check interview instructions, access needs and completion. Follow up on missing evidence and preserve receipts.
+snap-interview|faq10|view|SNAP|Check interview instructions and ask for expedited screening if food is urgently needed.
+mfa|access-hra-frequently-asked-questions|private|Account|Use official recovery and verification channels. Keep credentials and codes out of chat.
+hearing|appeal|referral|Decision|Read adverse notice immediately. Identify hearing channel, filing deadline and any earlier continuing-aid deadline. Keep proof of request.
+supportive|ev1|referral|Housing|Ask an approved provider about 2010e. Track consent, evaluation, submission, determination, referral and placement separately.
+city-initial|dir710|referral|Housing|Choose shelter or community channel for CityFHEPS screening. Check statewide options with a housing worker.
+fheps|dir710|referral|Housing|Check family and housing circumstances with the designated assistance provider.
+pathway|dir710|referral|Housing|Ask shelter staff about Pathway Home and host requirements.
+sota|dir710|referral|Housing|Ask the shelter provider about Special One-Time Assistance for moving. Distinguish it from emergency cash.
+vash|dir710|referral|Housing|Ask about veteran housing assistance through HUD-VASH if applicable.
+inventory|inventory|view|Emergency|Prepare FIA-1127g with counts for all three pages. Separate boxes, sets and individual items. Leave attestation for the owner.
+storage-limit|limit|view|Emergency|Ask about FIA-1127e if outside HRA limits. Verify vendor, future compliance, arrears and written auction hold separately.
+notice-intake|20|view|E-Notices|Preserve original flags before opening. Capture PDF content only when accessible. Record source, deadlines and unreadable pages. Review mailed notices too.
+reconcile|18|view|Documents|Match person, program, filing, proof type and period. Recheck unresolved and overdue requests until worker confirmation.
+delivery|access-hra-frequently-asked-questions|private|Documents|Check supported reuse first. Otherwise use the program app or confirmed alternative. Verify receipt separately.
+worker|faq11|private|Documents|Ask an authorized caseworker to confirm a secure delivery method and the assigned center before sharing documents.
+fax|bac|private|Documents|Verify the exact center and purpose. Request transmission confirmation, page count and subsequent indexing.
+work-clothes|faq11|referral|Cash Assistance|For an approved work activity ask the vendor first about exceptional job-search clothing, uniforms or equipment. If unresolved request help at the assigned center.
+budget-letter|28|private|Home|Check mailing destination before requesting a budget letter. Look for the generated notice.
+statement|28|view|Home|Use case details to view the benefit statement. Check dates before printing privately.
+snap-close|28|private|SNAP|Review alternatives and consequences with the owner. Do not close a case automatically.

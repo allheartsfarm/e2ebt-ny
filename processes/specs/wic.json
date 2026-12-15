@@ -1,0 +1,142 @@
+{
+ "id": "wic",
+ "title": "Get WIC food benefits",
+ "category": "food",
+ "basis": "public-guidance",
+ "summary": "Pregnant people, new parents and children under 5 with low income can get WIC after an appointment at a local site.",
+ "related": [
+  "snap-application"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "wic",
+   "name": "Local WIC site"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "ws",
+   "name": "WIC staff",
+   "pool": "wic"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYS WIC",
+   "url": "https://www.health.ny.gov/prevention/nutrition/wic/"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Pregnant or a child under 5 and need food",
+   "to": [
+    "apply"
+   ]
+  },
+  {
+   "id": "apply",
+   "role": "helper",
+   "type": "send",
+   "name": "Contact a local WIC site",
+   "to": [
+    "w_st",
+    "sch"
+   ]
+  },
+  {
+   "id": "sch",
+   "role": "helper",
+   "type": "catch",
+   "name": "Appointment time",
+   "to": [
+    "appt"
+   ]
+  },
+  {
+   "id": "appt",
+   "role": "applicant",
+   "type": "task",
+   "name": "Appointment with ID, address and income proof",
+   "to": [
+    "w_a",
+    "dec"
+   ]
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Benefits issued",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "WIC active"
+  },
+  {
+   "id": "w_st",
+   "role": "ws",
+   "type": "start:message",
+   "name": "Contact received",
+   "to": [
+    "w_s"
+   ]
+  },
+  {
+   "id": "w_s",
+   "role": "ws",
+   "type": "send",
+   "name": "Schedule appointment",
+   "to": [
+    "sch",
+    "w_a"
+   ]
+  },
+  {
+   "id": "w_a",
+   "role": "ws",
+   "type": "task",
+   "name": "Certify eligibility",
+   "to": [
+    "w_d"
+   ]
+  },
+  {
+   "id": "w_d",
+   "role": "ws",
+   "type": "send",
+   "name": "Issue benefits",
+   "to": [
+    "dec",
+    "w_end"
+   ]
+  },
+  {
+   "id": "w_end",
+   "role": "ws",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

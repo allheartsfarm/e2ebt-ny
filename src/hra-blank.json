@@ -1,0 +1,3379 @@
+{
+  "origin": "https://a069-access.nyc.gov/accesshra/",
+  "pages": {
+    "login": "login",
+    "home": "anycuserdashboard",
+    "benefits": "anycbenefithome",
+    "documents": "anycdocuments",
+    "fairPublic": "fairfares",
+    "fairHome": "fairfarescontorller",
+    "fairApplications": "fairfaresapplication",
+    "fairDocuments": "anycffrequireddocuments",
+    "caChange": "updateCash",
+    "accountSetup": "anycaccountsetup"
+  },
+  "tabs": [
+    "Home",
+    "Benefits",
+    "Appointments",
+    "Documents",
+    "Payments",
+    "E-Notices",
+    "Partners",
+    "Fair Fares NYC"
+  ],
+  "groups": {
+    "storage": [
+      "storageReason",
+      "storageStart",
+      "storageItems",
+      "payoff",
+      "cutoff",
+      "hold",
+      "facility",
+      "auction",
+      "size",
+      "invoice"
+    ],
+    "emergency": [
+      "need",
+      "prior",
+      "amount",
+      "ongoing"
+    ],
+    "inventory": [
+      "inventory0",
+      "inventory1",
+      "inventory2",
+      "inventory3",
+      "inventory4",
+      "inventory5",
+      "inventory6"
+    ],
+    "common": [
+      "preferred",
+      "email",
+      "housing",
+      "mailing",
+      "household",
+      "language",
+      "identity",
+      "signature"
+    ],
+    "budget": [
+      "income",
+      "assets",
+      "expenses"
+    ],
+    "health": [
+      "priorHra",
+      "identity",
+      "active",
+      "plan",
+      "card",
+      "pending"
+    ],
+    "medicare": [
+      "medicare"
+    ],
+    "food": [
+      "meals",
+      "changes"
+    ],
+    "transit": [
+      "hasFare",
+      "priorHra",
+      "expires"
+    ],
+    "heat": [
+      "energy",
+      "included"
+    ],
+    "child": [
+      "child"
+    ],
+    "lease": [
+      "lease"
+    ],
+    "bike": [
+      "bike"
+    ],
+    "voucher": [
+      "voucher"
+    ],
+    "ask_bill_payer": [
+      "ask_bill_payer"
+    ],
+    "ask_screen": [
+      "ask_screen"
+    ],
+    "ask_idnyc": [
+      "ask_idnyc"
+    ],
+    "ask_pantries": [
+      "ask_pantries"
+    ],
+    "ask_recertify": [
+      "ask_recertify"
+    ],
+    "ask_periodic": [
+      "ask_periodic"
+    ],
+    "ask_change": [
+      "ask_change"
+    ],
+    "ask_ca_renew": [
+      "ask_ca_renew"
+    ],
+    "ask_ca_change": [
+      "ask_ca_change"
+    ],
+    "ask_people": [
+      "ask_people"
+    ],
+    "ask_childcare": [
+      "ask_childcare"
+    ],
+    "ask_residence": [
+      "ask_residence"
+    ],
+    "ask_income": [
+      "ask_income"
+    ],
+    "ask_modify": [
+      "ask_modify"
+    ],
+    "ask_arrears": [
+      "ask_arrears"
+    ],
+    "ask_utilities": [
+      "ask_utilities"
+    ],
+    "ask_moving": [
+      "ask_moving"
+    ],
+    "ask_repairs": [
+      "ask_repairs"
+    ],
+    "ask_restaurant": [
+      "ask_restaurant"
+    ],
+    "ask_pregnancy": [
+      "ask_pregnancy"
+    ],
+    "ask_crisis": [
+      "ask_crisis"
+    ],
+    "ask_cooling": [
+      "ask_cooling"
+    ],
+    "mspBudget": [
+      "income",
+      "expenses"
+    ],
+    "ask_ma_renew": [
+      "ask_ma_renew"
+    ],
+    "ask_good_cause": [
+      "ask_good_cause"
+    ],
+    "ask_ff_renew": [
+      "ask_ff_renew"
+    ],
+    "ask_cs_enroll": [
+      "ask_cs_enroll"
+    ],
+    "ask_cs_forms": [
+      "ask_cs_forms"
+    ],
+    "ask_hearing": [
+      "ask_hearing"
+    ],
+    "ask_supportive": [
+      "ask_supportive"
+    ],
+    "ask_city_initial": [
+      "ask_city_initial"
+    ],
+    "ask_fheps": [
+      "ask_fheps"
+    ],
+    "ask_pathway": [
+      "ask_pathway"
+    ],
+    "ask_sota": [
+      "ask_sota"
+    ],
+    "ask_vash": [
+      "ask_vash"
+    ],
+    "ask_service_hra10": [
+      "ask_service_hra10"
+    ],
+    "ask_service_hra11": [
+      "ask_service_hra11"
+    ],
+    "ask_service_hra12": [
+      "ask_service_hra12"
+    ],
+    "ask_service_hra13": [
+      "ask_service_hra13"
+    ],
+    "ask_service_hra14": [
+      "ask_service_hra14"
+    ],
+    "ask_service_hra15": [
+      "ask_service_hra15"
+    ],
+    "ask_service_hra16": [
+      "ask_service_hra16"
+    ],
+    "ask_service_hra17": [
+      "ask_service_hra17"
+    ],
+    "ask_service_hra18": [
+      "ask_service_hra18"
+    ],
+    "ask_service_hra19": [
+      "ask_service_hra19"
+    ],
+    "ask_service_hra20": [
+      "ask_service_hra20"
+    ],
+    "ask_service_dir710": [
+      "ask_service_dir710"
+    ],
+    "ask_service_dir711": [
+      "ask_service_dir711"
+    ],
+    "ask_service_dir712": [
+      "ask_service_dir712"
+    ],
+    "ask_service_dir713": [
+      "ask_service_dir713"
+    ],
+    "ask_service_dir714": [
+      "ask_service_dir714"
+    ],
+    "ask_service_dir715": [
+      "ask_service_dir715"
+    ],
+    "ask_service_dir810": [
+      "ask_service_dir810"
+    ],
+    "ask_service_dir811": [
+      "ask_service_dir811"
+    ],
+    "ask_service_dir812": [
+      "ask_service_dir812"
+    ],
+    "ask_service_dir813": [
+      "ask_service_dir813"
+    ],
+    "ask_service_dir814": [
+      "ask_service_dir814"
+    ],
+    "ask_service_dir910": [
+      "ask_service_dir910"
+    ],
+    "ask_service_dir911": [
+      "ask_service_dir911"
+    ],
+    "ask_service_dir912": [
+      "ask_service_dir912"
+    ],
+    "ask_service_dir913": [
+      "ask_service_dir913"
+    ],
+    "ask_service_dir914": [
+      "ask_service_dir914"
+    ],
+    "ask_service_dir915": [
+      "ask_service_dir915"
+    ],
+    "ask_service_dir916": [
+      "ask_service_dir916"
+    ],
+    "ask_service_dir917": [
+      "ask_service_dir917"
+    ],
+    "ask_service_dir918": [
+      "ask_service_dir918"
+    ],
+    "ask_service_dir919": [
+      "ask_service_dir919"
+    ],
+    "ask_work_clothes": [
+      "ask_work_clothes"
+    ],
+    "kitchen": [
+      "kitchen",
+      "kitchenSince"
+    ],
+    "emergencyRestaurant": [
+      "housing"
+    ],
+    "freshSetup": [
+      "priorHra"
+    ]
+  },
+  "fields": {
+    "payoff": {
+      "title": "What amount has the storage facility confirmed in writing will stop the sale, and through what date?",
+      "current": true
+    },
+    "cutoff": {
+      "title": "What is the last date and time the storage facility will accept payment to stop the sale?",
+      "current": true
+    },
+    "hold": {
+      "title": "Has the storage facility confirmed a hold or cancellation in writing?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "facility": {
+      "title": "Which facility is involved?",
+      "current": false
+    },
+    "auction": {
+      "title": "What sale date appears on the notice?",
+      "current": false
+    },
+    "size": {
+      "title": "What are the unit dimensions?",
+      "current": true
+    },
+    "invoice": {
+      "title": "Do you have an updated itemized ledger and auction notice?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "need": {
+      "title": "What emergency expense needs help?",
+      "current": true
+    },
+    "prior": {
+      "title": "Did HRA already receive a request for this same expense?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "amount": {
+      "title": "What amount do you estimate is owed?",
+      "current": true
+    },
+    "ongoing": {
+      "title": "How could future charges be covered?",
+      "current": true
+    },
+    "inventory0": {
+      "title": "For furniture, which items and quantities are in storage? Use the units shown on FIA-1127g.",
+      "current": true
+    },
+    "inventory1": {
+      "title": "For electronics, which items and quantities are in storage? Use the units shown on FIA-1127g.",
+      "current": true
+    },
+    "inventory2": {
+      "title": "For appliances, which items and quantities are in storage? Use the units shown on FIA-1127g.",
+      "current": true
+    },
+    "inventory3": {
+      "title": "For kitchenware, which items and quantities are in storage? Use the units shown on FIA-1127g.",
+      "current": true
+    },
+    "inventory4": {
+      "title": "For linens, which items and quantities are in storage? Use the units shown on FIA-1127g.",
+      "current": true
+    },
+    "inventory5": {
+      "title": "For clothing, which items and quantities are in storage? Use the units shown on FIA-1127g.",
+      "current": true
+    },
+    "inventory6": {
+      "title": "For personal belongings, which items and quantities are in storage? Use the units shown on FIA-1127g.",
+      "current": true
+    },
+    "preferred": {
+      "title": "What name do you prefer?",
+      "current": false
+    },
+    "email": {
+      "title": "What contact email should HRA use?",
+      "current": false
+    },
+    "housing": {
+      "title": "Where are you staying now?",
+      "current": true
+    },
+    "mailing": {
+      "title": "Where can you safely receive mail?",
+      "current": true
+    },
+    "household": {
+      "title": "Who lives with you and who is applying?",
+      "current": true
+    },
+    "language": {
+      "title": "What language and access accommodations do you want?",
+      "current": true
+    },
+    "identity": {
+      "title": "Complete identity and government identifiers privately",
+      "current": true,
+      "manual": true
+    },
+    "signature": {
+      "title": "Review, sign and submit personally",
+      "current": true,
+      "manual": true
+    },
+    "income": {
+      "title": "What income sources, dates and amounts apply to this period?",
+      "current": true
+    },
+    "assets": {
+      "title": "What resources and vehicle balances apply today?",
+      "current": true
+    },
+    "expenses": {
+      "title": "What expenses apply this month?",
+      "current": true
+    },
+    "active": {
+      "title": "Is Medicaid currently active according to an eligibility check?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "plan": {
+      "title": "Which plan is confirmed active and from what date?",
+      "current": true
+    },
+    "card": {
+      "title": "What is the printed card type, without numbers?",
+      "current": false
+    },
+    "pending": {
+      "title": "Is another coverage application pending?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "medicare": {
+      "title": "Are you currently enrolled in Medicare?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "meals": {
+      "title": "Who purchases and prepares food with you?",
+      "current": true
+    },
+    "changes": {
+      "title": "If you previously filed for SNAP, what has changed?",
+      "current": true
+    },
+    "hasFare": {
+      "title": "Do you already have Fair Fares?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "priorHra": {
+      "title": "Have you applied for or received any program listed on this screen in the stated period?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "expires": {
+      "title": "When does your current Fair Fares enrollment expire?",
+      "current": true,
+      "when": "hasFare"
+    },
+    "energy": {
+      "title": "Do you pay for heat or electricity directly?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "included": {
+      "title": "Do you pay rent including heat?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "child": {
+      "title": "Do you need child support services?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "lease": {
+      "title": "Do you have a current lease for a regulated apartment?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "bike": {
+      "title": "Do you want to review a paid discounted bike membership?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "voucher": {
+      "title": "Do you have a CityFHEPS voucher due for renewal?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure",
+        "Skip"
+      ]
+    },
+    "ask_bill_payer": {
+      "title": "What do you need help with for bill payer and is there a deadline?",
+      "current": true
+    },
+    "ask_screen": {
+      "title": "What do you need help with for screen and is there a deadline?",
+      "current": true
+    },
+    "ask_idnyc": {
+      "title": "What do you need help with for idnyc and is there a deadline?",
+      "current": true
+    },
+    "ask_pantries": {
+      "title": "What do you need help with for pantries and is there a deadline?",
+      "current": true
+    },
+    "ask_recertify": {
+      "title": "What do you need help with for recertify and is there a deadline?",
+      "current": true
+    },
+    "ask_periodic": {
+      "title": "Which reporting period is on the notice and what changed?",
+      "current": true
+    },
+    "ask_change": {
+      "title": "What do you need help with for change and is there a deadline?",
+      "current": true
+    },
+    "ask_ca_renew": {
+      "title": "What do you need help with for ca renew and is there a deadline?",
+      "current": true
+    },
+    "ask_ca_change": {
+      "title": "What do you need help with for ca change and is there a deadline?",
+      "current": true
+    },
+    "ask_people": {
+      "title": "Who joined or left the household and when?",
+      "current": true
+    },
+    "ask_childcare": {
+      "title": "What care schedule and start date are needed?",
+      "current": true
+    },
+    "ask_residence": {
+      "title": "What do you need help with for residence and is there a deadline?",
+      "current": true
+    },
+    "ask_income": {
+      "title": "Which income changed, from what date, and how often is it paid?",
+      "current": true
+    },
+    "ask_modify": {
+      "title": "What do you need help with for modify and is there a deadline?",
+      "current": true
+    },
+    "ask_arrears": {
+      "title": "Which housing expense is overdue, for what period, and is there a court deadline?",
+      "current": true
+    },
+    "ask_utilities": {
+      "title": "Which utility has arrears and what date is on the shutoff notice?",
+      "current": true
+    },
+    "ask_moving": {
+      "title": "Which moving costs are needed and by when?",
+      "current": true
+    },
+    "ask_repairs": {
+      "title": "What do you need help with for repairs and is there a deadline?",
+      "current": true
+    },
+    "ask_restaurant": {
+      "title": "Do you have somewhere you can regularly prepare meals? If not, since when and why?",
+      "current": true
+    },
+    "ask_pregnancy": {
+      "title": "What do you need help with for pregnancy and is there a deadline?",
+      "current": true
+    },
+    "ask_crisis": {
+      "title": "What do you need help with for crisis and is there a deadline?",
+      "current": true
+    },
+    "ask_cooling": {
+      "title": "What do you need help with for cooling and is there a deadline?",
+      "current": true
+    },
+    "ask_ma_renew": {
+      "title": "Which agency sent the renewal and what is its deadline?",
+      "current": true
+    },
+    "ask_good_cause": {
+      "title": "Which renewal reason shown on the form fits, if any?",
+      "current": true
+    },
+    "ask_ff_renew": {
+      "title": "What end date and renewal window does your enrollment show?",
+      "current": true
+    },
+    "ask_cs_enroll": {
+      "title": "What do you need help with for cs enroll and is there a deadline?",
+      "current": true
+    },
+    "ask_cs_forms": {
+      "title": "What do you need help with for cs forms and is there a deadline?",
+      "current": true
+    },
+    "ask_hearing": {
+      "title": "Which notice are you disputing, and what dates does it list?",
+      "current": true
+    },
+    "ask_supportive": {
+      "title": "Has an approved provider started or submitted a 2010e, and when?",
+      "current": true
+    },
+    "ask_city_initial": {
+      "title": "What do you need help with for city initial and is there a deadline?",
+      "current": true
+    },
+    "ask_fheps": {
+      "title": "What do you need help with for fheps and is there a deadline?",
+      "current": true
+    },
+    "ask_pathway": {
+      "title": "What do you need help with for pathway and is there a deadline?",
+      "current": true
+    },
+    "ask_sota": {
+      "title": "What do you need help with for sota and is there a deadline?",
+      "current": true
+    },
+    "ask_vash": {
+      "title": "What do you need help with for vash and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra10": {
+      "title": "What do you need help with for ABAWD and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra11": {
+      "title": "What do you need help with for ACCESS HRA and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra12": {
+      "title": "What do you need help with for Benefit Replacement and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra13": {
+      "title": "What do you need help with for Career Services and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra14": {
+      "title": "What do you need help with for Cash Assistance and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra15": {
+      "title": "What do you need help with for Child Care Services and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra16": {
+      "title": "What do you need help with for EBT Card Services and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra17": {
+      "title": "What do you need help with for Food Assistance and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra18": {
+      "title": "What do you need help with for Medicaid Delinking and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra19": {
+      "title": "What do you need help with for SNAP and is there a deadline?",
+      "current": true
+    },
+    "ask_service_hra20": {
+      "title": "What do you need help with for WeCARE and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir710": {
+      "title": "What do you need help with for Rental Assistance and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir711": {
+      "title": "What do you need help with for Legal Assistance and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir712": {
+      "title": "What do you need help with for Homebase and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir713": {
+      "title": "What do you need help with for Supportive Housing and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir714": {
+      "title": "What do you need help with for Affordable Housing Services (AHS) and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir715": {
+      "title": "What do you need help with for Home Support Unit (HSU) and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir810": {
+      "title": "What do you need help with for HIV/AIDS Services and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir811": {
+      "title": "What do you need help with for Long Term Care - Home Care Services Program and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir812": {
+      "title": "What do you need help with for Medicaid Provider Fraud and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir813": {
+      "title": "What do you need help with for Supplemental Needs Trust and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir814": {
+      "title": "What do you need help with for Social Care Network for Medicaid Members and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir910": {
+      "title": "What do you need help with for Adult Protective Services and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir911": {
+      "title": "What do you need help with for Burial Assistance and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir912": {
+      "title": "What do you need help with for Child Support Services and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir913": {
+      "title": "What do you need help with for Disability Access and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir914": {
+      "title": "What do you need help with for Domestic Violence Support and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir915": {
+      "title": "What do you need help with for Energy Assistance and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir916": {
+      "title": "What do you need help with for Immigrant Resources and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir917": {
+      "title": "What do you need help with for LGBTQI Support and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir918": {
+      "title": "What do you need help with for Repaying A Claim and is there a deadline?",
+      "current": true
+    },
+    "ask_service_dir919": {
+      "title": "What do you need help with for Repaying a Lien and is there a deadline?",
+      "current": true
+    },
+    "ask_work_clothes": {
+      "title": "What do you need help with for work clothes and is there a deadline?",
+      "current": true
+    },
+    "kitchen": {
+      "title": "Do you have reliable access to a working kitchen to prepare meals?",
+      "current": true,
+      "options": [
+        "Yes",
+        "No",
+        "Unsure"
+      ]
+    },
+    "storageReason": {
+      "title": "Why did you need storage?",
+      "current": false
+    },
+    "storageStart": {
+      "title": "When did you first need the storage unit? Use an approximate month and year only if the question allows it.",
+      "current": false
+    },
+    "kitchenSince": {
+      "title": "If cooking access is limited, when did that begin?",
+      "current": false
+    },
+    "storageItems": {
+      "title": "What items are in storage?",
+      "current": false
+    }
+  },
+  "routes": {
+    "cash": {
+      "groups": [
+        "common",
+        "budget"
+      ],
+      "guide": "Review household, income, expenses and urgent needs. Confirm bundled screening.",
+      "kind": "apply",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=38",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "Cash Assistance + SNAP + Medicaid & One Shot Deal",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review household, income, expenses and urgent needs. Confirm bundled screening."
+    },
+    "bundle": {
+      "groups": [
+        "common",
+        "budget",
+        "health"
+      ],
+      "guide": "Check pending filings before requesting cash, SNAP and Medicaid together.",
+      "kind": "apply",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=38",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "Cash Assistance + SNAP + Medicaid & One Shot Deal",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check pending filings before requesting cash, SNAP and Medicaid together."
+    },
+    "one-shot": {
+      "groups": [
+        "emergency",
+        "common",
+        "budget"
+      ],
+      "guide": "Check current case status first. For standalone emergency help use the Cash Assistance program card.",
+      "kind": "apply",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=41",
+      "path": [
+        "Benefits",
+        "Cash Assistance",
+        "Apply",
+        "Emergency only if appropriate"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check current case status first. For standalone emergency help use the Cash Assistance program card."
+    },
+    "storage": {
+      "groups": [
+        "storage",
+        "emergency",
+        "inventory"
+      ],
+      "guide": "Check emergency reason, existing or new unit, date needed, dimensions, facility, cost, inventory and payoff deadline.",
+      "kind": "grant",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=42",
+      "path": [
+        "Home",
+        "Request a CA Case Change or Emergency Grant",
+        "Check active status",
+        "Storage fees if offered"
+      ],
+      "requiresActiveCA": true,
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check emergency reason, existing or new unit, date needed, dimensions, facility, cost, inventory and payoff deadline."
+    },
+    "snap": {
+      "groups": [
+        "food",
+        "common",
+        "budget"
+      ],
+      "guide": "Check bundle first. Review prior case data, food household, income, resources, expenses and urgent food needs.",
+      "kind": "apply",
+      "section": "SNAP",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=34",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "SNAP (Food Stamps) Only",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check bundle first. Review prior case data, food household, income, resources, expenses and urgent food needs."
+    },
+    "medicaid": {
+      "groups": [
+        "health",
+        "common",
+        "budget"
+      ],
+      "guide": "Check existing coverage. Follow screener, household, resources, expenses, income and other insurance. Complete embedded DOH-5178A or DOH-4443 only when shown.",
+      "kind": "apply",
+      "section": "Health",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=46",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "Medicaid and Medicare Savings Program (MSP)",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check existing coverage. Follow screener, household, resources, expenses, income and other insurance. Complete embedded DOH-5178A or DOH-4443 only when shown."
+    },
+    "msp": {
+      "groups": [
+        "medicare",
+        "common",
+        "mspBudget"
+      ],
+      "guide": "Confirm Medicare and existing Medicaid screening. Check income, household, expenses and insurance. Avoid adding a Medicaid resource test to MSP alone.",
+      "kind": "apply",
+      "section": "Health",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=47",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "Medicaid and Medicare Savings Program (MSP)",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Confirm Medicare and existing Medicaid screening. Check income, household, expenses and insurance. Avoid adding a Medicaid resource test to MSP alone."
+    },
+    "cityfheps": {
+      "groups": [
+        "voucher"
+      ],
+      "guide": "Check voucher and renewal window. Review rent and household changes. Initial placements use separate provider channels.",
+      "kind": "renew",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=50",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "CityFHEPS",
+        "Renew"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check voucher and renewal window. Review rent and household changes. Initial placements use separate provider channels."
+    },
+    "fair-fares": {
+      "groups": [
+        "transit"
+      ],
+      "guide": "Confirm age, NYC residence, household income and other fare discounts. Let the owner decide about external verification.",
+      "kind": "apply",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=62",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "Fair Fares NYC",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Confirm age, NYC residence, household income and other fare discounts. Let the owner decide about external verification."
+    },
+    "heap": {
+      "groups": [
+        "heat",
+        "common",
+        "mspBudget"
+      ],
+      "guide": "Check current season, heating responsibility, household, supplier, bills and income.",
+      "kind": "apply",
+      "section": "Energy",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=44",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "Home Energy Assistance Program (HEAP)",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check current season, heating responsibility, household, supplier, bills and income."
+    },
+    "child-support": {
+      "groups": [
+        "child"
+      ],
+      "guide": "Follow the separate child support service or app. Verify which action is needed.",
+      "kind": "referral",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=82",
+      "path": [
+        "Home",
+        "Benefits",
+        "AHRA Benefits",
+        "Child Support",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Follow the separate child support service or app. Verify which action is needed."
+    },
+    "citi-bike": {
+      "groups": [
+        "bike"
+      ],
+      "guide": "Review discount eligibility, pricing and recurring terms outside the benefits application.",
+      "kind": "referral",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=25",
+      "path": [
+        "Home",
+        "Benefits",
+        "Additional Benefits",
+        "CITI BIKE Membership",
+        "Apply"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review discount eligibility, pricing and recurring terms outside the benefits application."
+    },
+    "rent-freeze": {
+      "groups": [
+        "lease"
+      ],
+      "guide": "Check regulated tenancy, lease, rent history, household and applicable exemption program.",
+      "kind": "referral",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=25",
+      "path": [
+        "Home",
+        "Benefits",
+        "Additional Benefits",
+        "NYC Rent Freeze Program",
+        "Inspect available links"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check regulated tenancy, lease, rent history, household and applicable exemption program."
+    },
+    "submitted": {
+      "groups": [],
+      "guide": "Review submitted applications and summary forms. Handle blocked PDFs as unavailable.",
+      "kind": "view",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=14",
+      "path": [
+        "Home",
+        "My Applications",
+        "Submitted",
+        "Summary Form"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review submitted applications and summary forms. Handle blocked PDFs as unavailable."
+    },
+    "drafts": {
+      "groups": [],
+      "guide": "Check draft date and program. Resume a matching draft before opening another.",
+      "kind": "view",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=14",
+      "path": [
+        "Home",
+        "My Applications",
+        "Drafts"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check draft date and program. Resume a matching draft before opening another."
+    },
+    "cases": {
+      "groups": [],
+      "guide": "Open SNAP or Cash Assistance details. Check people, status, dates and available actions.",
+      "kind": "view",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=28",
+      "path": [
+        "Home",
+        "My Cases"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Open SNAP or Cash Assistance details. Check people, status, dates and available actions."
+    },
+    "proof": {
+      "groups": [],
+      "guide": "Match required evidence to person, case, proof category and due date. Open suggested proofs.",
+      "kind": "view",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=18",
+      "path": [
+        "Documents",
+        "Required Documents",
+        "Suggested Documents"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Match required evidence to person, case, proof category and due date. Open suggested proofs."
+    },
+    "uploads": {
+      "groups": [],
+      "guide": "Compare My Uploads against each request. Receipt alone does not establish acceptance.",
+      "kind": "view",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=18",
+      "path": [
+        "Documents",
+        "My Uploads"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Compare My Uploads against each request. Receipt alone does not establish acceptance."
+    },
+    "record": {
+      "groups": [],
+      "guide": "Check Case Record for existing proof and whether a newer copy is required.",
+      "kind": "view",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=18",
+      "path": [
+        "Documents",
+        "Case Record"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check Case Record for existing proof and whether a newer copy is required."
+    },
+    "help": {
+      "groups": [],
+      "guide": "Open Document Help. If mobile upload is unavailable use delivery options on the notice.",
+      "kind": "view",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=18",
+      "path": [
+        "Documents",
+        "Document Help"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Open Document Help. If mobile upload is unavailable use delivery options on the notice."
+    },
+    "notices": {
+      "groups": [],
+      "guide": "Open unread PDFs. Capture date, action, deadlines, case and paperless status. Escalate unreadable notices.",
+      "kind": "view",
+      "section": "E-Notices",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=20",
+      "path": [
+        "E-Notices"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Open unread PDFs. Capture date, action, deadlines, case and paperless status. Escalate unreadable notices."
+    },
+    "appointments": {
+      "groups": [],
+      "guide": "Select date and event. Check program, time, location, travel and accommodation needs.",
+      "kind": "view",
+      "section": "Appointments",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=17",
+      "path": [
+        "Appointments"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Select date and event. Check program, time, location, travel and accommodation needs."
+    },
+    "payments": {
+      "groups": [],
+      "guide": "Review payment details and dates. Use the official external EBT balance channel privately.",
+      "kind": "view",
+      "section": "Payments",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=19",
+      "path": [
+        "Payments"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review payment details and dates. Use the official external EBT balance channel privately."
+    },
+    "partners": {
+      "groups": [],
+      "guide": "Review linked organizations, requests, permissions and expiry dates before sharing.",
+      "kind": "view",
+      "section": "Partners",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=30",
+      "path": [
+        "Partners"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review linked organizations, requests, permissions and expiry dates before sharing."
+    },
+    "change": {
+      "groups": [
+        "ask_change"
+      ],
+      "guide": "Check for renewal or periodic report first. Identify each change and effective date.",
+      "kind": "change",
+      "section": "SNAP",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=37",
+      "path": [
+        "Home",
+        "Request a SNAP Case Change"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check for renewal or periodic report first. Identify each change and effective date."
+    },
+    "recertify": {
+      "groups": [
+        "ask_recertify"
+      ],
+      "guide": "Check recertification window. Correct prefilled household and financial answers.",
+      "kind": "renew",
+      "section": "SNAP",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=36",
+      "path": [
+        "Home",
+        "Submit SNAP Recertification"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check recertification window. Correct prefilled household and financial answers."
+    },
+    "landing": {
+      "groups": [],
+      "guide": "Choose language and program. Check alerts and maintenance before starting.",
+      "kind": "view",
+      "section": "Start",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=10",
+      "path": [
+        "Benefits",
+        "Start"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Choose language and program. Check alerts and maintenance before starting."
+    },
+    "login": {
+      "groups": [],
+      "guide": "Choose sign-in or registration. Use secure entry for authentication and recovery.",
+      "kind": "private",
+      "section": "Account",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=11",
+      "path": [
+        "ACCESS HRA",
+        "Account"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Choose sign-in or registration. Use secure entry for authentication and recovery."
+    },
+    "link": {
+      "groups": [],
+      "guide": "Find the existing case. Complete matching identifiers privately. Stop on a mismatch.",
+      "kind": "private",
+      "section": "Account",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=12",
+      "path": [
+        "ACCESS HRA",
+        "Account"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Find the existing case. Complete matching identifiers privately. Stop on a mismatch."
+    },
+    "recovery": {
+      "groups": [],
+      "guide": "Check recovery phone and email. Confirm access before changing either.",
+      "kind": "private",
+      "section": "Account",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=13",
+      "path": [
+        "ACCESS HRA",
+        "Account"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check recovery phone and email. Confirm access before changing either."
+    },
+    "home": {
+      "groups": [],
+      "guide": "Compare My Cases, My Applications, drafts, submissions and upcoming actions.",
+      "kind": "view",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=14",
+      "path": [
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Compare My Cases, My Applications, drafts, submissions and upcoming actions."
+    },
+    "navigation": {
+      "groups": [],
+      "guide": "Use site tabs, profile and help. Inside a form use its own navigation.",
+      "kind": "view",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=15",
+      "path": [
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use site tabs, profile and help. Inside a form use its own navigation."
+    },
+    "profile": {
+      "groups": [],
+      "guide": "Review contact details, notice language and paperless settings.",
+      "kind": "view",
+      "section": "Profile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=21",
+      "path": [
+        "Benefits",
+        "Profile"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review contact details, notice language and paperless settings."
+    },
+    "contact": {
+      "groups": [],
+      "guide": "Separate mailing and residential address. Check linked Fair Fares impact and handle Medicaid separately.",
+      "kind": "private",
+      "section": "Profile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=22",
+      "path": [
+        "Benefits",
+        "Profile"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Separate mailing and residential address. Check linked Fair Fares impact and handle Medicaid separately."
+    },
+    "security": {
+      "groups": [],
+      "guide": "Review sign-in verification methods. Owner handles authentication changes.",
+      "kind": "private",
+      "section": "Profile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=23",
+      "path": [
+        "Benefits",
+        "Profile"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review sign-in verification methods. Owner handles authentication changes."
+    },
+    "benefits": {
+      "groups": [],
+      "guide": "Select AHRA Benefits. Check program card status before choosing an action.",
+      "kind": "view",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=24",
+      "path": [
+        "Benefits",
+        "Benefits"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Select AHRA Benefits. Check program card status before choosing an action."
+    },
+    "additional": {
+      "groups": [],
+      "guide": "Open Additional Benefits. Check destination and current availability of each offer.",
+      "kind": "view",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=25",
+      "path": [
+        "Benefits",
+        "Benefits"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Open Additional Benefits. Check destination and current availability of each offer."
+    },
+    "bill-payer": {
+      "groups": [
+        "ask_bill_payer"
+      ],
+      "guide": "Check current NYC Aging referral availability. This link was absent in the earlier live menu.",
+      "kind": "referral",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=25",
+      "path": [
+        "Benefits",
+        "Benefits"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check current NYC Aging referral availability. This link was absent in the earlier live menu."
+    },
+    "screen": {
+      "groups": [
+        "ask_screen"
+      ],
+      "guide": "Use ACCESS NYC screening to discover other services. Screening does not file a claim.",
+      "kind": "referral",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=25",
+      "path": [
+        "Benefits",
+        "Benefits"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use ACCESS NYC screening to discover other services. Screening does not file a claim."
+    },
+    "idnyc": {
+      "groups": [
+        "ask_idnyc"
+      ],
+      "guide": "Follow IDNYC enrollment guidance. Verify supporting identification and residency options.",
+      "kind": "referral",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=25",
+      "path": [
+        "Benefits",
+        "Benefits"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Follow IDNYC enrollment guidance. Verify supporting identification and residency options."
+    },
+    "pantries": {
+      "groups": [
+        "ask_pantries"
+      ],
+      "guide": "Find food providers. Confirm hours, geographic limits and visit frequency.",
+      "kind": "referral",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=25",
+      "path": [
+        "Benefits",
+        "Benefits"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Find food providers. Confirm hours, geographic limits and visit frequency."
+    },
+    "program": {
+      "groups": [],
+      "guide": "Read program details and determine whether to apply, renew or manage a case.",
+      "kind": "view",
+      "section": "Benefits",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=26",
+      "path": [
+        "Benefits",
+        "Benefits"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Read program details and determine whether to apply, renew or manage a case."
+    },
+    "actions": {
+      "groups": [],
+      "guide": "Compare available and future actions. A renewal window can replace a standalone change.",
+      "kind": "view",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=27",
+      "path": [
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Compare available and future actions. A renewal window can replace a standalone change."
+    },
+    "coverage": {
+      "groups": [],
+      "guide": "Open Medicaid case details. Check effective coverage, end or renewal date, surplus and contact. Verify plan separately.",
+      "kind": "view",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=29",
+      "path": [
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Open Medicaid case details. Check effective coverage, end or renewal date, surplus and contact. Verify plan separately."
+    },
+    "partner-consent": {
+      "groups": [],
+      "guide": "Verify organization and scope. Owner reviews authorization and its duration before granting access.",
+      "kind": "private",
+      "section": "Partners",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=31",
+      "path": [
+        "Benefits",
+        "Partners"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Verify organization and scope. Owner reviews authorization and its duration before granting access."
+    },
+    "partner-renew": {
+      "groups": [],
+      "guide": "Check existing link and renewal eligibility. Verify resulting status after owner action.",
+      "kind": "private",
+      "section": "Partners",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=32",
+      "path": [
+        "Benefits",
+        "Partners"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check existing link and renewal eligibility. Verify resulting status after owner action."
+    },
+    "snap-review": {
+      "groups": [],
+      "guide": "Check summary and corrections. Owner signs. Retain confirmation, interview and proof instructions.",
+      "kind": "private",
+      "section": "SNAP",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=35",
+      "path": [
+        "Benefits",
+        "SNAP"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check summary and corrections. Owner signs. Retain confirmation, interview and proof instructions."
+    },
+    "periodic": {
+      "groups": [
+        "ask_periodic"
+      ],
+      "guide": "Use the report only if requested. Check reporting period, members, income and expenses.",
+      "kind": "renew",
+      "section": "SNAP",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=37",
+      "path": [
+        "Home",
+        "My Cases",
+        "SNAP",
+        "Available actions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use the report only if requested. Check reporting period, members, income and expenses."
+    },
+    "ca-renew": {
+      "groups": [
+        "ask_ca_renew"
+      ],
+      "guide": "Check the notice and renewal window. Compare current facts with prefilled entries.",
+      "kind": "renew",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=38",
+      "path": [
+        "Home",
+        "My Cases",
+        "Cash Assistance",
+        "Available actions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check the notice and renewal window. Compare current facts with prefilled entries."
+    },
+    "ca-change": {
+      "groups": [
+        "ask_ca_change"
+      ],
+      "guide": "Check active case and available actions. Separate a change from a special grant.",
+      "kind": "change",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=39",
+      "path": [
+        "Home",
+        "My Cases",
+        "Cash Assistance",
+        "Available actions"
+      ],
+      "requiresActiveCA": true,
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check active case and available actions. Separate a change from a special grant."
+    },
+    "people": {
+      "groups": [
+        "ask_people"
+      ],
+      "guide": "Specify who joined or left, date, reason, new income and furniture needs.",
+      "kind": "change",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=39",
+      "path": [
+        "Home",
+        "My Cases",
+        "Cash Assistance",
+        "Available actions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Specify who joined or left, date, reason, new income and furniture needs."
+    },
+    "childcare": {
+      "groups": [
+        "ask_childcare"
+      ],
+      "guide": "Identify children, care type, provider, reason, schedule and cost.",
+      "kind": "change",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=39",
+      "path": [
+        "Home",
+        "My Cases",
+        "Cash Assistance",
+        "Available actions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Identify children, care type, provider, reason, schedule and cost."
+    },
+    "residence": {
+      "groups": [
+        "ask_residence"
+      ],
+      "guide": "Record move date, actual residence, shelter costs, utilities and cooling bills.",
+      "kind": "change",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=40",
+      "path": [
+        "Home",
+        "My Cases",
+        "Cash Assistance",
+        "Available actions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Record move date, actual residence, shelter costs, utilities and cooling bills."
+    },
+    "income": {
+      "groups": [
+        "ask_income"
+      ],
+      "guide": "Add, edit or end each income source. Check gross amount, frequency, dates and proof.",
+      "kind": "change",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=40",
+      "path": [
+        "Home",
+        "My Cases",
+        "Cash Assistance",
+        "Available actions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Add, edit or end each income source. Check gross amount, frequency, dates and proof."
+    },
+    "close": {
+      "groups": [],
+      "guide": "Review the consequences of closure and current facts. Owner alone decides whether to proceed.",
+      "kind": "private",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=40",
+      "path": [
+        "Benefits",
+        "Cash Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review the consequences of closure and current facts. Owner alone decides whether to proceed."
+    },
+    "modify": {
+      "groups": [
+        "ask_modify"
+      ],
+      "guide": "Check CityFHEPS modification paperwork for household, income or rent changes. Check FHEPS restoration separately.",
+      "kind": "referral",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=40",
+      "path": [
+        "Benefits",
+        "Housing"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check CityFHEPS modification paperwork for household, income or rent changes. Check FHEPS restoration separately."
+    },
+    "arrears": {
+      "groups": [
+        "ask_arrears"
+      ],
+      "guide": "Identify rent, mortgage or property tax, amount, covered period, court dates and other contributions.",
+      "kind": "grant",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=41",
+      "path": [
+        "Home",
+        "Cash Assistance",
+        "Available actions",
+        "Case change or emergency grant if offered"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Identify rent, mortgage or property tax, amount, covered period, court dates and other contributions."
+    },
+    "utilities": {
+      "groups": [
+        "ask_utilities"
+      ],
+      "guide": "Choose utility and supplier. Check arrears, bill period and shutoff deadline.",
+      "kind": "grant",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=41",
+      "path": [
+        "Home",
+        "Cash Assistance",
+        "Available actions",
+        "Case change or emergency grant if offered"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Choose utility and supplier. Check arrears, bill period and shutoff deadline."
+    },
+    "moving": {
+      "groups": [
+        "ask_moving"
+      ],
+      "guide": "Separate advance rent, broker, security, transport and furniture. Match each to the proposed lease and vendor proof.",
+      "kind": "grant",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=41",
+      "path": [
+        "Home",
+        "Cash Assistance",
+        "Available actions",
+        "Case change or emergency grant if offered"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Separate advance rent, broker, security, transport and furniture. Match each to the proposed lease and vendor proof."
+    },
+    "repairs": {
+      "groups": [
+        "ask_repairs"
+      ],
+      "guide": "Identify essential item or property, problem, ownership and repair or replacement estimate.",
+      "kind": "grant",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=41",
+      "path": [
+        "Home",
+        "Cash Assistance",
+        "Available actions",
+        "Case change or emergency grant if offered"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Identify essential item or property, problem, ownership and repair or replacement estimate."
+    },
+    "restaurant": {
+      "groups": [
+        "kitchen",
+        "emergencyRestaurant"
+      ],
+      "guide": "Ask about working cooking facilities, ability to prepare meals, affected people and dates. Confirm availability on the case.",
+      "kind": "grant",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=42",
+      "path": [
+        "Home",
+        "Request a CA Case Change or Emergency Grant",
+        "Check active status",
+        "Restaurant allowance if offered"
+      ],
+      "requiresActiveCA": true,
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Ask about working cooking facilities, ability to prepare meals, affected people and dates. Confirm availability on the case."
+    },
+    "pregnancy": {
+      "groups": [
+        "ask_pregnancy"
+      ],
+      "guide": "Only if requested, confirm due date, expected babies and required verification privately.",
+      "kind": "grant",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=42",
+      "path": [
+        "Home",
+        "Cash Assistance",
+        "Available actions",
+        "Case change or emergency grant if offered"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Only if requested, confirm due date, expected babies and required verification privately."
+    },
+    "crisis": {
+      "groups": [
+        "ask_crisis"
+      ],
+      "guide": "Document event, losses, dates and replacement needs. Check other assistance.",
+      "kind": "grant",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=42",
+      "path": [
+        "Home",
+        "Cash Assistance",
+        "Available actions",
+        "Case change or emergency grant if offered"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Document event, losses, dates and replacement needs. Check other assistance."
+    },
+    "reuse": {
+      "groups": [],
+      "guide": "For eligible linked SNAP, CA or HEAP filings check recent head-of-case identity, age or citizenship evidence. Confirm document type before attaching.",
+      "kind": "private",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=43",
+      "path": [
+        "Benefits",
+        "Documents"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "For eligible linked SNAP, CA or HEAP filings check recent head-of-case identity, age or citizenship evidence. Confirm document type before attaching."
+    },
+    "cooling": {
+      "groups": [
+        "ask_cooling"
+      ],
+      "guide": "Verify open season, equipment need, housing and installation conditions.",
+      "kind": "apply",
+      "section": "Energy",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=44",
+      "path": [
+        "Benefits",
+        "Energy"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Verify open season, equipment need, housing and installation conditions."
+    },
+    "ma-screen": {
+      "groups": [],
+      "guide": "Use screener for each applicant. Follow the HRA or NY State of Health result without assuming disability certification.",
+      "kind": "view",
+      "section": "Health",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=45",
+      "path": [
+        "Benefits",
+        "Health"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use screener for each applicant. Follow the HRA or NY State of Health result without assuming disability certification."
+    },
+    "ma-renew": {
+      "groups": [
+        "ask_ma_renew"
+      ],
+      "guide": "Use the agency on the renewal notice. Correct household, income, expenses and insurance before review.",
+      "kind": "renew",
+      "section": "Health",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=48",
+      "path": [
+        "Home",
+        "My Cases",
+        "Health",
+        "Available actions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use the agency on the renewal notice. Correct household, income, expenses and insurance before review."
+    },
+    "ma-receipt": {
+      "groups": [],
+      "guide": "Keep confirmation and follow the case-specific document list and due dates.",
+      "kind": "view",
+      "section": "Health",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=49",
+      "path": [
+        "Benefits",
+        "Health"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Keep confirmation and follow the case-specific document list and due dates."
+    },
+    "good-cause": {
+      "groups": [
+        "ask_good_cause"
+      ],
+      "guide": "If prompted, distinguish exemption from extension. Ask about applicable reason and proof without assuming eligibility.",
+      "kind": "renew",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=51",
+      "path": [
+        "Home",
+        "My Cases",
+        "Housing",
+        "Available actions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "If prompted, distinguish exemption from extension. Ask about applicable reason and proof without assuming eligibility."
+    },
+    "city-receipt": {
+      "groups": [],
+      "guide": "Save renewal confirmation. Check evidence requests and follow-up.",
+      "kind": "view",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=52",
+      "path": [
+        "Benefits",
+        "Housing"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Save renewal confirmation. Check evidence requests and follow-up."
+    },
+    "ff-entry": {
+      "groups": [],
+      "guide": "Choose the Fair Fares portal. Check prior enrollment and card before applying.",
+      "kind": "view",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=54",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Choose the Fair Fares portal. Check prior enrollment and card before applying."
+    },
+    "ff-menu": {
+      "groups": [],
+      "guide": "Locate Home, Applications, Required Documents and return to ACCESS HRA.",
+      "kind": "view",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=55",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Locate Home, Applications, Required Documents and return to ACCESS HRA."
+    },
+    "ff-mobile": {
+      "groups": [],
+      "guide": "Review upload app availability. Ask the program for alternatives if installation is blocked.",
+      "kind": "view",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=56",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review upload app availability. Ask the program for alternatives if installation is blocked."
+    },
+    "ff-login": {
+      "groups": [],
+      "guide": "Use the existing HRA account before considering new registration.",
+      "kind": "private",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=57",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use the existing HRA account before considering new registration."
+    },
+    "ff-link": {
+      "groups": [],
+      "guide": "Check prior HRA programs. Complete identity matching privately.",
+      "kind": "private",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=58",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check prior HRA programs. Complete identity matching privately."
+    },
+    "omny": {
+      "groups": [],
+      "guide": "Check current discount medium and OMNY information.",
+      "kind": "view",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=59",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check current discount medium and OMNY information."
+    },
+    "reuse-omny": {
+      "groups": [],
+      "guide": "Check card expiry and choose reuse or replacement. Avoid duplicate orders.",
+      "kind": "private",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=60",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check card expiry and choose reuse or replacement. Avoid duplicate orders."
+    },
+    "ff-home": {
+      "groups": [],
+      "guide": "Check enrollment dates, alerts and available actions.",
+      "kind": "view",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=61",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check enrollment dates, alerts and available actions."
+    },
+    "ff-next": {
+      "groups": [],
+      "guide": "Check next steps and case-specific evidence deadline from the submission alert.",
+      "kind": "view",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=63",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check next steps and case-specific evidence deadline from the submission alert."
+    },
+    "ff-docs": {
+      "groups": [],
+      "guide": "Review outstanding proof and submission methods. Track each item separately.",
+      "kind": "view",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=64",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review outstanding proof and submission methods. Track each item separately."
+    },
+    "ff-history": {
+      "groups": [],
+      "guide": "Compare application history with current enrollment and alerts.",
+      "kind": "view",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=65",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Compare application history with current enrollment and alerts."
+    },
+    "ff-renew": {
+      "groups": [
+        "ask_ff_renew"
+      ],
+      "guide": "Check renewal alert and current household, income and discount details.",
+      "kind": "renew",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=66",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check renewal alert and current household, income and discount details."
+    },
+    "ff-replace": {
+      "groups": [],
+      "guide": "Distinguish lost, stolen, damaged and never received. Confirm delivery address before owner action.",
+      "kind": "private",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=67",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Distinguish lost, stolen, damaged and never received. Confirm delivery address before owner action."
+    },
+    "aar": {
+      "groups": [],
+      "guide": "Review Access-A-Ride switch and impact on existing OMNY discount before owner confirmation.",
+      "kind": "private",
+      "section": "Fair Fares",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=68",
+      "path": [
+        "Fair Fares NYC",
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review Access-A-Ride switch and impact on existing OMNY discount before owner confirmation."
+    },
+    "app-login": {
+      "groups": [],
+      "guide": "Sign in to the self-service app with the existing account.",
+      "kind": "private",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=70",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Sign in to the self-service app with the existing account."
+    },
+    "app-link": {
+      "groups": [],
+      "guide": "Connect profile to case privately and verify matching household.",
+      "kind": "private",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=71",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Connect profile to case privately and verify matching household."
+    },
+    "app-home": {
+      "groups": [],
+      "guide": "Review alerts and case shortcuts.",
+      "kind": "view",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=72",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review alerts and case shortcuts."
+    },
+    "app-calendar": {
+      "groups": [],
+      "guide": "Check appointments and payments separately.",
+      "kind": "view",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=73",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check appointments and payments separately."
+    },
+    "app-docs": {
+      "groups": [],
+      "guide": "Select program, person and proof. Check readable pages and verify upload receipt.",
+      "kind": "private",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=74",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Select program, person and proof. Check readable pages and verify upload receipt."
+    },
+    "app-cases": {
+      "groups": [],
+      "guide": "Review cases, statuses and next actions.",
+      "kind": "view",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=75",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review cases, statuses and next actions."
+    },
+    "app-notices": {
+      "groups": [],
+      "guide": "Check notices and alerts. Record response dates.",
+      "kind": "view",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=76",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check notices and alerts. Record response dates."
+    },
+    "app-profile": {
+      "groups": [],
+      "guide": "Review contact information and program restrictions.",
+      "kind": "view",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=77",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review contact information and program restrictions."
+    },
+    "app-history": {
+      "groups": [],
+      "guide": "Check application status and drafts before opening another request.",
+      "kind": "view",
+      "section": "Mobile",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=78",
+      "path": [
+        "ACCESS HRA mobile app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check application status and drafts before opening another request."
+    },
+    "upload-app": {
+      "groups": [],
+      "guide": "For SNAP or CA only, use the applicable case, client or confirmation identifier privately.",
+      "kind": "private",
+      "section": "Document upload app",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=79",
+      "path": [
+        "NYC HRA Document Upload"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "For SNAP or CA only, use the applicable case, client or confirmation identifier privately."
+    },
+    "upload-confirm": {
+      "groups": [],
+      "guide": "Check recipient, category, image quality, submission result and receipt.",
+      "kind": "private",
+      "section": "Document upload app",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=80",
+      "path": [
+        "NYC HRA Document Upload"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check recipient, category, image quality, submission result and receipt."
+    },
+    "cs-connect": {
+      "groups": [],
+      "guide": "Link the correct account and complete verification privately.",
+      "kind": "private",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=83",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Link the correct account and complete verification privately."
+    },
+    "cs-enroll": {
+      "groups": [
+        "ask_cs_enroll"
+      ],
+      "guide": "Review submitted and in-progress enrollments. Start only when necessary. Check safe contact arrangements.",
+      "kind": "apply",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=84",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review submitted and in-progress enrollments. Start only when necessary. Check safe contact arrangements."
+    },
+    "cs-copy": {
+      "groups": [],
+      "guide": "Download the enrollment copy privately and check submission details.",
+      "kind": "view",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=85",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Download the enrollment copy privately and check submission details."
+    },
+    "cs-forms": {
+      "groups": [
+        "ask_cs_forms"
+      ],
+      "guide": "Select the relevant form, existing challenge or other request. Check notice date.",
+      "kind": "change",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=86",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Select the relevant form, existing challenge or other request. Check notice date."
+    },
+    "cs-proof": {
+      "groups": [],
+      "guide": "Track required documents by submission.",
+      "kind": "view",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=87",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Track required documents by submission."
+    },
+    "cs-notices": {
+      "groups": [],
+      "guide": "Check appointments, notices and due dates.",
+      "kind": "view",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=88",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check appointments, notices and due dates."
+    },
+    "cs-payments": {
+      "groups": [],
+      "guide": "Review history and amounts before considering payment.",
+      "kind": "view",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=89",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review history and amounts before considering payment."
+    },
+    "cs-citypay": {
+      "groups": [],
+      "guide": "Verify the official CityPay destination and account before proceeding.",
+      "kind": "private",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=90",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Verify the official CityPay destination and account before proceeding."
+    },
+    "cs-review": {
+      "groups": [],
+      "guide": "Owner checks amount, fees and payment method. No automatic transactions.",
+      "kind": "private",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=91",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Owner checks amount, fees and payment method. No automatic transactions."
+    },
+    "cs-receipt": {
+      "groups": [],
+      "guide": "Retain confirmation privately and reconcile posted payment before any retry.",
+      "kind": "view",
+      "section": "Child Support",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=92",
+      "path": [
+        "Child Support app"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Retain confirmation privately and reconcile posted payment before any retry."
+    },
+    "save": {
+      "groups": [],
+      "guide": "Use Next and Back within the site. Use Save & Exit if offered. Verify the draft exists before relying on it.",
+      "kind": "view",
+      "section": "Inside a form",
+      "source": "https://www.nyc.gov/assets/hra/downloads/pdf/How-do-I-navigate-through-ACCESS-HRA.pdf",
+      "path": [
+        "Current application"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use Next and Back within the site. Use Save & Exit if offered. Verify the draft exists before relying on it."
+    },
+    "errors": {
+      "groups": [],
+      "guide": "Review required indicators, missing data and validation errors. Correct the relevant entry and check it again.",
+      "kind": "view",
+      "section": "Inside a form",
+      "source": "https://www.nyc.gov/assets/hra/downloads/pdf/How-do-I-navigate-through-ACCESS-HRA.pdf",
+      "path": [
+        "Current application"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review required indicators, missing data and validation errors. Correct the relevant entry and check it again."
+    },
+    "interview": {
+      "groups": [],
+      "guide": "Check interview instructions, access needs and completion. Follow up on missing evidence and preserve receipts.",
+      "kind": "view",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/site/hra/help/cash-assistance-application-frequently-asked-questions.page",
+      "path": [
+        "Benefits",
+        "Cash Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check interview instructions, access needs and completion. Follow up on missing evidence and preserve receipts."
+    },
+    "snap-interview": {
+      "groups": [],
+      "guide": "Check interview instructions and ask for expedited screening if food is urgently needed.",
+      "kind": "view",
+      "section": "SNAP",
+      "source": "https://www.nyc.gov/site/hra/help/snap-application-frequently-asked-questions.page",
+      "path": [
+        "Benefits",
+        "SNAP"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check interview instructions and ask for expedited screening if food is urgently needed."
+    },
+    "mfa": {
+      "groups": [],
+      "guide": "Use official recovery and verification channels. Keep credentials and codes out of chat.",
+      "kind": "private",
+      "section": "Account",
+      "source": "https://www.nyc.gov/site/hra/help/access-hra-frequently-asked-questions.page",
+      "path": [
+        "ACCESS HRA",
+        "Account"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use official recovery and verification channels. Keep credentials and codes out of chat."
+    },
+    "hearing": {
+      "groups": [
+        "ask_hearing"
+      ],
+      "guide": "Read adverse notice immediately. Identify hearing channel, filing deadline and any earlier continuing-aid deadline. Keep proof of request.",
+      "kind": "referral",
+      "section": "Decision",
+      "source": "https://portal.311.nyc.gov/article/?kanumber=KA-02943",
+      "path": [
+        "E-Notices",
+        "Decision",
+        "Hearing instructions"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Read adverse notice immediately. Identify hearing channel, filing deadline and any earlier continuing-aid deadline. Keep proof of request."
+    },
+    "supportive": {
+      "groups": [
+        "ask_supportive"
+      ],
+      "guide": "Ask an approved provider about 2010e. Track consent, evaluation, submission, determination, referral and placement separately.",
+      "kind": "referral",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/site/hra/help/accessing-supportive-housing.page",
+      "path": [
+        "Housing",
+        "Approved provider",
+        "2010e"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Ask an approved provider about 2010e. Track consent, evaluation, submission, determination, referral and placement separately."
+    },
+    "city-initial": {
+      "groups": [
+        "ask_city_initial"
+      ],
+      "guide": "Choose shelter or community channel for CityFHEPS screening. Check statewide options with a housing worker.",
+      "kind": "referral",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/site/hra/help/rental-assistance.page",
+      "path": [
+        "HRA service directory",
+        "Housing"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Choose shelter or community channel for CityFHEPS screening. Check statewide options with a housing worker."
+    },
+    "fheps": {
+      "groups": [
+        "ask_fheps"
+      ],
+      "guide": "Check family and housing circumstances with the designated assistance provider.",
+      "kind": "referral",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/site/hra/help/rental-assistance.page",
+      "path": [
+        "HRA service directory",
+        "Housing"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check family and housing circumstances with the designated assistance provider."
+    },
+    "pathway": {
+      "groups": [
+        "ask_pathway"
+      ],
+      "guide": "Ask shelter staff about Pathway Home and host requirements.",
+      "kind": "referral",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/site/hra/help/rental-assistance.page",
+      "path": [
+        "HRA service directory",
+        "Housing"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Ask shelter staff about Pathway Home and host requirements."
+    },
+    "sota": {
+      "groups": [
+        "ask_sota"
+      ],
+      "guide": "Ask the shelter provider about Special One-Time Assistance for moving. Distinguish it from emergency cash.",
+      "kind": "referral",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/site/hra/help/rental-assistance.page",
+      "path": [
+        "HRA service directory",
+        "Housing"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Ask the shelter provider about Special One-Time Assistance for moving. Distinguish it from emergency cash."
+    },
+    "vash": {
+      "groups": [
+        "ask_vash"
+      ],
+      "guide": "Ask about veteran housing assistance through HUD-VASH if applicable.",
+      "kind": "referral",
+      "section": "Housing",
+      "source": "https://www.nyc.gov/site/hra/help/rental-assistance.page",
+      "path": [
+        "HRA service directory",
+        "Housing"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Ask about veteran housing assistance through HUD-VASH if applicable."
+    },
+    "inventory": {
+      "groups": [],
+      "guide": "Prepare FIA-1127g with counts for all three pages. Separate boxes, sets and individual items. Leave attestation for the owner.",
+      "kind": "view",
+      "section": "Emergency",
+      "source": "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/storage/FIA-1127g-E.pdf",
+      "path": [
+        "Special Grant Document Guide",
+        "Storage"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Prepare FIA-1127g with counts for all three pages. Separate boxes, sets and individual items. Leave attestation for the owner."
+    },
+    "storage-limit": {
+      "groups": [],
+      "guide": "Ask about FIA-1127e if outside HRA limits. Verify vendor, future compliance, arrears and written auction hold separately.",
+      "kind": "view",
+      "section": "Emergency",
+      "source": "https://home4.nyc.gov/assets/hra/downloads/pdf/sgdg/storage/FIA-1127e-E.pdf",
+      "path": [
+        "Special Grant Document Guide",
+        "Storage"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Ask about FIA-1127e if outside HRA limits. Verify vendor, future compliance, arrears and written auction hold separately."
+    },
+    "service-hra10": {
+      "groups": [
+        "ask_service_hra10"
+      ],
+      "guide": "ABAWD · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/able-bodied-adults-without-dependents.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "ABAWD"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "ABAWD · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra11": {
+      "groups": [
+        "ask_service_hra11"
+      ],
+      "guide": "ACCESS HRA · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/access-hra-resources.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "ACCESS HRA"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "ACCESS HRA · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra12": {
+      "groups": [
+        "ask_service_hra12"
+      ],
+      "guide": "Benefit Replacement · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/benefitreplacement.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "Benefit Replacement"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Benefit Replacement · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra13": {
+      "groups": [
+        "ask_service_hra13"
+      ],
+      "guide": "Career Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/career-services.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "Career Services"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Career Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra14": {
+      "groups": [
+        "ask_service_hra14"
+      ],
+      "guide": "Cash Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/cash-assistance.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "Cash Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Cash Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra15": {
+      "groups": [
+        "ask_service_hra15"
+      ],
+      "guide": "Child Care Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/child-care-benefits.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "Child Care Services"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Child Care Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra16": {
+      "groups": [
+        "ask_service_hra16"
+      ],
+      "guide": "EBT Card Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/ebt-card-services.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "EBT Card Services"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "EBT Card Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra17": {
+      "groups": [
+        "ask_service_hra17"
+      ],
+      "guide": "Food Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/food-assistance.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "Food Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Food Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra18": {
+      "groups": [
+        "ask_service_hra18"
+      ],
+      "guide": "Medicaid Delinking · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/ma-delinking.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "Medicaid Delinking"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Medicaid Delinking · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra19": {
+      "groups": [
+        "ask_service_hra19"
+      ],
+      "guide": "SNAP · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/snap-benefits-food-program.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "SNAP"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "SNAP · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-hra20": {
+      "groups": [
+        "ask_service_hra20"
+      ],
+      "guide": "WeCARE · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/we-care.page",
+      "path": [
+        "I Need Help",
+        "SNAP & CA",
+        "WeCARE"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "WeCARE · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir710": {
+      "groups": [
+        "ask_service_dir710"
+      ],
+      "guide": "Rental Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/rental-assistance.page",
+      "path": [
+        "I Need Help",
+        "Housing & Prevention",
+        "Rental Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Rental Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir711": {
+      "groups": [
+        "ask_service_dir711"
+      ],
+      "guide": "Legal Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/legal-assistance.page",
+      "path": [
+        "I Need Help",
+        "Housing & Prevention",
+        "Legal Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Legal Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir712": {
+      "groups": [
+        "ask_service_dir712"
+      ],
+      "guide": "Homebase · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/homebase.page",
+      "path": [
+        "I Need Help",
+        "Housing & Prevention",
+        "Homebase"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Homebase · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir713": {
+      "groups": [
+        "ask_service_dir713"
+      ],
+      "guide": "Supportive Housing · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/supportive-housing.page",
+      "path": [
+        "I Need Help",
+        "Housing & Prevention",
+        "Supportive Housing"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Supportive Housing · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir714": {
+      "groups": [
+        "ask_service_dir714"
+      ],
+      "guide": "Affordable Housing Services (AHS) · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/affordable-housing.page",
+      "path": [
+        "I Need Help",
+        "Housing & Prevention",
+        "Affordable Housing Services (AHS)"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Affordable Housing Services (AHS) · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir715": {
+      "groups": [
+        "ask_service_dir715"
+      ],
+      "guide": "Home Support Unit (HSU) · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/home-support-unit.page",
+      "path": [
+        "I Need Help",
+        "Housing & Prevention",
+        "Home Support Unit (HSU)"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Home Support Unit (HSU) · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir810": {
+      "groups": [
+        "ask_service_dir810"
+      ],
+      "guide": "HIV/AIDS Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/hiv-aids-services.page",
+      "path": [
+        "I Need Help",
+        "Health",
+        "HIV/AIDS Services"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "HIV/AIDS Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir811": {
+      "groups": [
+        "ask_service_dir811"
+      ],
+      "guide": "Long Term Care - Home Care Services Program · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/long-term-care.page",
+      "path": [
+        "I Need Help",
+        "Health",
+        "Long Term Care - Home Care Services Program"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Long Term Care - Home Care Services Program · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir812": {
+      "groups": [
+        "ask_service_dir812"
+      ],
+      "guide": "Medicaid Provider Fraud · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/medicaid-provider-fraud.page",
+      "path": [
+        "I Need Help",
+        "Health",
+        "Medicaid Provider Fraud"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Medicaid Provider Fraud · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir813": {
+      "groups": [
+        "ask_service_dir813"
+      ],
+      "guide": "Supplemental Needs Trust · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/supplemental-needs-trust.page",
+      "path": [
+        "I Need Help",
+        "Health",
+        "Supplemental Needs Trust"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Supplemental Needs Trust · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir814": {
+      "groups": [
+        "ask_service_dir814"
+      ],
+      "guide": "Social Care Network for Medicaid Members · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/social-care-network.page",
+      "path": [
+        "I Need Help",
+        "Health",
+        "Social Care Network for Medicaid Members"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Social Care Network for Medicaid Members · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir910": {
+      "groups": [
+        "ask_service_dir910"
+      ],
+      "guide": "Adult Protective Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/adult-protective-services.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Adult Protective Services"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Adult Protective Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir911": {
+      "groups": [
+        "ask_service_dir911"
+      ],
+      "guide": "Burial Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/burial-assistance.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Burial Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Burial Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir912": {
+      "groups": [
+        "ask_service_dir912"
+      ],
+      "guide": "Child Support Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/child-support-services.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Child Support Services"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Child Support Services · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir913": {
+      "groups": [
+        "ask_service_dir913"
+      ],
+      "guide": "Disability Access · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/disability-access.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Disability Access"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Disability Access · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir914": {
+      "groups": [
+        "ask_service_dir914"
+      ],
+      "guide": "Domestic Violence Support · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/domestic-violence-support.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Domestic Violence Support"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Domestic Violence Support · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir915": {
+      "groups": [
+        "ask_service_dir915"
+      ],
+      "guide": "Energy Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/energy-assistance.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Energy Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Energy Assistance · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir916": {
+      "groups": [
+        "ask_service_dir916"
+      ],
+      "guide": "Immigrant Resources · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/immigrant-resources.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Immigrant Resources"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Immigrant Resources · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir917": {
+      "groups": [
+        "ask_service_dir917"
+      ],
+      "guide": "LGBTQI Support · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/lgbtqi.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "LGBTQI Support"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "LGBTQI Support · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir918": {
+      "groups": [
+        "ask_service_dir918"
+      ],
+      "guide": "Repaying A Claim · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/repaying-claim.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Repaying A Claim"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Repaying A Claim · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "service-dir919": {
+      "groups": [
+        "ask_service_dir919"
+      ],
+      "guide": "Repaying a Lien · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application.",
+      "kind": "referral",
+      "section": "Directory",
+      "source": "https://www.nyc.gov/site/hra/help/repaying-lien.page",
+      "path": [
+        "I Need Help",
+        "Other services",
+        "Repaying a Lien"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Repaying a Lien · Review the agency page for the applicable referral, office or form. Confirm access and obtain a contact or receipt. This is a directory link, not a verified online application."
+    },
+    "notice-intake": {
+      "groups": [],
+      "guide": "Preserve original flags before opening. Capture PDF content only when accessible. Record source, deadlines and unreadable pages. Review mailed notices too.",
+      "kind": "view",
+      "section": "E-Notices",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=20",
+      "path": [
+        "Benefits",
+        "E-Notices"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Preserve original flags before opening. Capture PDF content only when accessible. Record source, deadlines and unreadable pages. Review mailed notices too."
+    },
+    "reconcile": {
+      "groups": [],
+      "guide": "Match person, program, filing, proof type and period. Recheck unresolved and overdue requests until worker confirmation.",
+      "kind": "view",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=18",
+      "path": [
+        "Benefits",
+        "Documents"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Match person, program, filing, proof type and period. Recheck unresolved and overdue requests until worker confirmation."
+    },
+    "delivery": {
+      "groups": [],
+      "guide": "Check supported reuse first. Otherwise use the program app or confirmed alternative. Verify receipt separately.",
+      "kind": "private",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/site/hra/help/access-hra-frequently-asked-questions.page",
+      "path": [
+        "Benefits",
+        "Documents"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check supported reuse first. Otherwise use the program app or confirmed alternative. Verify receipt separately."
+    },
+    "worker": {
+      "groups": [],
+      "guide": "Ask an authorized caseworker to confirm a secure delivery method and the assigned center before sharing documents.",
+      "kind": "private",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/site/hra/help/cash-assistance-application-frequently-asked-questions.page",
+      "path": [
+        "Benefits",
+        "Documents"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Ask an authorized caseworker to confirm a secure delivery method and the assigned center before sharing documents."
+    },
+    "fax": {
+      "groups": [],
+      "guide": "Verify the exact center and purpose. Request transmission confirmation, page count and subsequent indexing.",
+      "kind": "private",
+      "section": "Documents",
+      "source": "https://www.nyc.gov/site/hra/locations/job-locations-and-service-centers.page",
+      "path": [
+        "Benefits",
+        "Documents"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Verify the exact center and purpose. Request transmission confirmation, page count and subsequent indexing."
+    },
+    "work-clothes": {
+      "groups": [
+        "ask_work_clothes"
+      ],
+      "guide": "For an approved work activity ask the vendor first about exceptional job-search clothing, uniforms or equipment. If unresolved request help at the assigned center.",
+      "kind": "referral",
+      "section": "Cash Assistance",
+      "source": "https://www.nyc.gov/site/hra/help/cash-assistance-application-frequently-asked-questions.page",
+      "path": [
+        "HRA service directory",
+        "Cash Assistance"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "For an approved work activity ask the vendor first about exceptional job-search clothing, uniforms or equipment. If unresolved request help at the assigned center."
+    },
+    "budget-letter": {
+      "groups": [],
+      "guide": "Check mailing destination before requesting a budget letter. Look for the generated notice.",
+      "kind": "private",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=28",
+      "path": [
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Check mailing destination before requesting a budget letter. Look for the generated notice."
+    },
+    "statement": {
+      "groups": [],
+      "guide": "Use case details to view the benefit statement. Check dates before printing privately.",
+      "kind": "view",
+      "section": "Home",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=28",
+      "path": [
+        "Home"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Use case details to view the benefit statement. Check dates before printing privately."
+    },
+    "snap-close": {
+      "groups": [],
+      "guide": "Review alternatives and consequences with the owner. Do not close a case automatically.",
+      "kind": "private",
+      "section": "SNAP",
+      "source": "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/announcements/welcome_english.pdf#page=28",
+      "path": [
+        "Benefits",
+        "SNAP"
+      ],
+      "screens": [],
+      "coverage": "Reference only. Check this account.",
+      "next": "Review alternatives and consequences with the owner. Do not close a case automatically."
+    }
+  },
+  "answers": {},
+  "history": []
+}

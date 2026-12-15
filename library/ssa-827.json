@@ -1,0 +1,38 @@
+{
+  "id": "ssa-827",
+  "title": "SSA-827 Authorization to Disclose Information to the Social Security Administration",
+  "issuer": "Social Security Administration",
+  "source": "https://www.ssa.gov/forms/ssa-827.pdf",
+  "blank": {
+    "sha256": null,
+    "pages": null,
+    "fillable": true
+  },
+  "reviewed": true,
+  "expect": [
+    "full_name",
+    "dob",
+    "ssn",
+    "street",
+    "city",
+    "state",
+    "zip",
+    "phone"
+  ],
+  "fields": [],
+  "custom": {},
+  "manual": [],
+  "unmapped": [],
+  "prefilledInBlank": [],
+  "notes": "Name, SSN, birthday, street, city, state, ZIP and phone are filled. Signature, date signed, basis-for-authority, witness and the SSA/DDS box stay blank. Edition checked: SSA-827 (06-2024). Download it from the source URL and fill with --new-edition-ok.",
+  "byName": {
+    "Name": "full_name",
+    "Birthday": "dob",
+    "SSN": "ssn",
+    "Phone": "phone",
+    "StreetAddress": "street",
+    "City": "city",
+    "State": "state",
+    "ZIP": "zip"
+  }
+}

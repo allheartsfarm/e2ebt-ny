@@ -1,0 +1,91 @@
+{
+ "id": "food-pantry-emergency-food",
+ "title": "Get food today from a pantry or soup kitchen",
+ "category": "food",
+ "basis": "public-guidance",
+ "summary": "Find an open pantry or soup kitchen nearby, reserve a slot if needed and pick up food.",
+ "related": [
+  "snap-application",
+  "wic"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC food assistance",
+   "url": "https://www.nyc.gov/site/hra/help/food-assistance.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Need food today",
+   "to": [
+    "find"
+   ]
+  },
+  {
+   "id": "find",
+   "role": "helper",
+   "type": "task",
+   "name": "Find an open pantry or soup kitchen nearby",
+   "to": [
+    "res"
+   ],
+   "route": "pantries",
+   "note": "311 and pantry apps list hours"
+  },
+  {
+   "id": "res",
+   "role": "helper",
+   "type": "xor",
+   "name": "Reservation needed?",
+   "to": [
+    "book|Yes",
+    "go|No"
+   ]
+  },
+  {
+   "id": "book",
+   "role": "helper",
+   "type": "task",
+   "name": "Reserve a slot",
+   "to": [
+    "go"
+   ]
+  },
+  {
+   "id": "go",
+   "role": "applicant",
+   "type": "task",
+   "name": "Pick up food or a meal",
+   "to": [
+    "end"
+   ]
+  },
+  {
+   "id": "end",
+   "role": "helper",
+   "type": "end",
+   "name": "Fed"
+  }
+ ]
+}

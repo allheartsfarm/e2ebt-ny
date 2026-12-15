@@ -1,0 +1,17 @@
+*.enc
+*.enc.*
+*.lock
+.env*
+*.pdf
+*.zip
+*.log
+*.png
+*.jpg
+__pycache__/
+private*/
+hra-map.json
+hra-account.json
+hra-intake.json
+hra-tracking.json
+HRA-guide.html
+.privacy-denylist

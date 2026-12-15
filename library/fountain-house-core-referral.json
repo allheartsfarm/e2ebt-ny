@@ -1,0 +1,667 @@
+{
+  "id": "fountain-house-core-referral",
+  "title": "Fountain House CORE Services intake referral and psychiatric attestation",
+  "issuer": "Fountain House",
+  "source": "Blank referral form from Fountain House CORE Services (ask Fountain House for it)",
+  "blank": {
+    "sha256": "ad4a6d1f3611d5c74761a879ab670f599bc9ce0caf5a5ce95a4f194c487da1c0",
+    "pages": 3,
+    "fillable": true
+  },
+  "reviewed": true,
+  "fields": [
+    {
+      "page": 1,
+      "widget": "First name",
+      "key": "first_name"
+    },
+    {
+      "page": 1,
+      "widget": "Last name",
+      "key": "last_name"
+    },
+    {
+      "page": 1,
+      "widget": "Date of birth",
+      "key": "dob",
+      "format": "date"
+    },
+    {
+      "page": 1,
+      "widget": "Phone",
+      "key": "phone"
+    },
+    {
+      "page": 1,
+      "widget": "Gender",
+      "key": "gender"
+    },
+    {
+      "page": 1,
+      "widget": "Pronouns",
+      "key": "pronouns"
+    },
+    {
+      "page": 1,
+      "widget": "Address",
+      "key": "address"
+    },
+    {
+      "page": 1,
+      "widget": "Email",
+      "key": "email"
+    },
+    {
+      "page": 1,
+      "widget": "Social Security number",
+      "key": "ssn"
+    },
+    {
+      "page": 1,
+      "widget": "Medicaid CIN",
+      "key": "cin"
+    },
+    {
+      "page": 1,
+      "widget": "Medicare number",
+      "key": "medicare"
+    },
+    {
+      "page": 1,
+      "widget": "Managed care plan",
+      "key": "insurance_plan"
+    },
+    {
+      "page": 3,
+      "widget": "Name of Applicant",
+      "key": "full_name"
+    },
+    {
+      "page": 3,
+      "widget": "DOB",
+      "key": "dob",
+      "format": "date"
+    }
+  ],
+  "custom": {},
+  "manual": [
+    {
+      "name": "Agency",
+      "label": "Agency",
+      "type": "Text",
+      "page": 1,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Agency_2",
+      "label": "Agency",
+      "type": "Text",
+      "page": 1,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Agency_3",
+      "label": "Agency",
+      "type": "Text",
+      "page": 1,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Agency_4",
+      "label": "Agency",
+      "type": "Text",
+      "page": 1,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Current Psychiatric DiagnosisPrimary",
+      "label": "Current Psychiatric Diagnosis:_Primary:",
+      "type": "Text",
+      "page": 3,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Current Psychiatric DiagnosisRow2",
+      "label": "Current Psychiatric Diagnosis:_Row_2",
+      "type": "Text",
+      "page": 3,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Current Psychiatric DiagnosisSecondary",
+      "label": "Current Psychiatric Diagnosis:_Secondary:",
+      "type": "Text",
+      "page": 3,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Current Psychiatric DiagnosisRow4",
+      "label": "Current Psychiatric Diagnosis:_Row_4",
+      "type": "Text",
+      "page": 3,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Current Psychiatric DiagnosisTertiary",
+      "label": "Current Psychiatric Diagnosis:_Tertiary:",
+      "type": "Text",
+      "page": 3,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Current Psychiatric DiagnosisMedical",
+      "label": "Current Psychiatric Diagnosis:_Medical:",
+      "type": "Text",
+      "page": 3,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Attestation of Licensed Professional",
+      "label": "Attestation of Licensed Professional",
+      "type": "Text",
+      "page": 3,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Signature",
+      "label": "Signature",
+      "type": "Signature",
+      "page": 3,
+      "reason": "signature"
+    },
+    {
+      "name": "Agency",
+      "label": "Agency",
+      "type": "Text",
+      "page": 3,
+      "reason": "protected: signer, initials, provider or agency section"
+    }
+  ],
+  "unmapped": [
+    {
+      "page": 1,
+      "name": "undefined",
+      "label": "undefined",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "Phone_2",
+      "label": "Phone:",
+      "type": "Text",
+      "reason": "numbered repeat of phone; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "undefined_2",
+      "label": "undefined",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "Pronouns_2",
+      "label": "Pronouns:",
+      "type": "Text",
+      "reason": "numbered repeat of pronouns; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Yes",
+      "label": "Yes",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "undefined_3",
+      "label": "undefined",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "No If yes specify",
+      "label": "No If yes, specify",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "Name",
+      "label": "Name",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "Phone_3",
+      "label": "Phone",
+      "type": "Text",
+      "reason": "numbered repeat of phone; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Email_2",
+      "label": "Email",
+      "type": "Text",
+      "reason": "numbered repeat of email; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Address_2",
+      "label": "Address",
+      "type": "Text",
+      "reason": "numbered repeat of address; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Name_2",
+      "label": "Name",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "Phone_4",
+      "label": "Phone",
+      "type": "Text",
+      "reason": "numbered repeat of phone; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Email_3",
+      "label": "Email",
+      "type": "Text",
+      "reason": "numbered repeat of email; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Address_3",
+      "label": "Address",
+      "type": "Text",
+      "reason": "numbered repeat of address; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Name_3",
+      "label": "Name",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "Phone_5",
+      "label": "Phone",
+      "type": "Text",
+      "reason": "numbered repeat of phone; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Email_4",
+      "label": "Email",
+      "type": "Text",
+      "reason": "numbered repeat of email; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Address_4",
+      "label": "Address",
+      "type": "Text",
+      "reason": "numbered repeat of address; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Name_4",
+      "label": "Name",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "Phone_6",
+      "label": "Phone",
+      "type": "Text",
+      "reason": "numbered repeat of phone; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Email_5",
+      "label": "Email",
+      "type": "Text",
+      "reason": "numbered repeat of email; probably another person's section"
+    },
+    {
+      "page": 1,
+      "name": "Address_5",
+      "label": "Address",
+      "type": "Text",
+      "reason": "numbered repeat of address; probably another person's section"
+    },
+    {
+      "page": 2,
+      "name": "What goals would you like to work toward through CORE services 1",
+      "label": "What goals would you like to work toward through CORE services [1]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "What goals would you like to work toward through CORE services 2",
+      "label": "What goals would you like to work toward through CORE services [2]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "include any urgent situations or risk alerts 1",
+      "label": "include any urgent situations or risk alerts [1]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "include any urgent situations or risk alerts 2",
+      "label": "include any urgent situations or risk alerts [2]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "include any urgent situations or risk alerts 3",
+      "label": "include any urgent situations or risk alerts [3]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "1",
+      "label": "[1]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "2",
+      "label": "[2]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "3",
+      "label": "[3]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "Completed by name and role",
+      "label": "Completed by (name and role",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "undefined_4",
+      "label": "undefined",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "Date",
+      "label": "Date:",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "Yes",
+      "label": "Yes",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "No",
+      "label": "No",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "Yes",
+      "label": "Yes",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "No",
+      "label": "No",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 2,
+      "name": "Yes",
+      "label": "Yes",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "undefined",
+      "label": "undefined",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "ICD 10 CodePrimary",
+      "label": "ICD 10 Code:_Primary:",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "PrimaryRow1",
+      "label": "Primary:_Row_1",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "ICD 10 CodeRow2",
+      "label": "ICD 10 Code:_Row_2",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "ICD 10 CodeSecondary",
+      "label": "ICD 10 Code:_Secondary:",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "SecondaryRow1",
+      "label": "Secondary:_Row_1",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "ICD 10 CodeRow4",
+      "label": "ICD 10 Code:_Row_4",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "ICD 10 CodeTertiary",
+      "label": "ICD 10 Code:_Tertiary:",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "ICD 10 CodeMedical",
+      "label": "ICD 10 Code:_Medical:",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "undefined_2",
+      "label": "undefined",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "behavior and how these are being or have been addressed clinically 1",
+      "label": "behavior and how these are being or have been addressed clinically [1]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "behavior and how these are being or have been addressed clinically 2",
+      "label": "behavior and how these are being or have been addressed clinically [2]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "behavior and how these are being or have been addressed clinically 3",
+      "label": "behavior and how these are being or have been addressed clinically [3]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe the applicants current needs and challenges 1",
+      "label": "Describe the applicant’s current needs and challenges [1]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe the applicants current needs and challenges 2",
+      "label": "Describe the applicant’s current needs and challenges [2]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe the applicants current needs and challenges 3",
+      "label": "Describe the applicant’s current needs and challenges [3]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe the applicants ability to engage in an unstructured community setting 1",
+      "label": "Describe the applicant’s ability to engage in an unstructured community setting [1]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe the applicants ability to engage in an unstructured community setting 2",
+      "label": "Describe the applicant’s ability to engage in an unstructured community setting [2]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe the applicants ability to engage in an unstructured community setting 3",
+      "label": "Describe the applicant’s ability to engage in an unstructured community setting [3]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe additional treatment programs or supports the applicant is already receiving or is recommended 1",
+      "label": "Describe additional treatment programs or supports the applicant is already receiving or is recommended [1]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe additional treatment programs or supports the applicant is already receiving or is recommended 2",
+      "label": "Describe additional treatment programs or supports the applicant is already receiving or is recommended [2]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Describe additional treatment programs or supports the applicant is already receiving or is recommended 3",
+      "label": "Describe additional treatment programs or supports the applicant is already receiving or is recommended [3]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Is there anything else that is important for us to know about the applicant 1",
+      "label": "Is there anything else that is important for us to know about the applicant [1]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Is there anything else that is important for us to know about the applicant 2",
+      "label": "Is there anything else that is important for us to know about the applicant [2]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Is there anything else that is important for us to know about the applicant 3",
+      "label": "Is there anything else that is important for us to know about the applicant [3]",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "undefined_3",
+      "label": "undefined",
+      "type": "CheckBox",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "Print Name",
+      "label": "Print Name",
+      "type": "Text",
+      "reason": "repeats full_name; probably another person's section"
+    },
+    {
+      "page": 3,
+      "name": "Date",
+      "label": "Date",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "License Number",
+      "label": "License Number",
+      "type": "Text",
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 3,
+      "name": "License Type",
+      "label": "License Type",
+      "type": "Text",
+      "reason": "no shared key yet"
+    }
+  ],
+  "prefilledInBlank": [],
+  "notes": "Page 1 applicant details are mapped. 'Phone:' and 'Pronouns:' are second boxes on the same lines; the referral-source and contacts blocks, page 2 narrative questions and the page 3 clinician attestation are left for people."
+}

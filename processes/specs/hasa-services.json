@@ -1,0 +1,167 @@
+{
+ "id": "hasa-services",
+ "title": "Get HIV/AIDS Services Administration (HASA) help",
+ "category": "health",
+ "basis": "public-guidance",
+ "summary": "People living with HIV can get HASA help with housing, cash and case management after an intake with medical proof.",
+ "agencies": [
+  "NYC Human Resources Administration"
+ ],
+ "related": [
+  "hra-cash-assistance-application",
+  "supportive-housing-2010e"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "hasa",
+   "name": "NYC HRA HASA"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "hc",
+   "name": "HASA caseworker",
+   "pool": "hasa"
+  }
+ ],
+ "sources": [
+  {
+   "title": "NYC HRA HIV/AIDS services",
+   "url": "https://www.nyc.gov/site/hra/help/hiv-aids-services.page"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Living with HIV and need help",
+   "to": [
+    "ref"
+   ]
+  },
+  {
+   "id": "ref",
+   "role": "advocate",
+   "type": "send",
+   "name": "Referral or walk-in with medical proof",
+   "to": [
+    "h_st",
+    "in"
+   ],
+   "route": "service-dir810"
+  },
+  {
+   "id": "in",
+   "role": "applicant",
+   "type": "task",
+   "name": "Intake interview",
+   "to": [
+    "h_int",
+    "dec"
+   ]
+  },
+  {
+   "id": "dec",
+   "role": "helper",
+   "type": "catch",
+   "name": "Eligibility",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Eligible?",
+   "to": [
+    "svc|Yes",
+    "else|No"
+   ]
+  },
+  {
+   "id": "svc",
+   "role": "advocate",
+   "type": "task",
+   "name": "Work with the caseworker on housing and benefits",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "else",
+   "role": "helper",
+   "type": "task",
+   "name": "Ask an HIV service organization for other help",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Services started"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Other help"
+  },
+  {
+   "id": "h_st",
+   "role": "hc",
+   "type": "start:message",
+   "name": "Referral received",
+   "to": [
+    "h_int"
+   ]
+  },
+  {
+   "id": "h_int",
+   "role": "hc",
+   "type": "task",
+   "name": "Intake",
+   "to": [
+    "h_d"
+   ]
+  },
+  {
+   "id": "h_d",
+   "role": "hc",
+   "type": "send",
+   "name": "Decide eligibility",
+   "to": [
+    "dec",
+    "h_end"
+   ]
+  },
+  {
+   "id": "h_end",
+   "role": "hc",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}

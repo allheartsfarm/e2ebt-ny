@@ -1,0 +1,5957 @@
+[
+ {
+  "id": "ldss-2921",
+  "number": "LDSS-2921",
+  "title": "Statewide Common Application (application for certain benefits and services)",
+  "issuer": "NYS OTDA, used by HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/LDSS-2921.pdf",
+   "https://otda.ny.gov/programs/applications/2921-LP.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "CA/SNAP/Medicaid application (paper alternative to ACCESS HRA)",
+  "filler": null
+ },
+ {
+  "id": "pub-1301",
+  "number": "PUB-1301",
+  "title": "How to Complete the Application",
+  "issuer": "OTDA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/PUB-1301.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Instructions for LDSS-2921",
+  "filler": null
+ },
+ {
+  "id": "ldss-4826",
+  "number": "LDSS-4826",
+  "title": "SNAP Application/Recertification (NYS)",
+  "issuer": "OTDA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.otda.ny.gov/programs/applications/4826.pdf",
+   "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/snapkit/LDSS_4826-5.pdf",
+   "https://otda.ny.gov/Programs/applications/4826-LP.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "SNAP-only application",
+  "filler": null
+ },
+ {
+  "id": "ldss-4826a",
+  "number": "LDSS-4826A",
+  "title": "SNAP application booklet (\"What You Should Know\" / instructions, per OTDA naming)",
+  "issuer": "OTDA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://otda.ny.gov/programs/applications/4826A.pdf",
+   "https://www.nyc.gov/assets/hra/ACCESSHRA/pdf/snapkit/LDSS_4826A.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "SNAP",
+  "filler": null
+ },
+ {
+  "id": "ldss-3174",
+  "number": "LDSS-3174",
+  "title": "Recertification for Certain Benefits and Services",
+  "issuer": "OTDA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://otda.ny.gov/programs/applications/3174.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "CA (and combined) recertification",
+  "filler": null
+ },
+ {
+  "id": "ldss-1313-1313",
+  "number": "LDSS-1313 (\"1313\")",
+  "title": "Instructions for the Recertification Form",
+  "issuer": "OTDA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "http://otda.ny.gov/programs/applications/1313.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Recertification",
+  "filler": null
+ },
+ {
+  "id": "m-327h",
+  "number": "M-327h",
+  "title": "Cash Assistance 6-Month Mailer (periodic report)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/benefits/M-327h-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "CA interim (6-month) reporting",
+  "filler": null
+ },
+ {
+  "id": "ldss-3151",
+  "number": "LDSS-3151",
+  "title": "SNAP Change Report Form",
+  "issuer": "OTDA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/LDSS-3151.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "SNAP change reporting",
+  "filler": null
+ },
+ {
+  "id": "w-113k",
+  "number": "W-113K",
+  "title": "Documentation Requirements and/or Assessment Follow-Up",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "agency",
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/hra-docs/PB-20-17-ELI-CA-Interview-Process.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Tells the client which documents to submit after the interview",
+  "filler": null
+ },
+ {
+  "id": "w-119d",
+  "number": "W-119D",
+  "title": "Eligibility Factors and Suggested Documentation (attached to W-113K)",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/w_119d.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/W-119D-E_POS_Mapped.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Lists acceptable documents per eligibility factor",
+  "filler": null
+ },
+ {
+  "id": "snap-guide",
+  "number": "(SNAP guide)",
+  "title": "Eligibility Factors and Suggested Documentation Guide (SNAP)",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/snap/eligibility_factors_and_suggested_documentation_guide.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "SNAP documentation",
+  "filler": null
+ },
+ {
+  "id": "fia-1227",
+  "number": "FIA-1227",
+  "title": "CA Eligibility Factors and Suggested Documentation Guide (During COVID-19)",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/fia-1227.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Documentation guide (2020; may be superseded)",
+  "filler": null
+ },
+ {
+  "id": "w-532",
+  "number": "W-532",
+  "title": "Employer Questionnaire",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "third-party"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/w_532.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Proof of earned income",
+  "filler": null
+ },
+ {
+  "id": "w-532t",
+  "number": "W-532T",
+  "title": "Eligibility Verification Review Questionnaire",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/W-532T.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Eligibility verification review",
+  "filler": null
+ },
+ {
+  "id": "ldss-4733",
+  "number": "LDSS-4733",
+  "title": "DFR Legal Residence Statement",
+  "issuer": "OTDA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/LDSS-4733.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Residence",
+  "filler": null
+ },
+ {
+  "id": "w-147",
+  "number": "W-147",
+  "title": "Request for Residence Verification",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/Verification/w_147.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Proof of address/rent when the lease is in the client's name",
+  "filler": null
+ },
+ {
+  "id": "w-147q",
+  "number": "W-147Q",
+  "title": "Verification of Secondary Tenant's Residence and Housing Costs (Primary Tenant's Statement)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "third-party"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/Verification/w_147q_eng.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Proof of residence for a doubled-up client",
+  "filler": null
+ },
+ {
+  "id": "w-146w",
+  "number": "W-146W",
+  "title": "Verification of Tenant's Rent in Section 8 Housing",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Shelter cost",
+  "filler": null
+ },
+ {
+  "id": "ldss-4583",
+  "number": "LDSS-4583",
+  "title": "Domestic Violence Screening Form (Family Violence Option)",
+  "issuer": "OTDA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/LDSS-4583.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "DV waiver screening",
+  "filler": null
+ },
+ {
+  "id": "ldss-4905",
+  "number": "LDSS-4905",
+  "title": "Domestic Violence Information for TA Applicants",
+  "issuer": "OTDA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/LDSS-4905.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "DV notice",
+  "filler": null
+ },
+ {
+  "id": "ldss-4148a-b-c",
+  "number": "LDSS-4148A / B / C",
+  "title": "Your Rights and Responsibilities / Social Services Programs Q&A / Emergency Q&A",
+  "issuer": "OTDA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/LDSS-4148A.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Rights booklets",
+  "filler": null
+ },
+ {
+  "id": "ldss-2474",
+  "number": "LDSS-2474",
+  "title": "SSI Referral and Certification of Contact",
+  "issuer": "OTDA/HRA",
+  "kind": "form",
+  "who": [
+   "agency",
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Requires a CA client to apply for SSI",
+  "filler": null
+ },
+ {
+  "id": "m-15",
+  "number": "M-15",
+  "title": "Inquiry Regarding Veteran's Benefits/Allotment",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Benefit referral",
+  "filler": null
+ },
+ {
+  "id": "w-680ff",
+  "number": "W-680FF",
+  "title": "Language Questionnaire",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/W-680FF.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Language access",
+  "filler": null
+ },
+ {
+  "id": "hra-125",
+  "number": "HRA-125",
+  "title": "Right to Free Interpretation Services",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/HRA-125.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Notice",
+  "filler": null
+ },
+ {
+  "id": "w-299",
+  "number": "W-299",
+  "title": "Notice re Third Party Health Insurance",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/W-299.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Notice",
+  "filler": null
+ },
+ {
+  "id": "w-137c",
+  "number": "W-137C",
+  "title": "Cash Assistance Additional Allowances",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/W-137C.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Information on extra allowances",
+  "filler": null
+ },
+ {
+  "id": "fly-972",
+  "number": "FLY-972",
+  "title": "Are You a Person With a Disability?",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/FLY-972.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Disability/RA notice",
+  "filler": null
+ },
+ {
+  "id": "w-139e",
+  "number": "W-139E",
+  "title": "Benefits and Services from HASA",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/W-139E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "HASA information",
+  "filler": null
+ },
+ {
+  "id": "ldss-5004",
+  "number": "LDSS-5004",
+  "title": "Using Your Benefit Card (EBT)",
+  "issuer": "OTDA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/LDSS-5004.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "EBT",
+  "filler": null
+ },
+ {
+  "id": "exp-75q-w-116u-w-904dd-brc-151-dss-1",
+  "number": "EXP-75Q, W-116U, W-904DD, BRC-151, DSS-1",
+  "title": "Applicant notices (general notice; Attention Applicants; Notice to Applicants; Welfare Fraud; Know Your Rights: Illegal Eviction/Lockout)",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/site/hra/help/access-hra-cakit.page"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Notices in the CA kit",
+  "filler": null
+ },
+ {
+  "id": "dfrp-102",
+  "number": "DFRP-102",
+  "title": "Interim Assistance FAQs (SSI back pay repays CA)",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/program_integrity/interim_assistance_faqs.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "SSI interim assistance reimbursement",
+  "filler": null
+ },
+ {
+  "id": "none",
+  "number": "(none)",
+  "title": "Cash Assistance Work Requirements flyer (FLY-1206)",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification",
+   "one-shot-deal",
+   "hra-reasonable-accommodation",
+   "fair-hearing",
+   "medicaid-application",
+   "cityfheps-voucher",
+   "nycha-application",
+   "dhs-single-adult-shelter",
+   "hasa-services",
+   "fair-fares",
+   "reduced-fare-metrocard",
+   "access-a-ride",
+   "replace-id-documents",
+   "lifeline-phone"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/cash_assistance/FLY-1206-E-Cash-Assistance-Work-Requirements.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/heap_heating_equipment_vendor_list.pdf",
+   "https://www1.nyc.gov/assets/hra/downloads/pdf/benefits/burial_claim_app_en.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/benefits/Emergency-Rental-Assistance-Grant-Flyer.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/accessibility/ADA_Brochure_English_WEB.pdf",
+   "https://www.otda.ny.gov/hearings/forms/compliance.pdf",
+   "https://www.otda.ny.gov/hearings/compliance/",
+   "https://www.otda.ny.gov/hearings/forms/adjournment.pdf",
+   "https://otda.ny.gov/hearings/adjournment/default.asp",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/health/Guide_to_Complete_Your_Medicaid_Renewal_Forms_(S",
+   "https://www.nyc.gov/assets/ochia/downloads/pdf/document-examples-needed-to-apply-for-medicaid-over-65-and-disabled.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/Landlord_SWCityFHEPS.pdf",
+   "http://www.irs.gov/pub/irs-pdf/fw9.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FHEPS/HRA-payee-form.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/request-for-reasonable-accommodation-form-english.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/request-for-voucher-extension-form-english.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/move-request-form-english.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/emergency-move-request-form-english.pdf",
+   "https://www1.nyc.gov/assets/hpd/downloads/pdfs/services/nyc-15-15-domestic-violence-accommodation.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/vawa-notice-of-occupancy-rights-english.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/vawa-accommodation-request-form-faq-english.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/declaration-of-change-in-household-composition-or-income-english.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/reporting-income-decrease-form.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/optional-supplement-to-application-for-federally-assisted-housing-english.pdf",
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/owner-package-cover.pdf",
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/DHS-Institutional-Referral-Form.pdf",
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/DHS-Institutional-Referral-Forms.pdf",
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/DHS-%20Institutional_referral_procedure_7182018.pdf",
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/dss-letter-of-support-procedure.pdf",
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/ombudsman-brochure.pdf",
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/DHS_Guide_to_Services_WEB.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/facts/hasa/hasa_facts.pdf",
+   "https://www.nyc.gov/assets/fairfares/downloads/pdf/Fair-Fares-FAQ-English.pdf",
+   "https://www.mta.info/document/28266",
+   "https://www.mta.info/accessibility/access-a-ride/how-to-apply-or-recertify-for-access-a-ride",
+   "https://www.nyc.gov:443/assets/doh/downloads/pdf/vr/birth1.pdf",
+   "https://www.nyc.gov/site/doh/services/birth-death-records-birth.page"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "Work rules",
+  "filler": null
+ },
+ {
+  "id": "brc-1065",
+  "number": "BRC-1065",
+  "title": "WeCARE brochure",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-cash-assistance-application",
+   "snap-application",
+   "hra-document-request",
+   "benefits-recertification"
+  ],
+  "urls": [
+   "https://nyc.gov/site/hra/help/we-care.page"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP: Application, Interview, Documentation, Recertification",
+  "notes": "WeCARE (clients with medical/mental health barriers)",
+  "filler": null
+ },
+ {
+  "id": "fia-1021w",
+  "number": "FIA-1021w",
+  "title": "Able Bodied Adult Without Dependents (ABAWD) Medical Statement (rev. 09/29/2025)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "hra-employment-requirements",
+   "snap-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/ABAWD-Medical-Statement-FIA-1021w.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1B. SNAP ABAWD (\"WABD\") and Employment Documentation",
+  "notes": "ABAWD exemption (medical, pregnancy, SUD treatment) Received: completed by a clinic for an ABAWD exemption.",
+  "filler": null
+ },
+ {
+  "id": "fia-1021x",
+  "number": "FIA-1021x",
+  "title": "Monthly WIOA Job Search Activity Record (06/05/2026)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-employment-requirements",
+   "snap-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FIA-1021x-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1B. SNAP ABAWD (\"WABD\") and Employment Documentation",
+  "notes": "ABAWD 80 hrs/month job search",
+  "filler": "job_search.py"
+ },
+ {
+  "id": "fia-1021y",
+  "number": "FIA-1021y",
+  "title": "Monthly ABAWD Education and Training Participation Record",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "third-party"
+  ],
+  "processes": [
+   "hra-employment-requirements",
+   "snap-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FIA-1021y-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1B. SNAP ABAWD (\"WABD\") and Employment Documentation",
+  "notes": "ABAWD 80 hrs/month via education/training",
+  "filler": null
+ },
+ {
+  "id": "fia-1021z",
+  "number": "FIA-1021z",
+  "title": "Monthly ABAWD Volunteer Participation Record",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "third-party"
+  ],
+  "processes": [
+   "hra-employment-requirements",
+   "snap-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FIA-1021z-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1B. SNAP ABAWD (\"WABD\") and Employment Documentation",
+  "notes": "ABAWD via community service",
+  "filler": null
+ },
+ {
+  "id": "w-137a-ldss-3815",
+  "number": "W-137A (LDSS-3815)",
+  "title": "Request for Emergency Assistance, Additional Allowances, or to Add a Person to the CA Case",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/benefits/w_137a.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/w-137a-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "One Shot Deal, emergency grants; also part of the CityFHEPS packet",
+  "filler": null
+ },
+ {
+  "id": "fly-1140",
+  "number": "FLY-1140",
+  "title": "One Shot Deal FAQ",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/email/FLY-1140-E-One-ShotDealFAQ_2024-01-3.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "One Shot Deal",
+  "filler": null
+ },
+ {
+  "id": "fia-1211",
+  "number": "FIA-1211",
+  "title": "Documentation Guide for Housing-Related Special Grants Requests",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/fia_1211.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Special grants",
+  "filler": null
+ },
+ {
+  "id": "fia-1211a",
+  "number": "FIA-1211a",
+  "title": "Request for Housing Related Special Grants (document request)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Special grants",
+  "filler": null
+ },
+ {
+  "id": "w-146e",
+  "number": "W-146E",
+  "title": "Request to Pay Rent Arrears in Excess of PA Maximum Shelter Allowance (Housing Arrears / Third Party form)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "third-party"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/housing_arrears/w_146e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Rent arrears",
+  "filler": null
+ },
+ {
+  "id": "fia-1104a",
+  "number": "FIA-1104a",
+  "title": "Utilities form (utility arrears)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/utilities/fia_1104a.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Utility arrears grant",
+  "filler": null
+ },
+ {
+  "id": "fia-1104-ldss-4002",
+  "number": "FIA-1104 (LDSS-4002)",
+  "title": "Notice of Determination re Utility Arrears Payment",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Utility arrears decision",
+  "filler": null
+ },
+ {
+  "id": "w-147cc",
+  "number": "W-147CC",
+  "title": "Certification of Move Statement",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "third-party"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/w_147cc.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Moving grant",
+  "filler": null
+ },
+ {
+  "id": "w-147e",
+  "number": "W-147E",
+  "title": "NYCHA Rent Security Voucher",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/Verification/w_147e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Security for NYCHA move",
+  "filler": null
+ },
+ {
+  "id": "w-147n",
+  "number": "W-147N",
+  "title": "Security Voucher (non-NYCHA)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/Verification/w_147n.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/W-147N-E-fillable.pdf"
+  ],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Security deposit",
+  "filler": null
+ },
+ {
+  "id": "w-147p",
+  "number": "W-147P",
+  "title": "Broker's Fee Voucher",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/Verification/w_147p.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Broker fee",
+  "filler": null
+ },
+ {
+  "id": "w-147jj",
+  "number": "W-147JJ",
+  "title": "Broker's Statement of Fee Payment by Check",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/Verification/w_147jj.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FHEPS/W-147JJ.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Broker fee",
+  "filler": null
+ },
+ {
+  "id": "w-147m",
+  "number": "W-147M",
+  "title": "Landlord/Managing Agent's Statement (broker fee / rent in advance)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/Verification/w_147m.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Broker fee",
+  "filler": null
+ },
+ {
+  "id": "fia-1127d",
+  "number": "FIA-1127d",
+  "title": "Notice re Revised Storage Fee Process and Allowance Requirements",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/storage/FIA-1127d-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Storage grant",
+  "filler": null
+ },
+ {
+  "id": "fia-1127e",
+  "number": "FIA-1127e",
+  "title": "One-Time Approval of Storage Fees Grant for Storage Space Exceeding Limit",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "agency",
+   "applicant"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/storage/FIA-1127e-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Storage grant",
+  "filler": null
+ },
+ {
+  "id": "fia-1127g",
+  "number": "FIA-1127g",
+  "title": "Storage Inventory Sheet",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "third-party"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/storage/FIA-1127g-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Storage grant",
+  "filler": null
+ },
+ {
+  "id": "fia-1127i",
+  "number": "FIA-1127i",
+  "title": "Notice Regarding New Storage and Moving Fee Payments",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "one-shot-deal"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/sgdg/storage/FIA-1127i-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1C. HRA Emergency Assistance / One Shot Deal / Special Grants (Special Grant Document Guide)",
+  "notes": "Storage/moving",
+  "filler": null
+ },
+ {
+  "id": "hra-102c",
+  "number": "HRA-102c",
+  "title": "Request a Reasonable Accommodation",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-reasonable-accommodation"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/ada_forms/HRA-102c(E",
+   "https://www1.nyc.gov/assets/hra/downloads/pdf/services/ada_forms/HRA-102c(E"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1D. Disability Access / Reasonable Accommodation (HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-102d",
+  "number": "HRA-102d",
+  "title": "Request for Medical/Clinical Information",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "hra-reasonable-accommodation"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/ada_forms/HRA-102d_E.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/ada_forms/HRA-102D-LP.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1D. Disability Access / Reasonable Accommodation (HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-108",
+  "number": "HRA-108",
+  "title": "HIPAA Authorization",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-reasonable-accommodation"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/ada_forms/HRA-108_E.pdf",
+   "https://www1.nyc.gov/assets/hra/downloads/pdf/services/ada_forms/HRA-108-LP.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1D. Disability Access / Reasonable Accommodation (HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-102",
+  "number": "HRA-102",
+  "title": "Request an Appeal of a Reasonable Accommodation Determination",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-reasonable-accommodation"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/ada_forms/HRA-102_E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1D. Disability Access / Reasonable Accommodation (HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "brc-681a",
+  "number": "BRC-681A",
+  "title": "(ADA brochure. Title UNCERTAIN)",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-reasonable-accommodation"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/ada_forms/BRC-681A.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "1D. Disability Access / Reasonable Accommodation (HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "otda-online-fair-hearing-request",
+  "number": "(online)",
+  "title": "Online Fair Hearing Request",
+  "issuer": "OTDA OAH",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "fair-hearing"
+  ],
+  "urls": [
+   "https://errswebnet.otda.ny.gov/erequestform.aspx",
+   "https://otda.ny.gov/hearings/request/default.asp"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "1E. Fair Hearings and Conferences (OTDA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "otda-457-uncertain-title",
+  "number": "OTDA 457 (UNCERTAIN title)",
+  "title": "Fair hearing form, possibly the request form",
+  "issuer": "OTDA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "fair-hearing"
+  ],
+  "urls": [
+   "https://www.otda.ny.gov/hearings/forms/457.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "1E. Fair Hearings and Conferences (OTDA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "otda-4420-uncertain-title",
+  "number": "OTDA 4420 (UNCERTAIN title)",
+  "title": "Fair hearing form",
+  "issuer": "OTDA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "fair-hearing"
+  ],
+  "urls": [
+   "https://www.otda.ny.gov/hearings/forms/4420.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "1E. Fair Hearings and Conferences (OTDA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "doh-4220",
+  "number": "DOH-4220",
+  "title": "Access NY Health Care Application",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://Health.NY.Gov/forms/doh-4220.pdf",
+   "https://Health.ny.gov/forms/doh-4220_lp.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/micsa/Access%20NY%20Health%20Care%20Application%20DOH-4220.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Medicaid application (non-MAGI: 65+, blind/disabled, etc.)",
+  "filler": null
+ },
+ {
+  "id": "doh-5178a",
+  "number": "DOH-5178A",
+  "title": "Supplement A (Supplement to Access NY Health Care Application DOH-4220)",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://healthweb-back.health.ny.gov/forms/doh-5178a.pdf",
+   "https://healthweb-back.health.ny.gov/forms/doh-5178a_lp.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Resources (65+/blind/disabled, nursing home)",
+  "filler": null
+ },
+ {
+  "id": "doh-5247",
+  "number": "DOH-5247",
+  "title": "Medicaid Authorized Representative Designation/Change Request",
+  "issuer": "NYS DOH via HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/health/medicaid-change-request-doh-5247-english.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Authorized rep",
+  "filler": null
+ },
+ {
+  "id": "map-751k",
+  "number": "MAP-751K",
+  "title": "Consumer/Provider Request to Change Information on File (contact info)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/downloads/pdf/services/health/MAP-751K.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Address/phone change",
+  "filler": null
+ },
+ {
+  "id": "map-751w",
+  "number": "MAP-751W",
+  "title": "Consumer/Provider Request to Change Information on File (with documentation)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/health/MAP-751W.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Case changes",
+  "filler": null
+ },
+ {
+  "id": "map-2096p",
+  "number": "MAP-2096P",
+  "title": "Instructions to Complete the DAB Renewal Notification Form",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/health/MAP-2096p_(E"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Disabled/Aged/Blind renewal",
+  "filler": null
+ },
+ {
+  "id": "map-2161",
+  "number": "MAP-2161",
+  "title": "Applicant/Recipient Declaration Concerning LLR Income-Resources",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/health/MAP-2161-E-Applicant-Recipient-Declaration-Concerning-LLR-Income-Resources.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Legally responsible relatives",
+  "filler": null
+ },
+ {
+  "id": "map-2097v",
+  "number": "MAP-2097V",
+  "title": "Information About Parents or Spouses Not Living in the Household",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/health/MAP-2097v-English-Information-About-Parents-or-Spouses-Not-Living-in-the-Household.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "LLR",
+  "filler": null
+ },
+ {
+  "id": "map-3177",
+  "number": "MAP-3177",
+  "title": "Disability Determination Request",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/health/MAP-3177-E-Disability-Determinatin-Request.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Medicaid Buy-In for Working People with Disabilities / pooled trust 65+",
+  "filler": null
+ },
+ {
+  "id": "map-252",
+  "number": "MAP-252",
+  "title": "Medicaid Buy-In for Working People with Disabilities (info)",
+  "issuer": "HRA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/MAP-252.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "MBI-WPD",
+  "filler": null
+ },
+ {
+  "id": "m-11q-hcsp-m11-q",
+  "number": "M-11Q (HCSP-M11-Q)",
+  "title": "Medical Request for Home Care",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "provider",
+   "applicant"
+  ],
+  "processes": [
+   "medicaid-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/micsa/m_11q.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "2. Medicaid (NYS DOH, administered by HRA in NYC)",
+  "notes": "Home care / personal care; also HASA admission with home care",
+  "filler": null
+ },
+ {
+  "id": "hra-2010e",
+  "number": "HRA 2010e",
+  "title": "NYC Supportive Housing Application (electronic, submitted in CAPS to the HRA CAS/PACT unit)",
+  "issuer": "HRA / NYC CoC",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/site/hra/help/hra-2010-e.page",
+   "https://www.nyc.gov/site/hra/help/accessing-supportive-housing.page"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hipaa-authorization-2010e",
+  "number": "HIPAA authorization (2010e)",
+  "title": "Signed by applicant; agency keeps original",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "caps-consent-forms-2",
+  "number": "CAPS consent forms (2)",
+  "title": "(1) Confidential health information (MH, HIV, SUD); (2) other HRA records (CA, SNAP, DV shelter, APS)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "psychosocial-assessment",
+  "number": "Psychosocial assessment",
+  "title": "Required for all apps; dated within 6 months",
+  "issuer": "n/a",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/NYC%20CAPS%20FAQ%20_Updated%20September%202024.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "psychiatric-evaluation",
+  "number": "Psychiatric evaluation",
+  "title": "Required unless young adult/family without SMI, or Pop E/F without MH condition; within 6 months (6-12 months OK with same-clinician update plus original)",
+  "issuer": "n/a",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/Professions_to_complete_PE_September%202023.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "homeless-verification-letters",
+  "number": "Homeless verification letters",
+  "title": "On letterhead, dated: shelter name, staff name/title, stay dates; street = direct-observation letter with at least monthly contacts",
+  "issuer": "DHS/outreach/DICs",
+  "kind": "form",
+  "who": [
+   "provider",
+   "agency"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/Homeless%20Verification%20and%20Documentation%20Reference%20Sheet.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "sud-treatment-letter",
+  "number": "SUD treatment letter",
+  "title": "Dated within 30 days, showing 90 days of sobriety (Pop F)",
+  "issuer": "Treatment program",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ppd-physical",
+  "number": "PPD / physical",
+  "title": "Not needed for eligibility unless housing is based on a medical condition. May be required at placement.",
+  "issuer": "n/a",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "coordinated-assessment-survey",
+  "number": "Coordinated Assessment Survey",
+  "title": "CAPS survey (30 days to complete; valid 6 months)",
+  "issuer": "NYC CoC",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/CAS_Supportive%20Houing%20Application_training%20slides_CoC%207.27.22.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "standard-property-management-application-for-sup",
+  "number": "Standard Property Management Application for Supportive Housing (8/06/24)",
+  "title": "Leasing application at placement",
+  "issuer": "NYC CoC",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/Standard%20Property%20Management%20Application%20for%20Supportive%20Housing%20_Final%208.06.24",
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/Cover%20Letter%20for%20Supportive%20Housing%20Standard%20Application%20for%20Leasing%207-15-2024.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "caps-policies-and-procedures-oct-2023",
+  "number": "CAPS Policies and Procedures (Oct 2023)",
+  "title": "Policy",
+  "issuer": "NYC CoC",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/CAPS%20Policy%20and%20Procedure_October%202023_FINAL.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "supportive-housing-types-population-criteria",
+  "number": "Supportive Housing Types (population criteria)",
+  "title": "Guide",
+  "issuer": "NYC CoC",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/Supportive_Housing_Types_12921.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "nyc-coc-guide-to-supportive-housing-2022-faq-for",
+  "number": "NYC CoC Guide to Supportive Housing 2022 / FAQ for Clients / FAQ for Providers",
+  "title": "Guides",
+  "issuer": "NYC CoC",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/NYC%20CoC%20Guide%20to%20Supportive%20Housing%202022.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "3. Supportive Housing (HRA 2010e via CAPS / Coordinated Entry)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dhs-119",
+  "number": "DHS-119 (E)",
+  "title": "Record Release Authorization Form (Shelter History Letter or copy of case records)",
+  "issuer": "NYC Department of Homeless Services",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "dhs-single-adult-shelter",
+   "supportive-housing-2010e",
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/dhs-records-release-authorization-form.pdf"
+  ],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "Signature must be notarized or witnessed by shelter staff. The shelter history letter proves time homeless for supportive housing and CityFHEPS.",
+  "filler": "dhs-119-record-release"
+ },
+ {
+  "id": "dss-8h",
+  "number": "DSS-8h",
+  "title": "Cover Sheet (Only for Clients in Shelter)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider",
+   "agency"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8h-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8b",
+  "number": "DSS-8b",
+  "title": "Tenant Contact Information",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8b-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8d",
+  "number": "DSS-8d",
+  "title": "Room Rental Allocation Form (rooms only)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8d-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7p",
+  "number": "DSS-7p",
+  "title": "Program Participant Agreement",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-7p-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "w-137a",
+  "number": "W-137A",
+  "title": "Request for Emergency Assistance",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/w-137a-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7n",
+  "number": "DSS-7n",
+  "title": "CityFHEPS FAQ for Clients in Shelter",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-7n-(E"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7r",
+  "number": "DSS-7r",
+  "title": "CityFHEPS FAQ for Clients at Risk of Entering Shelter",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-7r-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7s",
+  "number": "DSS-7s",
+  "title": "CityFHEPS Modification Request",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-7s-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7e",
+  "number": "DSS-7e",
+  "title": "CityFHEPS Renewal Request",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-7e-E.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-7e-E-Large-Print.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7z",
+  "number": "DSS-7z",
+  "title": "CityFHEPS Renewal FAQ",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-7z-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8i",
+  "number": "DSS-8i",
+  "title": "CBO Cover Sheet",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8i-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8e",
+  "number": "DSS-8e",
+  "title": "Provider Verification of Eligibility",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8e-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7q",
+  "number": "DSS-7q",
+  "title": "Apartment and SRO Application",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-7q-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7o",
+  "number": "DSS-7o",
+  "title": "Room Application",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-7o-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-10-10a-10b",
+  "number": "DSS-10 / 10a / 10b",
+  "title": "Website Clearance Checklist / Apartment Review Checklist / Apartment Review Guidance",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider",
+   "agency"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-10-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-10c",
+  "number": "DSS-10c",
+  "title": "Apartment Walkthrough Outcome",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider",
+   "agency"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-10c-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-10k-10j",
+  "number": "DSS-10k / 10j",
+  "title": "Preclearance and Walkthrough FAQ; Using a G704 instead of Preclearance FAQ",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-10k.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hsu-apartment-review-list",
+  "number": "HSU Apartment Review List",
+  "title": "Mayor's Public Engagement Unit",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/mayorspeu/downloads/pdf/HSU-Apartment-Review-List.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8f",
+  "number": "DSS-8f",
+  "title": "Landlord Package for Apartment Rentals",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8f.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8g",
+  "number": "DSS-8g",
+  "title": "Landlord Package for Room and SRO Rentals",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8g.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-10p",
+  "number": "DSS-10p",
+  "title": "Landlord Package Guidance",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-10p.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-85d",
+  "number": "DSS-85d",
+  "title": "Authorized Point of Contact Designation Form",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-85d.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-145",
+  "number": "HRA-145",
+  "title": "Unit Hold Incentive Voucher",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "agency",
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/hra-145-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dhs-2",
+  "number": "DHS-2",
+  "title": "Unit Hold Incentive Voucher FAQ",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dhs-2-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-121",
+  "number": "HRA-121",
+  "title": "Broker's Request for Enhanced/Advance Fee Payment by Check",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/hra-121-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-10f",
+  "number": "DSS-10f",
+  "title": "Attestation of Compliance for Addressing Potential Lead-Based Paint Hazards",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-10f-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8q",
+  "number": "DSS-8q",
+  "title": "Utility Form for NYC Only",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-8q-(E"
+  ],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "xlsx",
+  "number": "(xlsx)",
+  "title": "Landlord Utility Calculator for NYC (CY2026)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/xls/fheps/landlord-utility-calculator.xlsx",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/max-rent-calculator.xlsx"
+  ],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8r",
+  "number": "DSS-8r",
+  "title": "CityFHEPS Payment Standards for NYC",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-8r-(E"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8j-dss-7y-dss-8z",
+  "number": "DSS-8j / DSS-7y / DSS-8z",
+  "title": "FAQ for Landlords and Brokers / FAQ for Leasing / Landlord and Property Owners FAQ (statewide)",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8j-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-7x",
+  "number": "DSS-7x",
+  "title": "CityFHEPS To-Stay Housing Checklist",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-7x.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-85",
+  "number": "DSS-85",
+  "title": "Change Requests for Rental Assistance Programs",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-85-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-85c",
+  "number": "DSS-85c",
+  "title": "Change in Tenancy",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/Change-in-Tenancy-DSS-85c.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-34",
+  "number": "DSS-34",
+  "title": "Rent Reasonableness FAQ",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-34-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-35",
+  "number": "DSS-35",
+  "title": "DSS Rent Comparable Form",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord",
+   "agency"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-35-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-14-14b-14n",
+  "number": "DSS-14 / 14b / 14n",
+  "title": "Special Supplemental Assistance Fund Claim Request / Contractor Damage and Repair Certification / Fact Sheet",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-14.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-9n",
+  "number": "DSS-9n",
+  "title": "(Statewide) CityFHEPS FAQ for Tenants",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-9n-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dhs-10h",
+  "number": "DHS-10h",
+  "title": "Apartment Review Checklist, Outside NYC",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider",
+   "agency"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DHS-10h-ARC-outside-NYC.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-8y",
+  "number": "DSS-8y",
+  "title": "Utility Form, Outside NYC",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "landlord"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/dss-8y-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dss-31",
+  "number": "DSS-31",
+  "title": "What You Should Know About FHEPS and CityFHEPS Shopping Letters and Utilities",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FHEPS/DSS-31-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4A. CityFHEPS",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-146a",
+  "number": "HRA-146a",
+  "title": "FHEPS Application",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider",
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FHEPS/HRA-146a-E_FILLABLE.pdf"
+  ],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "4B. FHEPS (state-funded; families with children or pregnancy on CA, so usually NOT available to single adults)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-146m",
+  "number": "HRA-146m",
+  "title": "FHEPS A Demographic Sheet",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/hra-146m-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4B. FHEPS (state-funded; families with children or pregnancy on CA, so usually NOT available to single adults)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-146n",
+  "number": "HRA-146n",
+  "title": "FHEPS B Demographic Sheet",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/hra-146n-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4B. FHEPS (state-funded; families with children or pregnancy on CA, so usually NOT available to single adults)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-146p",
+  "number": "HRA-146p",
+  "title": "Domestic Violence Action Form",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/hra-146p-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4B. FHEPS (state-funded; families with children or pregnancy on CA, so usually NOT available to single adults)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-146z",
+  "number": "HRA-146z",
+  "title": "FHEPS Payment Standards",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FHEPS/HRA_146z_E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4B. FHEPS (state-funded; families with children or pregnancy on CA, so usually NOT available to single adults)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-146r-146q",
+  "number": "HRA-146r / 146q",
+  "title": "FHEPS Client Fact Sheet / Landlord Fact Sheet",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "cityfheps-voucher"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/FHEPS/HRA-146r-E.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/HRA-146q-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4B. FHEPS (state-funded; families with children or pregnancy on CA, so usually NOT available to single adults)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "recert-package",
+  "number": "Recert package",
+  "title": "Recertification Package (continued occupancy) + cover page",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "nycha-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/recertification-package-continue-occupancy-english.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4D. HPD Section 8 (tenant-side forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "form-1",
+  "number": "Form 1",
+  "title": "Authorization for the Release of Information",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "nycha-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/authorization-release-information-english.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4D. HPD Section 8 (tenant-side forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "form-4",
+  "number": "Form 4",
+  "title": "Verification of Wages",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "third-party"
+  ],
+  "processes": [
+   "nycha-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/verification-wages-english.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4D. HPD Section 8 (tenant-side forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "form-5",
+  "number": "Form 5",
+  "title": "Verification of Assets",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "third-party"
+  ],
+  "processes": [
+   "nycha-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/verification-assets-english.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4D. HPD Section 8 (tenant-side forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "form-6-7",
+  "number": "Form 6 / 7",
+  "title": "Declaration of Un-Reimbursed Medical / Disability Expenses",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "nycha-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/declaration-unreimbursed-medical-english.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4D. HPD Section 8 (tenant-side forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "form-10",
+  "number": "Form 10",
+  "title": "Debts Owed to Public Housing Agencies and Terminations",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "nycha-application"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/debts-owed-to-public-housing-english.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "4D. HPD Section 8 (tenant-side forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "dhs-13",
+  "number": "DHS-13",
+  "title": "Reasonable Accommodation Request Form",
+  "issuer": "DHS",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "dhs-single-adult-shelter",
+   "hasa-services"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/DHS-13-Reasonable-Accommodation-Request-Form_English.pdf",
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/dhs-13-ra-request-form.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "fly-1053",
+  "number": "FLY-1053",
+  "title": "Reasonable Accommodation Request flyer",
+  "issuer": "DHS/MOPD",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "dhs-single-adult-shelter",
+   "hasa-services"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/dhs/downloads/pdf/RAR-Flyer-FLY-1053-(E"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "fly-1052",
+  "number": "FLY-1052",
+  "title": "HIPAA Information Guide flyer",
+  "issuer": "DHS/MOPD",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "dhs-single-adult-shelter",
+   "hasa-services"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/dhs/downloads/pdf/HIPA-Release-Flyer-FLY-1052-(E"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "brc-1062",
+  "number": "BRC-1062",
+  "title": "DHS brochure (title UNCERTAIN)",
+  "issuer": "DHS",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "dhs-single-adult-shelter",
+   "hasa-services"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/brc-1062-e.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "w-488x",
+  "number": "W-488X",
+  "title": "Request for Program Admission (HASA admission determination)",
+  "issuer": "HRA HASA",
+  "kind": "form",
+  "who": [
+   "provider",
+   "applicant"
+  ],
+  "processes": [
+   "dhs-single-adult-shelter",
+   "hasa-services"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/hasa/W488X.PDF"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "m-11q",
+  "number": "M-11Q",
+  "title": "Medical Request for Home Care (HASA with home care)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "dhs-single-adult-shelter",
+   "hasa-services"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/micsa/m_11q.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "doh-5055",
+  "number": "DOH-5055",
+  "title": "Health Home Patient Information Sharing Consent",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "health-home-enrollment",
+   "adult-spoa-referral"
+  ],
+  "urls": [
+   "https://Health.ny.gov/forms/doh-5055.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "doh-5058",
+  "number": "DOH-5058",
+  "title": "Health Home Patient Information Sharing Withdrawal of Consent",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "health-home-enrollment",
+   "adult-spoa-referral"
+  ],
+  "urls": [
+   "https://www.health.ny.gov/forms/doh-5058_with_e-sign.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "doh-5059",
+  "number": "DOH-5059",
+  "title": "Health Home Opt-Out Form",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "health-home-enrollment",
+   "adult-spoa-referral"
+  ],
+  "urls": [
+   "https://healthweb-back.health.ny.gov/health_care/medicaid/program/medicaid_health_homes/forms/"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "doh-5201",
+  "number": "DOH-5201",
+  "title": "Health Home consent form for children (HHSC). Not used for adults",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "health-home-enrollment",
+   "adult-spoa-referral"
+  ],
+  "urls": [
+   "https://healthweb-back.health.ny.gov/forms/doh-5201.pdf",
+   "https://www.health.Ny.gov/forms/doh-5201_fillable_hc.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "guide",
+  "number": "(guide)",
+  "title": "HH0009 PHI and Consent Policy",
+  "issuer": "NYS DOH",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "health-home-enrollment",
+   "adult-spoa-referral",
+   "idnyc"
+  ],
+  "urls": [
+   "https://healthweb-back.health.ny.gov/health_care/medicaid/program/medicaid_health_homes/policy/docs/hh0009_phi_and_consent_policy.pdf",
+   "https://www.nyc.gov/assets/doh/downloads/pdf/home/2023-consolidated-supportive-housing-guidance.pdf",
+   "https://www.nyc.gov/assets/doh/downloads/pdf/home/guidance-supportive-housing-tenant-apt-viewing.pdf",
+   "https://www.nyc.gov/assets/idnyc/downloads/pdf/idnyc_applicant_document_guide-Rev072025.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "adult-spoa-referral",
+  "number": "Adult SPOA referral",
+  "title": "SPOA Referrals Portal (via NYCID). Requires a recent psychiatric evaluation, recent psychosocial, and client consent",
+  "issuer": "NYC DOHMH",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "health-home-enrollment",
+   "adult-spoa-referral"
+  ],
+  "urls": [
+   "https://www.nyc.gov/site/doh/providers/resources/mental-illness-single-point-of-access.page"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ldss-3421",
+  "number": "LDSS-3421",
+  "title": "HEAP Application (Home Energy Assistance Program)",
+  "issuer": "OTDA / HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "heap-energy-assistance"
+  ],
+  "urls": [
+   "https://otda.ny.gov/Programs/applications/3421.pdf",
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/energy_assistance/LDSS-3421.pdf",
+   "https://www.otda.ny.gov/programs/applications/3421-LP.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ldss-4735",
+  "number": "LDSS-4735",
+  "title": "Keep the Heat On With HEAP (info)",
+  "issuer": "OTDA",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "heap-energy-assistance"
+  ],
+  "urls": [
+   "https://www1.nyc.gov/assets/hra/ACCESSHRA/pdf/cakit/LDSS-4735.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "idnyc-1b",
+  "number": "IDNYC-1b",
+  "title": "IDNYC Application (14 and older)",
+  "issuer": "HRA (IDNYC)",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "idnyc"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/idnyc/downloads/pdf/application-materials/IDNYC-1b-IDNYC-14-and-Older-Application-English.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "idnyc-8",
+  "number": "IDNYC-8",
+  "title": "Letter from Homeless Services Provider (omit address from card)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "idnyc"
+  ],
+  "urls": [
+   "https://maps.nyc.gov/assets/idnyc/downloads/2018-pdfs/applications/idnyc-8-letter-from-homeless-services-provider-use-to-omit-address-from-card.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "idnyc-9",
+  "number": "IDNYC-9",
+  "title": "Letter from Homeless Services Provider (permission to use care-of address)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "idnyc"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/idnyc/downloads/2018-pdfs/applications/idnyc-9-letter-from-homeless-services-provider-permission-to-use-care-of-address.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "idnyc-13",
+  "number": "IDNYC-13",
+  "title": "Caretaker and Residency Letter (residential care facility)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "idnyc"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/idnyc/downloads/2018-pdfs/applications/idnyc-13-caretaker-and-residency-letter-for-applicant-of-any-age-who-lives-in-a-residential-care-facility.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "idnyc-15",
+  "number": "IDNYC-15",
+  "title": "Caretaker letter (OPWDD/OMH/DOH/DOHMH services)",
+  "issuer": "HRA",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "idnyc"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/idnyc/downloads/2018-pdfs/applications/idnyc-15-caretaker-letter-for-applicant-of-any-age-who-receives-services-from-nys-opwdd-nys-omh-nys-doh-nyc-dohmh-or-one-of-their-providers.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ff-14",
+  "number": "FF-14",
+  "title": "Fair Fares Suggested Document List",
+  "issuer": "NYC (Fair Fares)",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "fair-fares"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/fairfares/downloads/pdf/FF-14-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ff-17a",
+  "number": "FF-17a",
+  "title": "Fair Fares form (title UNCERTAIN)",
+  "issuer": "NYC",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "fair-fares"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/fairfares/downloads/pdf/FF-17a-E.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "mv-44",
+  "number": "MV-44",
+  "title": "Application for Permit, Driver License or Non-Driver ID Card",
+  "issuer": "NYS DMV",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "replace-id-documents"
+  ],
+  "urls": [
+   "https://dmv.ny.gov/forms/mv44.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "id-44",
+  "number": "ID-44",
+  "title": "Proofs of Identity (DMV document point chart)",
+  "issuer": "NYS DMV",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "replace-id-documents"
+  ],
+  "urls": [
+   "https://www.saratogacountyny.gov/wp/wp-content/uploads/2024/04/DMV-Form-ID44.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "doh-4380",
+  "number": "DOH-4380",
+  "title": "Application for Copy of Birth Certificate (NYS, outside NYC births)",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "replace-id-documents"
+  ],
+  "urls": [
+   "https://Health.NY.Gov/forms/doh-4380.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ss-5",
+  "number": "SS-5",
+  "title": "Application for a Social Security Card",
+  "issuer": "SSA (federal)",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "replace-id-documents"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ss-5fs.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "7. Utilities, IDs, Transit, Vital Records",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-8000",
+  "number": "SSA-8000",
+  "title": "Application for SSI",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://soarworks.samhsa.gov/article/ssa-forms-and-resources"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-16",
+  "number": "SSA-16",
+  "title": "Application for Disability Insurance Benefits (SSDI)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-3368",
+  "number": "SSA-3368",
+  "title": "Disability Report - Adult",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-3373",
+  "number": "SSA-3373",
+  "title": "Function Report - Adult",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "Flat DDS copy: library/ssa-3373-bk-dds-copy via flatform.py.",
+  "filler": "ssa-3373-bk"
+ },
+ {
+  "id": "ssa-827",
+  "number": "SSA-827",
+  "title": "Authorization to Disclose Information to SSA",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/disability/professionals/ssa827_informationpage.htm"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": "ssa-827"
+ },
+ {
+  "id": "ssa-1696",
+  "number": "SSA-1696",
+  "title": "Appointment of Representative",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": "ssa-1696"
+ },
+ {
+  "id": "ssa-1699",
+  "number": "SSA-1699",
+  "title": "Registration for Appointed Representative Services",
+  "issuer": "",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ha-501",
+  "number": "HA-501",
+  "title": "Request for Hearing by Administrative Law Judge",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ha-501.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-3441",
+  "number": "SSA-3441",
+  "title": "Disability Report - Appeal",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://ssa.gov/forms/ssa-3441.html"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-561",
+  "number": "SSA-561",
+  "title": "Request for Reconsideration (URL not verified; UNCERTAIN)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "8. Federal SSA Forms Used by NY Disability Advocates (reference)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "photo-id-idnyc-nys-non-driver-id-passport-consul",
+  "number": "Photo ID (IDNYC, NYS non-driver ID, passport, consular ID), birth certificate, SS card",
+  "title": "All (CA/SNAP, Medicaid, shelter, CityFHEPS, NYCHA/HPD, supportive housing leasing)",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "All (CA/SNAP, Medicaid, shelter, CityFHEPS, NYCHA/HPD, supportive housing leasing)",
+  "filler": null
+ },
+ {
+  "id": "proof-of-address-or-homelessness-dhs-shelter-his",
+  "number": "Proof of address or homelessness: DHS Shelter History Letter (via DHS-119), shelter letter on letterhead, street outreach/DIC direct-observation letter",
+  "title": "CA, 2010e/CAPS, chronic homelessness, IDNYC (IDNYC-8/9)",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "CA, 2010e/CAPS, chronic homelessness, IDNYC (IDNYC-8/9)",
+  "filler": null
+ },
+ {
+  "id": "income-proof-pay-stubs-w-532-employer-letter-ssa",
+  "number": "Income proof: pay stubs, W-532 employer letter, SSA/SSI award letter (my Social Security benefit letter), pension letter, unemployment statement, zero-income statement",
+  "title": "CA/SNAP, Medicaid, CityFHEPS, Section 8, Fair Fares, Housing Connect",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "CA/SNAP, Medicaid, CityFHEPS, Section 8, Fair Fares, Housing Connect",
+  "filler": null
+ },
+ {
+  "id": "resources-bank-statements",
+  "number": "Resources: bank statements",
+  "title": "CA, Medicaid (DOH-5178A), Section 8",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "CA, Medicaid (DOH-5178A), Section 8",
+  "filler": null
+ },
+ {
+  "id": "housing-costs-lease-rent-receipts-landlord-lette",
+  "number": "Housing costs: lease, rent receipts, landlord letter (W-147), utility bills",
+  "title": "CA shelter allowance, One Shot Deal, SNAP shelter deduction",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "CA shelter allowance, One Shot Deal, SNAP shelter deduction",
+  "filler": null
+ },
+ {
+  "id": "eviction-court-papers-rent-demand-rent-breakdown",
+  "number": "Eviction/court papers, rent demand, rent breakdown, stipulation",
+  "title": "One Shot Deal, CityFHEPS at risk, FHEPS",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "One Shot Deal, CityFHEPS at risk, FHEPS",
+  "filler": null
+ },
+ {
+  "id": "medical-clinical-psychiatric-evaluation-and-psyc",
+  "number": "Medical/clinical: psychiatric evaluation and psychosocial (within 6 months), HRA-102d, FIA-1021w, M-11Q, SSA medical records, PPD/physical at placement",
+  "title": "RA, ABAWD exemption, WeCARE, 2010e, SPOA, home care, SSI",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "RA, ABAWD exemption, WeCARE, 2010e, SPOA, home care, SSI",
+  "filler": null
+ },
+ {
+  "id": "hra-determination-approval-letters-2010e-approva",
+  "number": "HRA determination/approval letters (2010e approval letter, CityFHEPS shopping letter, CA budget/notice)",
+  "title": "Housing placement, fair hearings",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "Housing placement, fair hearings",
+  "filler": null
+ },
+ {
+  "id": "immigration-documents-green-card-i-94-ead",
+  "number": "Immigration documents (green card, I-94, EAD)",
+  "title": "CA, SNAP, Medicaid eligibility",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "CA, SNAP, Medicaid eligibility",
+  "filler": null
+ },
+ {
+  "id": "notices-of-decision-case-closing-reduction-notic",
+  "number": "Notices of decision (case closing/reduction notices)",
+  "title": "Fair hearing requests (attach the notice)",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "Fair hearing requests (attach the notice)",
+  "filler": null
+ },
+ {
+  "id": "sud-treatment-letter-within-30-days-90-days-of-s",
+  "number": "SUD treatment letter (within 30 days, 90 days of sobriety)",
+  "title": "2010e Pop F",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "2010e Pop F",
+  "filler": null
+ },
+ {
+  "id": "health-insurance-cards-medicaid-cbic",
+  "number": "Health insurance cards (Medicaid/CBIC)",
+  "title": "Shelter intake, Health Home",
+  "issuer": "",
+  "kind": "document",
+  "who": [],
+  "processes": [
+   "document-first-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents These Processes Require",
+  "notes": "Shelter intake, Health Home",
+  "filler": null
+ },
+ {
+  "id": "ssa-1694",
+  "number": "SSA-1694",
+  "title": "Entity Registration and Taxpayer Information",
+  "issuer": "",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A1. Representation and fees",
+  "notes": "Law firms and legal services entities",
+  "filler": null
+ },
+ {
+  "id": "ssa-1693",
+  "number": "SSA-1693",
+  "title": "Fee Agreement for Representation before SSA",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ssa-1693.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A1. Representation and fees",
+  "notes": "Fee-agreement process (optional SSA version; many firms use their own agreement)",
+  "filler": null
+ },
+ {
+  "id": "ssa-1560",
+  "number": "SSA-1560",
+  "title": "Petition to Obtain Approval of a Fee for Representing a Claimant",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "representative",
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A1. Representation and fees",
+  "notes": "Fee-petition process",
+  "filler": null
+ },
+ {
+  "id": "ssa-1560a",
+  "number": "SSA-1560A",
+  "title": "Authorization to Charge and Collect a Fee",
+  "issuer": "",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A1. Representation and fees",
+  "notes": "Fee petition outcome",
+  "filler": null
+ },
+ {
+  "id": "ssa-1128-ssa-1129-ssa-1178",
+  "number": "SSA-1128 / SSA-1129 / SSA-1178",
+  "title": "Representative Involved / Representative Fee Case Past-due Benefits Summary / Evaluation of Fee Petition",
+  "issuer": "",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A1. Representation and fees",
+  "notes": "Context only",
+  "filler": null
+ },
+ {
+  "id": "ssa-8000-bk",
+  "number": "SSA-8000-BK",
+  "title": "Application for Supplemental Security Income",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "SSI",
+  "filler": null
+ },
+ {
+  "id": "ssa-8001",
+  "number": "SSA-8001",
+  "title": "Application for SSI (Deferred or Abbreviated)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "SSI",
+  "filler": null
+ },
+ {
+  "id": "ssa-3367",
+  "number": "SSA-3367",
+  "title": "Disability Report – Field Office",
+  "issuer": "",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Context",
+  "filler": null
+ },
+ {
+  "id": "ssa-3368-bk",
+  "number": "SSA-3368-BK",
+  "title": "Disability Report – Adult",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Core claim document: conditions, providers, meds, tests, work",
+  "filler": null
+ },
+ {
+  "id": "ssa-3369-bk",
+  "number": "SSA-3369-BK",
+  "title": "Work History Report",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Past relevant work. Since 2024 it looks back 5 years, not 15 (see note A6)",
+  "filler": null
+ },
+ {
+  "id": "ssa-3373-bk",
+  "number": "SSA-3373-BK",
+  "title": "Function Report – Adult",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ssa-3373-bk.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Activities of daily living",
+  "filler": null
+ },
+ {
+  "id": "ssa-3380-bk",
+  "number": "SSA-3380-BK",
+  "title": "Function Report – Adult – Third Party",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "third-party"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://ssa.gov/forms/ssa-3380.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Collateral account of daily activities",
+  "filler": null
+ },
+ {
+  "id": "ssa-3288",
+  "number": "SSA-3288",
+  "title": "Consent for Release of Information (SSA records released to a third party)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Lets a rep, caseworker, or housing provider get SSA records such as benefit letters",
+  "filler": null
+ },
+ {
+  "id": "ssa-821",
+  "number": "SSA-821",
+  "title": "Work Activity Report – Employee",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Work after onset, SGA questions",
+  "filler": null
+ },
+ {
+  "id": "ssa-820",
+  "number": "SSA-820",
+  "title": "Work Activity Report – Self-Employed Person",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Self-employment",
+  "filler": null
+ },
+ {
+  "id": "ssa-4814",
+  "number": "SSA-4814",
+  "title": "Medical Report on Adult with Allegation of HIV Infection",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "HIV claims (pairs with HASA / DOH-2557)",
+  "filler": null
+ },
+ {
+  "id": "ssa-787",
+  "number": "SSA-787",
+  "title": "Physician's/Medical Officer's Statement of Patient's Capability to Manage Benefits",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Capability / rep payee",
+  "filler": null
+ },
+ {
+  "id": "ssa-11",
+  "number": "SSA-11",
+  "title": "Request to be Selected as Payee",
+  "issuer": "",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "A2. Applications and initial claim",
+  "notes": "Representative payee",
+  "filler": null
+ },
+ {
+  "id": "ssa-795",
+  "number": "SSA-795",
+  "title": "Statement of Claimant or Other Person",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "third-party"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://SSA.gov/forms/ssa-795.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A2. Applications and initial claim",
+  "notes": "Free-form sworn statement: explanations, onset, homelessness, why records are missing",
+  "filler": null
+ },
+ {
+  "id": "ssa-561-u2",
+  "number": "SSA-561-U2",
+  "title": "Request for Reconsideration",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "First appeal (60 days + 5 mailing)",
+  "filler": null
+ },
+ {
+  "id": "ssa-3441-bk",
+  "number": "SSA-3441-BK",
+  "title": "Disability Report – Appeal",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ssa-3441.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "Filed with reconsideration and hearing requests",
+  "filler": null
+ },
+ {
+  "id": "ssa-789",
+  "number": "SSA-789",
+  "title": "Request for Reconsideration – Disability Cessation (Right to Appear)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "CDR cessation appeal (request within 10 days to keep benefits)",
+  "filler": null
+ },
+ {
+  "id": "ssa-773-u4-ssa-769-u4",
+  "number": "SSA-773-U4 / SSA-769-U4",
+  "title": "Waiver of Right to Appear – Disability Hearing / Request for Change in Time/Place of Disability Hearing",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "Cessation hearing (DHO)",
+  "filler": null
+ },
+ {
+  "id": "ha-501-u5",
+  "number": "HA-501-U5",
+  "title": "Request for Hearing by Administrative Law Judge",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ha-501.html"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "ALJ hearing",
+  "filler": null
+ },
+ {
+  "id": "ha-4608",
+  "number": "HA-4608",
+  "title": "Waiver of Your Right to Personal Appearance Before a Judge",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ha-4608.html"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "Rare; on-the-record decision without appearance",
+  "filler": null
+ },
+ {
+  "id": "ha-4631",
+  "number": "HA-4631",
+  "title": "Claimant's Recent Medical Treatment",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ha-4631.html"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "Pre-hearing update",
+  "filler": null
+ },
+ {
+  "id": "ha-4632",
+  "number": "HA-4632",
+  "title": "Claimant's Medications",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://ssa.gov/forms/ha-4632.html"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "Pre-hearing update",
+  "filler": null
+ },
+ {
+  "id": "ha-4633",
+  "number": "HA-4633",
+  "title": "Claimant's Work Background",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://ssa.gov/forms/ha-4633.html"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "Pre-hearing update",
+  "filler": null
+ },
+ {
+  "id": "ha-520",
+  "number": "HA-520",
+  "title": "Request for Review of Hearing Decision/Order",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ha-520.html"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A3. Appeals",
+  "notes": "Appeals Council",
+  "filler": null
+ },
+ {
+  "id": "ha-539",
+  "number": "HA-539",
+  "title": "Notice Regarding Substitution of Party Upon Death of Claimant",
+  "issuer": "",
+  "kind": "guide",
+  "who": [],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "A3. Appeals",
+  "notes": "Only if the claimant dies",
+  "filler": null
+ },
+ {
+  "id": "no-ssa-form",
+  "number": "(no SSA form)",
+  "title": "Pre-hearing brief / OTR request letter; 5-day evidence rule letter (20 CFR 404.935 / 416.1435)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "A3. Appeals",
+  "notes": "Hearing practice",
+  "filler": null
+ },
+ {
+  "id": "ha-1151",
+  "number": "HA-1151",
+  "title": "Medical Source Statement of Ability to Do Work-Related Activities (Physical)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A4. Medical source statements (RFC forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ha-1152",
+  "number": "HA-1152",
+  "title": "Medical Source Statement of Ability to Do Work-Related Activities (Mental)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A4. Medical source statements (RFC forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "firm-clinic-rfc-questionnaires",
+  "number": "Firm/clinic RFC questionnaires",
+  "title": "Physical RFC, Mental RFC/Mental Impairment Questionnaire, plus condition-specific forms: headache/migraine, seizure, pain, fibromyalgia, COPD, cardiac, HIV, IBD, PTSD, bipolar/schizophrenia, intellect",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "A4. Medical source statements (RFC forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "soar-medical-summary-report-msr",
+  "number": "SOAR Medical Summary Report (MSR)",
+  "title": "SAMHSA SOAR model",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://soarworks.samhsa.gov"
+  ],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "A4. Medical source statements (RFC forms)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-454-bk",
+  "number": "SSA-454-BK",
+  "title": "Continuing Disability Review Report",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [
+   "https://www.ssa.gov/forms/ssa-454-bk.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A5. Post-entitlement, CDRs, overpayments",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-455",
+  "number": "SSA-455",
+  "title": "Disability Update Report (short CDR mailer)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "A5. Post-entitlement, CDRs, overpayments",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-632-bk",
+  "number": "SSA-632-BK",
+  "title": "Request for Waiver of Overpayment Recovery or Change in Repayment Rate",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "representative"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "A5. Post-entitlement, CDRs, overpayments",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-634",
+  "number": "SSA-634",
+  "title": "Request for Change in Overpayment Recovery Rate",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "A5. Post-entitlement, CDRs, overpayments",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-8240",
+  "number": "SSA-8240",
+  "title": "Authorization for the SSA to Obtain Personal Information (SSI financial records)",
+  "issuer": "",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "A5. Post-entitlement, CDRs, overpayments",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ssa-1610-iar-authorization",
+  "number": "SSA-1610 / IAR authorization",
+  "title": "Interim Assistance Reimbursement: SSI retro paid to HRA. In NYC the authorization is signed as part of the Cash Assistance application (HRA DFRP-102 FAQ)",
+  "issuer": "",
+  "kind": "guide",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "ssa-disability-with-representative"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "A5. Post-entitlement, CDRs, overpayments",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "nylag-disability-advocacy-project-https-nylag-or",
+  "number": "",
+  "title": "NYLAG – Disability Advocacy Project (https://nylag.org/dap/)",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [
+   "https://nylag.org/dap/"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "C. NY legal services organizations: what they request",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "legal-services-nyc",
+  "number": "",
+  "title": "Legal Services NYC",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [
+   "https://www.legalservicesnyc.org/resources/how-can-i-obtain-supplemental-security-income-ssi-social-security-disability-ssd-benefits/"
+  ],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "C. NY legal services organizations: what they request",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "legal-aid-society-civil-practice-disability-advo",
+  "number": "",
+  "title": "Legal Aid Society – Civil Practice (Disability Advocacy / Health Law, Homeless Rights)",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "C. NY legal services organizations: what they request",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "mobilization-for-justice-formerly-mfy-legal-serv",
+  "number": "",
+  "title": "Mobilization for Justice (formerly MFY Legal Services)",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "C. NY legal services organizations: what they request",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "urban-justice-center-mental-health-project-safet",
+  "number": "",
+  "title": "Urban Justice Center – Mental Health Project / Safety Net Project",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "C. NY legal services organizations: what they request",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "disability-rights-new-york-drny-ny-s-protection",
+  "number": "",
+  "title": "Disability Rights New York (DRNY, NY's Protection & Advocacy)",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "C. NY legal services organizations: what they request",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hra-disability-advocacy-ssi-advocacy-contractors",
+  "number": "",
+  "title": "HRA Disability Advocacy / SSI advocacy contractors (for Cash Assistance recipients)",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "C. NY legal services organizations: what they request",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "caps-participant-consent-signed-before-any-data",
+  "number": "CAPS Participant Consent (signed before any data is collected; covers the Coordinated Assessment Survey and the application)",
+  "title": "Two consents: (1) confidential health information including MH and SUD records; (2) other HRA records (CA, SNAP, DV shelter, APS). The consent also gives access to approvals from the last 5 years",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "nyc-supportive-housing-application",
+  "number": "NYC Supportive Housing Application",
+  "title": "Must be completed within 30 days of starting. HRA usually decides in 1–3 business days",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "mental-health-report-in-system",
+  "number": "Mental Health Report (in-system)",
+  "title": "Needs an underlying psych eval from the last 6 months",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "homeless-verification-letter-s",
+  "number": "Homeless Verification Letter(s)",
+  "title": "See D3",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "housing-history",
+  "number": "Housing history",
+  "title": "4-year calendar with no gaps",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "substance-use-treatment-letter-if-relevant",
+  "number": "Substance use treatment letter (if relevant)",
+  "title": "Dated within 30 days of the application; shows 90+ days of sobriety (only for program types that require it)",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "residential-treatment-verification-letter",
+  "number": "Residential treatment verification letter",
+  "title": "If the client was in residential treatment",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "medical-documents",
+  "number": "Medical documents",
+  "title": "Optional",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [
+   "provider"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "nyc-15-15-consent",
+  "number": "NYC 15/15 consent",
+  "title": "Only if the applicant answers yes",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "name-change-documents",
+  "number": "Name change documents",
+  "title": "Include if applicable",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "vital-records",
+  "number": "Vital records",
+  "title": "Not needed for the determination (HRA repository copies are OK). Only head-of-household eligibility documents",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "determination-letter",
+  "number": "Determination letter",
+  "title": "Approval valid 1 year. Resubmit within 30 days of the determination, or file a new application. If it expires before placement, a new application with updated documents is required",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "determination-includes-the-standardized-vulnerab",
+  "number": "Determination includes the Standardized Vulnerability Assessment (SVA) summary and a Homeless History Report",
+  "title": "–",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D1. Application stage (CAPS, run by DSS/HRA)",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "interview-rule",
+  "number": "Interview rule",
+  "title": "Three candidates are scheduled per vacancy; the provider interviews all three and accepts one. Results go into CAPS within 2 business days. Rejections must be limited, documented, and approved by the ",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hpd-placement-guidance",
+  "number": "HPD placement guidance",
+  "title": "Collect the minimum documents needed. No credit, housing-court, or criminal background questions on third-party management applications. In-person unit viewing before lease signing",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hpd/downloads/pdfs/services/supportive-housing-lacement-guidance.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "supportive-housing-standard-application-for-leas",
+  "number": "Supportive Housing Standard Application (for leasing), 7/15/2024",
+  "title": "Sections: name/address, household, income and assets, signatures. Assets under $5,000: self-certification. Over $5,000: 6 months of checking statements. Medical certification for accessible-unit reque",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/Supportive%20Housing%20Standard%20%20Application%20for%20Leasing%20Form%207.15.2024.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "lease-up-documents",
+  "number": "Lease-up documents",
+  "title": "Government photo ID; income and assets (bank statements, award letters); proof of SSN or alternative; proof of DOB and citizenship/eligible immigration (birth certificate/passport); prior tax returns ",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "hpd-hdc-rental-subsidy-tax-credit-documentation",
+  "number": "HPD/HDC Rental Subsidy & Tax Credit documentation chart",
+  "title": "Lists the documents needed for each subsidy type",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/doh/downloads/pdf/home/hpd-hdc-rental-subsidy-tax-code-chart.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "program-specific",
+  "number": "Program-specific",
+  "title": "Annual physical and/or PPD/TB result, vital documents. Varies by program. Confirm with the provider",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "move-in",
+  "number": "Move-in",
+  "title": "Utilities in the tenant's name; HRA one-shot/move-in CA (up to 30 days); first month's share and security deposit",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "federal-subsidy-forms-section-8-coc-811-units",
+  "number": "Federal subsidy forms (Section 8 / CoC / 811 units)",
+  "title": "HUD-9886 Authorization for Release of Information/Privacy Act Notice; HUD-92006 Supplement to Application for Federally Assisted Housing (emergency contact); HUD-52675 Debts Owed to PHAs & Termination",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "ehv-section-8-documents-nyc",
+  "number": "EHV/Section 8 documents (NYC)",
+  "title": "DOB proof, photo ID (or signed statement), SSN proof, immigration documents (I-551, I-94, etc.), income for each source (pay stubs, award letters, WMS printout, PA budget letter), assets, EHV Referral",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/EHV-required-documents.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "disability-verification-for-accessible-units-rea",
+  "number": "Disability verification for accessible units / reasonable accommodation",
+  "title": "Medical professional certification",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "supportive-housing-tenant-s-notice-of-rights-det",
+  "number": "Supportive Housing Tenant's Notice of Rights; Determination Letter Guide",
+  "title": "Referenced by the NYC CoC",
+  "issuer": "",
+  "kind": "requirement",
+  "who": [],
+  "processes": [
+   "supportive-housing-2010e"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "D2. Referral, interview, lease-up",
+  "notes": "",
+  "filler": null
+ },
+ {
+  "id": "oca-official-form-960",
+  "number": "OCA Official Form 960",
+  "title": "Authorization for Release of Health Information Pursuant to HIPAA",
+  "issuer": "NYS Unified Court System",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Standard NY HIPAA release accepted by most providers. Item 9(a) has initials for alcohol/drug treatment, mental health (not psychotherapy notes), and HIV. Item 9(b) authorizes discussion with an attorney or government agency",
+  "filler": null
+ },
+ {
+  "id": "doh-2557",
+  "number": "DOH-2557",
+  "title": "Authorization for Release of Health Information and Confidential HIV Related Information",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "PHL Art. 27-F HIV disclosures (HASA, SSA-4814 claims)",
+  "filler": null
+ },
+ {
+  "id": "doh-5032",
+  "number": "DOH-5032",
+  "title": "Authorization for Release of Health Information (Including Alcohol/Drug Treatment and Mental Health Information) and Confidential HIV/AIDS Related Information",
+  "issuer": "NYS DOH",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Combined release covering 27-F and Part 2",
+  "filler": null
+ },
+ {
+  "id": "doh-5055-doh-5058-doh-5059",
+  "number": "DOH-5055 / DOH-5058 / DOH-5059",
+  "title": "Health Home Patient Information Sharing Consent / Withdrawal of Consent / Health Home Opt-Out",
+  "issuer": "NYS DOH (Medicaid Health Homes)",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Care management info sharing",
+  "filler": null
+ },
+ {
+  "id": "omh-11-omh-11c",
+  "number": "OMH 11 / OMH 11C",
+  "title": "Authorization for Release of Information (OMH)",
+  "issuer": "NYS OMH",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "E. Releases and consents used in NY",
+  "notes": "MH records (MHL 33.13) from OMH facilities",
+  "filler": null
+ },
+ {
+  "id": "psyckes-consent",
+  "number": "PSYCKES consent",
+  "title": "PSYCKES Consent Form",
+  "issuer": "OMH",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Medicaid clinical data sharing among providers",
+  "filler": null
+ },
+ {
+  "id": "oasas-trs-51-and-other-trs-consents-e-g-trs-49-t",
+  "number": "OASAS TRS-51 (and other TRS consents, e.g., TRS-49, TRS-62)",
+  "title": "OASAS 42 CFR Part 2–compliant consent for SUD records",
+  "issuer": "OASAS",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "E. Releases and consents used in NY",
+  "notes": "SUD records for SSA claims, housing applications",
+  "filler": null
+ },
+ {
+  "id": "42-cfr-part-2",
+  "number": "42 CFR Part 2",
+  "title": "Federal SUD confidentiality. The 2024 final rule allows a single consent for treatment, payment, and operations (TPO) and aligns with HIPAA. Compliance date Feb 16, 2026",
+  "issuer": "HHS/SAMHSA",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "uncertain",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Consents for SUD records need Part 2 elements",
+  "filler": null
+ },
+ {
+  "id": "dhs-119-e-rev-09-29-2022",
+  "number": "DHS-119 (E) (rev. 09/29/2022)",
+  "title": "Record Release Authorization Form: releases a Shelter History Letter or case records to the client or a representative. Client can withhold medical/psych, HIV, SUD, DV information",
+  "issuer": "NYC DHS",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/dhs-records-release-authorization-form.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Shelter history for SSA (homelessness, onset, collateral) and supportive housing",
+  "filler": null
+ },
+ {
+  "id": "hra-authorization-for-release-of-health-informat",
+  "number": "HRA Authorization for Release of Health Information",
+  "title": "HRA's version of the HIPAA release",
+  "issuer": "NYC HRA",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/hra/downloads/pdf/services/faq/authorization_health_release.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "E. Releases and consents used in NY",
+  "notes": "HRA medical records (e.g., WeCARE, HASA)",
+  "filler": null
+ },
+ {
+  "id": "nyc-hmis-caps-consent",
+  "number": "NYC HMIS / CAPS consent",
+  "title": "NYC CoC uses the CAPS Participant Consent (D1). The NYC HMIS Policies & Procedures v6.1 (12/31/2025) govern HMIS data",
+  "issuer": "NYC CoC / DSS",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/nycccoc/downloads/pdf/NYC%20HMIS_Policies%20and%20Procedures_v6.1_FINAL_12.31.2025.pdf"
+  ],
+  "fillable": "unknown",
+  "status": "partial",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Coordinated entry",
+  "filler": null
+ },
+ {
+  "id": "nys-balance-of-state-coc-hmis-ce-consent",
+  "number": "NYS Balance of State CoC HMIS/CE consent",
+  "title": "Outside NYC only",
+  "issuer": "OTDA",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Not for NYC",
+  "filler": null
+ },
+ {
+  "id": "va-form-10-5345",
+  "number": "VA Form 10-5345",
+  "title": "Request for and Authorization to Release Medical Records",
+  "issuer": "VA",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Veterans",
+  "filler": null
+ },
+ {
+  "id": "ssa-827-ssa-3288",
+  "number": "SSA-827 / SSA-3288",
+  "title": "See A2",
+  "issuer": "SSA",
+  "kind": "form",
+  "who": [],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "–",
+  "filler": null
+ },
+ {
+  "id": "vns-health-home-referral",
+  "number": "",
+  "title": "VNS Health Home referral sheet (rev 01.2024)",
+  "issuer": "VNS Health",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "health-home-enrollment"
+  ],
+  "urls": [],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Received by email. Needs a clean blank.",
+  "filler": "vns-health-home-referral"
+ },
+ {
+  "id": "nys-doh-clubhouse-application-2025",
+  "number": "",
+  "title": "NYS DOH Clubhouse Application Form (2025)",
+  "issuer": "NYS Department of Health (used by clubhouses)",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "clubhouse-application"
+  ],
+  "urls": [],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Received by email from two clubhouses.",
+  "filler": "nys-clubhouse-application-2025"
+ },
+ {
+  "id": "bcs-greater-heights-intake",
+  "number": "",
+  "title": "BCS Greater Heights Clubhouse intake packet with HIPAA release",
+  "issuer": "BCS Greater Heights Clubhouse",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "clubhouse-application"
+  ],
+  "urls": [],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Received by email.",
+  "filler": "bcs-greater-heights-intake"
+ },
+ {
+  "id": "bcs-clubhouse-application-addendum",
+  "number": "",
+  "title": "Clubhouse Application Addendum (supplemental questions)",
+  "issuer": "BCS Greater Heights Clubhouse",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "clubhouse-application"
+  ],
+  "urls": [],
+  "fillable": "no",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Received by email. Flat PDF with no boxes: fill with flatform.py (FORMS.md).",
+  "filler": null
+ },
+ {
+  "id": "fountain-house-core-referral",
+  "number": "",
+  "title": "Fountain House CORE Services referral and psychiatric attestation",
+  "issuer": "Fountain House",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "clubhouse-application"
+  ],
+  "urls": [],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Received by email. Clinician page stays for the clinician.",
+  "filler": "fountain-house-core-referral"
+ },
+ {
+  "id": "fountain-house-portal-registration",
+  "number": "",
+  "title": "Fountain House portal account registration and FH-NY attestation",
+  "issuer": "Fountain House",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "clubhouse-application"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Received by email. The attestation is completed by a provider.",
+  "filler": null
+ },
+ {
+  "id": "nysed-foil-attestation",
+  "number": "",
+  "title": "NYSED FOIL licensee roster attestation",
+  "issuer": "NYS Education Department",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [],
+  "urls": [],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "Other",
+  "notes": "Received by email.",
+  "filler": "nysed-foil-licensee-roster-attestation"
+ },
+ {
+  "id": "w-113k-notice",
+  "number": "W-113K",
+  "title": "Documentation Requirements notice (with W-119D list of acceptable documents)",
+  "issuer": "NYC HRA",
+  "kind": "notice",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "hra-document-request"
+  ],
+  "urls": [],
+  "fillable": "no",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP",
+  "notes": "Received. Read with notice.py; the answer is the documents themselves, sent by the due date on the notice.",
+  "filler": null
+ },
+ {
+  "id": "cs-4-notice",
+  "number": "CS-4",
+  "title": "Employment appointment notice (PACE / employment services)",
+  "issuer": "NYC HRA",
+  "kind": "notice",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "hra-employment-requirements"
+  ],
+  "urls": [],
+  "fillable": "no",
+  "status": "verified",
+  "area": "1B. SNAP ABAWD and Employment",
+  "notes": "Received. Not found on public HRA pages; it is a case notice.",
+  "filler": null
+ },
+ {
+  "id": "m-40k-notice",
+  "number": "M-40k",
+  "title": "Expedited SNAP notice",
+  "issuer": "NYC HRA",
+  "kind": "notice",
+  "who": [
+   "agency"
+  ],
+  "processes": [
+   "snap-application"
+  ],
+  "urls": [],
+  "fillable": "no",
+  "status": "verified",
+  "area": "1A. NYC HRA Cash Assistance (CA) and SNAP",
+  "notes": "Received. A case notice.",
+  "filler": null
+ },
+ {
+  "id": "homelessness-declaration",
+  "number": "",
+  "title": "Homelessness self-declaration (applicant statement)",
+  "issuer": "Applicant, for HRA",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "hra-document-request",
+   "snap-application"
+  ],
+  "urls": [],
+  "fillable": "no",
+  "status": "verified",
+  "area": "9. Standard Non-Form Documents",
+  "notes": "Drafted with documents.py housing (Housing declaration).",
+  "filler": "documents.py housing"
+ },
+ {
+  "id": "hipaa-release-esign",
+  "number": "",
+  "title": "HIPAA or consent release sent for e-signature (DocuSign, Dropbox Sign, MyChart)",
+  "issuer": "Nonprofits and clinics",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "esign-consent-release"
+  ],
+  "urls": [],
+  "fillable": "no",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Received several times. No PDF to fill; open with the applicant.",
+  "filler": null
+ },
+ {
+  "id": "drny-intake-questionnaire",
+  "number": "",
+  "title": "Disability Rights New York written intake questionnaire",
+  "issuer": "Disability Rights New York",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "C. NY legal services organizations",
+  "notes": "Received by email.",
+  "filler": null
+ },
+ {
+  "id": "homebase-prescreen",
+  "number": "",
+  "title": "Homebase online prescreen",
+  "issuer": "Homebase provider (DHS-funded)",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "homebase-prevention"
+  ],
+  "urls": [],
+  "fillable": "no",
+  "status": "verified",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "Received as a web link. Online only.",
+  "filler": null
+ },
+ {
+  "id": "artists-fellowship-application",
+  "number": "",
+  "title": "Artists' Fellowship emergency assistance application and letter",
+  "issuer": "Artists' Fellowship",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "community-donation-request"
+  ],
+  "urls": [],
+  "fillable": "unknown",
+  "status": "verified",
+  "area": "Other",
+  "notes": "Received. Letter drafted with documents.py artists.",
+  "filler": "documents.py artists"
+ }
+]

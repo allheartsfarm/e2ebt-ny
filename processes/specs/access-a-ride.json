@@ -1,0 +1,183 @@
+{
+ "id": "access-a-ride",
+ "title": "Get Access-A-Ride paratransit",
+ "category": "transport",
+ "basis": "public-guidance",
+ "summary": "Ask the MTA for an application, attend an in-person functional assessment, and book trips once eligible.",
+ "related": [
+  "reduced-fare-metrocard",
+  "medicaid-transportation"
+ ],
+ "pools": [
+  {
+   "id": "side",
+   "name": "Applicant side"
+  },
+  {
+   "id": "mta",
+   "name": "MTA paratransit"
+  }
+ ],
+ "roles": [
+  {
+   "id": "applicant",
+   "name": "Applicant",
+   "pool": "side"
+  },
+  {
+   "id": "helper",
+   "name": "Helper (AI assistant or trusted person)",
+   "pool": "side"
+  },
+  {
+   "id": "advocate",
+   "name": "Advocate or case manager",
+   "pool": "side"
+  },
+  {
+   "id": "pt",
+   "name": "Eligibility unit",
+   "pool": "mta"
+  }
+ ],
+ "sources": [
+  {
+   "title": "MTA paratransit",
+   "url": "https://www.mta.info/accessibility/paratransit"
+  }
+ ],
+ "steps": [
+  {
+   "id": "st",
+   "role": "helper",
+   "type": "start",
+   "name": "Disability makes buses and subways hard",
+   "to": [
+    "app"
+   ]
+  },
+  {
+   "id": "app",
+   "role": "advocate",
+   "type": "send",
+   "name": "Ask for an application",
+   "to": [
+    "m_st",
+    "appt"
+   ]
+  },
+  {
+   "id": "appt",
+   "role": "helper",
+   "type": "catch",
+   "name": "Assessment appointment",
+   "to": [
+    "ass"
+   ]
+  },
+  {
+   "id": "ass",
+   "role": "applicant",
+   "type": "task",
+   "name": "Functional assessment",
+   "to": [
+    "m_a",
+    "d"
+   ],
+   "note": "Transport to the assessment can be provided"
+  },
+  {
+   "id": "d",
+   "role": "helper",
+   "type": "catch",
+   "name": "Eligibility decision",
+   "to": [
+    "ok"
+   ]
+  },
+  {
+   "id": "ok",
+   "role": "helper",
+   "type": "xor",
+   "name": "Eligible?",
+   "to": [
+    "book|Yes",
+    "ap|No"
+   ]
+  },
+  {
+   "id": "book",
+   "role": "helper",
+   "type": "task",
+   "name": "Book trips ahead",
+   "to": [
+    "end1"
+   ]
+  },
+  {
+   "id": "ap",
+   "role": "advocate",
+   "type": "task",
+   "name": "Appeal by the deadline on the letter",
+   "to": [
+    "end2"
+   ]
+  },
+  {
+   "id": "end1",
+   "role": "helper",
+   "type": "end",
+   "name": "Riding"
+  },
+  {
+   "id": "end2",
+   "role": "helper",
+   "type": "end",
+   "name": "Appealed"
+  },
+  {
+   "id": "m_st",
+   "role": "pt",
+   "type": "start:message",
+   "name": "Request received",
+   "to": [
+    "m_s"
+   ]
+  },
+  {
+   "id": "m_s",
+   "role": "pt",
+   "type": "send",
+   "name": "Schedule assessment",
+   "to": [
+    "appt",
+    "m_a"
+   ]
+  },
+  {
+   "id": "m_a",
+   "role": "pt",
+   "type": "task",
+   "name": "Assess",
+   "to": [
+    "m_d"
+   ]
+  },
+  {
+   "id": "m_d",
+   "role": "pt",
+   "type": "send",
+   "name": "Decide",
+   "to": [
+    "d",
+    "m_end"
+   ]
+  },
+  {
+   "id": "m_end",
+   "role": "pt",
+   "type": "end",
+   "name": "Done"
+  }
+ ]
+}
