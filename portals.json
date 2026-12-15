@@ -2,19 +2,54 @@
   "accesshra": {
     "name": "ACCESS HRA (NYC benefits)",
     "home": "https://a069-access.nyc.gov/accesshra/",
-    "origins": ["https://a069-access.nyc.gov"],
-    "signInPaths": ["/login", "/signin", "/sign-in", "/auth", "/register", "/mfa", "/verify"]
+    "origins": [
+      "https://a069-access.nyc.gov"
+    ],
+    "signInPaths": [
+      "/login",
+      "/signin",
+      "/sign-in",
+      "/auth",
+      "/register",
+      "/mfa",
+      "/verify"
+    ],
+    "pathPrefix": "/accesshra/",
+    "identity": []
   },
   "mychart": {
     "name": "MyChart (OCHIN, used by Callen-Lorde and other community health centers)",
     "home": "https://mychart.ochin.org/mychart/Home/",
-    "origins": ["https://mychart.ochin.org"],
-    "signInPaths": ["/authentication", "/login", "/signup", "/twofactor", "/verify"]
+    "origins": [
+      "https://mychart.ochin.org"
+    ],
+    "signInPaths": [
+      "/authentication",
+      "/login",
+      "/signup",
+      "/twofactor",
+      "/verify"
+    ],
+    "identity": [],
+    "signInNote": "Each clinic has its own MyChart. Confirm the clinic before signing in."
   },
   "my-ssa": {
     "name": "my Social Security",
     "home": "https://secure.ssa.gov/myssa/myprofile-ui/main",
-    "origins": ["https://secure.ssa.gov"],
-    "signInPaths": ["/rip/", "/login", "/signin", "/authenticate"]
+    "origins": [
+      "https://secure.ssa.gov"
+    ],
+    "signInPaths": [
+      "/rip/",
+      "/login",
+      "/signin",
+      "/authenticate"
+    ],
+    "identity": [
+      "https://secure.login.gov",
+      "https://api.id.me",
+      "https://account.id.me"
+    ],
+    "signInNote": "my Social Security signs people in through Login.gov or ID.me. Identity proofing (photo ID, selfie or video call) is done by the applicant on that site."
   }
 }

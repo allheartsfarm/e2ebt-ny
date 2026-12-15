@@ -54,3 +54,34 @@ test('expired login requires account verification again',()=>{
   assert.equal(nextStep(c,{...live,challenge:true}).step,'secure-login')
   assert.equal(nextStep(c,{...live,matched:false}).step,'verify-account')
 })
+test('my Social Security and MyChart use the same secure handoff, including Login.gov and ID.me',async()=>{
+  const {onPortal,onSignIn,portals}=await import('./src/auth.mjs')
+  const ssa=portals['my-ssa'].home
+  assert.equal(onPortal(ssa,'my-ssa'),true)
+  assert.equal(onSignIn('https://secure.login.gov/?request_id=x','my-ssa'),true)
+  assert.equal(onSignIn('https://api.id.me/en/session/new','my-ssa'),true)
+  assert.equal(onPortal('https://secure.login.gov/','my-ssa'),false)
+  assert.equal(onSignIn('https://secure.login.gov/','accesshra'),false)
+  assert.equal(onSignIn('https://secure.login.gov.evil.example/','my-ssa'),false)
+  assert.equal(onSignIn('http://secure.ssa.gov/myssa/','my-ssa'),false)
+  assert.equal(onPortal('https://a069-access.nyc.gov/other/'),false)
+  assert.throws(()=>login('nope'))
+  for(const id of ['my-ssa','mychart']){
+    const l=login(id)
+    assert.equal(l.step,'secure-login');assert.equal(l.url,portals[id].home);assert.match(l.instruction,/Never ask for login details/)
+  }
+  let url=ssa,state={authenticated:false},hands=0
+  const tab={url:async()=>url}
+  const host={openPortal:async u=>{assert.equal(u,ssa);return tab},observeSession:async()=>state,secureSignIn:async()=>{hands++}}
+  assert.equal((await ensureLogin(host,'my-ssa')).step,'await-applicant')
+  url='https://secure.login.gov/'
+  state={}
+  assert.equal((await ensureLogin(host,'my-ssa')).step,'await-applicant')
+  state={authenticated:true,matched:true}
+  assert.equal((await ensureLogin(host,'my-ssa')).step,'await-applicant','still on Login.gov, not signed in yet')
+  url=ssa
+  assert.equal((await ensureLogin(host,'my-ssa')).step,'signed-in')
+  url='https://phish.example/'
+  assert.equal((await ensureLogin(host,'my-ssa')).step,'stop-check-origin')
+  assert.equal(hands,3)
+})

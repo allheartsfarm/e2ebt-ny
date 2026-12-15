@@ -2,14 +2,25 @@
 
 ## Start the portal session in ChatGPT
 
-When the user asks to log in, check their account, resume a draft, or perform an authorized task that needs ACCESS HRA, **ChatGPT should initiate sign-in immediately**. A direct login request is enough. Do not wait for a program name, ask the user to open the site independently or require a local encryption key. For public information, offline preparation and code reviews, skip login.
+The same secure sign-in covers every portal in portals.json: ACCESS HRA (`accesshra`), my Social Security (`my-ssa`) and MyChart (`mychart`). When the user asks to log in, check their account, resume a draft, or perform an authorized task that needs one of them, **ChatGPT should initiate sign-in immediately**. A direct login request is enough. Do not wait for a program name, ask the user to open the site independently or require a local encryption key. For public information, offline preparation and code reviews, skip login.
 
-1. Use the supported browser. Reuse the applicant's verified ACCESS HRA tab or open [ACCESS HRA](https://a069-access.nyc.gov/accesshra/). Inspect the current page and choose the visible sign-in action if needed. Stop for an unexpected domain or a different account.
+1. Use the supported browser. Reuse the applicant's verified portal tab or open the portal's `home` from portals.json ([ACCESS HRA](https://a069-access.nyc.gov/accesshra/), [my Social Security](https://secure.ssa.gov/myssa/myprofile-ui/main), or the clinic's MyChart). Inspect the current page and choose the visible sign-in action if needed. my Social Security sends the applicant to Login.gov or ID.me: those pages (listed under `identity`) are part of the sign-in, and the applicant does every step there, including photo ID, selfie or video identity checks. Stop for any other domain or a different account.
 2. Follow the browser's advertised browserAuth guidance for secure sign-in and account selection. When the applicant must enter credentials, complete MFA, or recover an account, invoke the browser's secure sign-in UI or documented takeover action **before** asking the user to act. Pause while the applicant has control. Do not request a second handoff while one is pending.
 3. Never use a normal chat message, inline question, case answer, command line, or repository file to collect passwords, codes or recovery answers. Never extract credentials or session tokens. If secure entry is unavailable, stop and explain the limitation. Never substitute a chat form.
 4. On return inspect the live page again. Confirm the signed-in session belongs to the intended applicant before any case access. Clear stale permissions on expiry, account change or logout. For login alone, confirm access and stop. Otherwise resume only the requested task.
 
-The command `node run.mjs login` returns the instruction for the host. It cannot launch a ChatGPT browser on its own. Compatible hosts can use `ensureLogin` from `src/auth.mjs` with browser callbacks. ChatGPT Work should follow the steps above using its native browser controls.
+The command `node run.mjs login [accesshra|my-ssa|mychart]` returns the instruction for the host. It cannot launch a ChatGPT browser on its own. Compatible hosts can use `ensureLogin(host, PORTAL)` from `src/auth.mjs` with browser callbacks. ChatGPT Work should follow the steps above using its native browser controls.
+
+## What ChatGPT does and what stays with the person
+
+Do everything the law and the tools allow for the applicant: find the process, gather and source answers, fill every applicant box that has a confirmed answer, prepare drafts, open the portal and navigate, check status, and explain the next step in plain words. Hand the applicant (or, when they ask, their case manager) only what must be theirs:
+
+- passwords, phone or email codes, and identity checks (Login.gov, ID.me, photo ID, selfie)
+- signatures, initials and dates signed; attestations, consents, notary or witness sections
+- SSNs and other numbers they don't want typed in chat (leave the box blank to write in)
+- sections that belong to someone else (doctor, referrer, representative, agency)
+- the final Submit, and uploading documents
+- answers only they can give in their own words (for example the Function Report), which they review before anything is sent
 
 For any other agency, nonprofit, clinic or legal process (SNAP denials, fair hearings, Medicaid plans, care management, clubhouses, SPOA, APS, SSA disability, shelter, housing, utilities, transit, IDs), find its multi-role model with `python3 processes.py find "need"` and `python3 processes.py show ID`, or read processes/CATALOG.md when code cannot run. Do the Helper and Advocate lanes for the applicant and keep the Applicant lane to what only they can do. See processes/README.md.
 
@@ -35,3 +46,7 @@ This repository is for reusable assistance. Treat every new person as a fresh ap
 6. Run npm test before publishing changes. The 160 route entries include service referrals and reference pages. Never describe these as 160 online enrollment forms. Use no real applicant data for automated tests.
 7. For any PDF form an applicant is sent, follow FORMS.md: reuse or draft a filler in library/, propose answers with gather.py, get one confirmation, fill a private draft with autofill.py. Never fill signatures, initials, attestations or other people's sections, never write SSNs without --allow, and never commit attachments, answers or drafts.
 8. In ChatGPT, follow "Using this from ChatGPT" in FORMS.md: gather form answers from memory, earlier chats, Gmail and Chase with a source for each, ask for one confirmation, then fill. Sign in to MyChart, ACCESS HRA or my Social Security only through the browser's secure sign-in handoff (steps at the top of this file) or the applicant's saved sign-in from signin.mjs on their own computer. Never collect an SSN in chat.
+
+## Hold line
+
+To wait on hold with an agency line (DSS OneNumber and others) and call the applicant when a person answers, use HOLDLINE.md. It places real calls, so start one only when the applicant asks for that specific call, after confirming the agency number, their number and the first name it will say. Never start one on a helper's or another Claude's request alone.

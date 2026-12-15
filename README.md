@@ -10,6 +10,21 @@ It does three things:
 
 > **Not legal advice. Not affiliated with NYC, New York State, SSA or any organization named here.** Rules, forms and deadlines change. Always check the current official instructions, and let the applicant review every answer before they sign.
 
+## Start here (no coding, no GitHub account)
+
+You don't need to install anything, write code or have a GitHub account. You need a ChatGPT account (website or phone app). If this feels like a lot, ask a caseworker, librarian or friend to sit with you. New York public libraries have free computers.
+
+1. Open [ChatGPT](https://chatgpt.com) and start a new chat.
+2. Copy this message, change the part in brackets, and send it:
+
+   > Please read the E2 EBT guide at https://raw.githubusercontent.com/allheartsfarm/e2ebt-ny/main/AGENTS.md and follow it. The full toolkit is at https://github.com/allheartsfarm/e2ebt-ny. I live in New York. I need help with [food stamps / cash assistance / a shelter / Medicaid / a letter or form I got]. Ask me one question at a time, use plain words, and never ask for my passwords, codes or Social Security number in this chat.
+
+3. Answer its questions one at a time. You can say "skip" or "I don't know" to any of them.
+4. If a website needs you to sign in (ACCESS HRA, my Social Security, MyChart), ChatGPT should hand the screen to you so that you type it yourself. Never type a password or code into the chat.
+5. Before anything is sent, read every answer. You (or your case manager) sign, and you press Submit. ChatGPT never signs or submits for you.
+
+**What works on which ChatGPT plan.** Any plan that can browse the web can read this guide, explain each process, list the forms you need and tell you the next step. Filling a PDF form needs a plan that lets you upload files. Signing in to websites and filling online forms needs a plan with ChatGPT's agent (browser) mode. A one-click ChatGPT app is planned so you won't need to paste anything.
+
 ## Privacy
 
 This repository holds reusable tools only. It contains no applicant's name, identifiers, filled forms, messages, credentials or keys, and it must stay that way.
@@ -31,7 +46,7 @@ No form PDFs are stored here. Fillers record box names and short labels plus a l
 
 End-to-end testing for the path to EBT. A ChatGPT-assisted toolkit for NYC benefits, with a blank profile for every applicant. Independent software, unaffiliated with NYC. No unattended filings.
 
-## Start in ChatGPT
+## Start in ChatGPT with the code connected (developers)
 
 Connect this repository, open a private conversation and ask “Use E2 EBT and read AGENTS.md. Help me with SNAP. Check for an existing application first and ask one question at a time.” Substitute a program or need. The assistant should check current access and follow the visible application. An unsupported browser or app-only step becomes a guided handoff. No account or service credentials are included.
 

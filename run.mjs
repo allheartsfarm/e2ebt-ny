@@ -68,7 +68,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
     const [cmd,...args]=process.argv.slice(2)
     let result
-    if(cmd==='login')result=login()
+    if(cmd==='login')result=login(args[0]||'accesshra')
     else if(cmd==='find')result=search(args.join(' ')).map(k=>[k,service(k).guide])
     else if(cmd==='route')result=routeSet(args)
     else result=run(process.env.E2_HOME,process.env.E2_KEY,cmd,args[0],
