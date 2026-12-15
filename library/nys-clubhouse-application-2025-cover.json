@@ -1,0 +1,1137 @@
+{
+  "id": "nys-clubhouse-application-2025-cover",
+  "title": "NYS DOH Clubhouse Application Form (2025), copy with cover page",
+  "issuer": "NYC Department of Health and Mental Hygiene (used by NYC clubhouses)",
+  "source": "Public blank posted by Services for the UnderServed: https://sus.org/wp-content/uploads/2026/02/1.1DOH-Clubhouse-Application-Form-2025.pdf",
+  "blank": {
+    "sha256": "2d4f129ef408d93815ac2e30ce998fced97376a7c9af2424043108d3eb42c428",
+    "pages": 6,
+    "fillable": true
+  },
+  "reviewed": true,
+  "fields": [
+    {
+      "page": 2,
+      "widget": "First Name",
+      "key": "first_name"
+    },
+    {
+      "page": 2,
+      "widget": "Last Name",
+      "key": "last_name"
+    },
+    {
+      "page": 2,
+      "widget": "Alias",
+      "key": "alias"
+    },
+    {
+      "page": 2,
+      "widget": "Date of Birth",
+      "key": "dob",
+      "format": "date"
+    },
+    {
+      "page": 2,
+      "widget": "SSN",
+      "key": "ssn"
+    },
+    {
+      "page": 2,
+      "widget": "Phone Number",
+      "key": "phone"
+    },
+    {
+      "page": 2,
+      "widget": "Email",
+      "key": "email"
+    },
+    {
+      "page": 2,
+      "widget": "Street Address",
+      "key": "street"
+    },
+    {
+      "page": 2,
+      "widget": "Apt",
+      "key": "apt"
+    },
+    {
+      "page": 2,
+      "widget": "State",
+      "key": "state"
+    },
+    {
+      "page": 2,
+      "widget": "Zip Code",
+      "key": "zip"
+    },
+    {
+      "page": 2,
+      "widget": "Borough",
+      "key": "borough"
+    }
+  ],
+  "custom": {},
+  "manual": [
+    {
+      "name": "Referring agency or person indicate self if this is a selfreferral",
+      "label": "Referring agency or person (indicate self if this is a self-referral):",
+      "type": "Text",
+      "page": 5,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Referring program type indicate na if this is a selfreferral and Clubhouse if another Clubhouse",
+      "label": "Referring program type (indicate n/a if this is a self-referral and Clubhouse if another Clubhouse):",
+      "type": "Text",
+      "page": 5,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "If transferring from another Clubhouse initial enrollment date if unknown enter na",
+      "label": "If transferring from another Clubhouse, initial enrollment date (if unknown, enter n/a):",
+      "type": "Text",
+      "page": 6,
+      "reason": "protected: signer, initials, provider or agency section"
+    }
+  ],
+  "unmapped": [
+    {
+      "name": "Other",
+      "label": "Other",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other_2",
+      "label": "Other",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Confirmation",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Confirmation",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Confirmation",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Confirmation",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Confirmation",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Confirmation",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Confirmation",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box2",
+      "label": "",
+      "type": "CheckBox",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box3",
+      "label": "",
+      "type": "CheckBox",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box4",
+      "label": "",
+      "type": "CheckBox",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box5",
+      "label": "",
+      "type": "CheckBox",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box6",
+      "label": "",
+      "type": "CheckBox",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box7",
+      "label": "",
+      "type": "CheckBox",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box8",
+      "label": "",
+      "type": "CheckBox",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box9",
+      "label": "",
+      "type": "CheckBox",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Hispanic",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Hispanic",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Hispanic",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Hispanic",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Language",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "English",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "English",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "English",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "English",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "English",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "English",
+      "label": "",
+      "type": "RadioButton",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other Please list",
+      "label": "Other (Please list",
+      "type": "Text",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box10",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box11",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box12",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box13",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box14",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box15",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box16",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box17",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box18",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box19",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box20",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box21",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box22",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box23",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box24",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box25",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box26",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box27",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box28",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box29",
+      "label": "",
+      "type": "CheckBox",
+      "page": 3,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other_3",
+      "label": "Other",
+      "type": "Text",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other_4",
+      "label": "Other",
+      "type": "Text",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other_5",
+      "label": "Other",
+      "type": "Text",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other_6",
+      "label": "Other",
+      "type": "Text",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Education",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Employment",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Work",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Work",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Work",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Work pay",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Work pay",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Work pay",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Living",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Living",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Living",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Living",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Living",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Living",
+      "label": "",
+      "type": "RadioButton",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box30",
+      "label": "",
+      "type": "CheckBox",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box31",
+      "label": "",
+      "type": "CheckBox",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box32",
+      "label": "",
+      "type": "CheckBox",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box33",
+      "label": "",
+      "type": "CheckBox",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box34",
+      "label": "",
+      "type": "CheckBox",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box35",
+      "label": "",
+      "type": "CheckBox",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box36",
+      "label": "",
+      "type": "CheckBox",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box37",
+      "label": "",
+      "type": "CheckBox",
+      "page": 4,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Phone Number_2",
+      "label": "Phone Number:",
+      "type": "Text",
+      "page": 5,
+      "reason": "numbered repeat of phone; probably another person's section"
+    },
+    {
+      "name": "Email_2",
+      "label": "E-mail:",
+      "type": "Text",
+      "page": 5,
+      "reason": "numbered repeat of email; probably another person's section"
+    },
+    {
+      "name": "Relationship_2",
+      "label": "Relationship:",
+      "type": "Text",
+      "page": 5,
+      "reason": "numbered repeat of emergency_contact_relationship; probably another person's section"
+    },
+    {
+      "name": "Phone Number_3",
+      "label": "Phone Number:",
+      "type": "Text",
+      "page": 5,
+      "reason": "numbered repeat of phone; probably another person's section"
+    },
+    {
+      "name": "Email_3",
+      "label": "E-mail:",
+      "type": "Text",
+      "page": 5,
+      "reason": "numbered repeat of email; probably another person's section"
+    },
+    {
+      "name": "Name of individual making referral indicate Self if this is a selfreferral",
+      "label": "Name of individual making referral (indicate Self if this is a self-referral):",
+      "type": "Text",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Phone  of person making referral",
+      "label": "Phone # of person making referral:",
+      "type": "Text",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Email of person making referral",
+      "label": "E-mail of person making referral:",
+      "type": "Text",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Fax  of person making referral",
+      "label": "Fax # of person making referral:",
+      "type": "Text",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Clubhouse",
+      "label": "",
+      "type": "RadioButton",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text1",
+      "label": "",
+      "type": "Text",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text2",
+      "label": "",
+      "type": "Text",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box38",
+      "label": "",
+      "type": "CheckBox",
+      "page": 5,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Referral date",
+      "label": "Referral date:",
+      "type": "Text",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Decision date",
+      "label": "Decision date:",
+      "type": "Text",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "If admitted Clubhouse EMR ID",
+      "label": "If admitted, Clubhouse EMR ID:",
+      "type": "Text",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Admission",
+      "label": "",
+      "type": "RadioButton",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Admission",
+      "label": "",
+      "type": "RadioButton",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Admission",
+      "label": "",
+      "type": "RadioButton",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Admission",
+      "label": "",
+      "type": "RadioButton",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Non-admission",
+      "label": "",
+      "type": "RadioButton",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Non-admission",
+      "label": "",
+      "type": "RadioButton",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Non-admission",
+      "label": "",
+      "type": "RadioButton",
+      "page": 6,
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 5,
+      "name": "Relationship",
+      "type": "Text"
+    }
+  ],
+  "prefilledInBlank": [],
+  "notes": "Same form as nys-clubhouse-application-2025 with a cover page in front, so applicant details are on page 2. Contact boxes on page 5 have shifted names (the box named 'Relationship' is the secondary contact's name), so they stay for a person. Clubhouse choice, referral source, safety statement and the decision page stay manual. SSN only with --allow."
+}

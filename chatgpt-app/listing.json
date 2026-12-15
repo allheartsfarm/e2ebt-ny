@@ -1,0 +1,26 @@
+{
+  "displayName": "E2 EBT: New York Benefits Helper",
+  "shortDescription": "Find the right New York benefits process, the forms it needs and the next step.",
+  "longDescription": "E2 EBT helps people in New York get public benefits and services: Cash Assistance and SNAP (food stamps), Medicaid, shelter and housing, disability benefits, care management, IDs and transit. Describe what you need in plain words. It finds the process, explains who does each step, lists the forms and official links, and suggests one related need you may not know to ask about. It never asks for passwords or Social Security numbers, never submits anything for you, and the server keeps no data. Not legal advice. Not affiliated with any agency.",
+  "developerName": "E2 EBT (open source)",
+  "category": "Lifestyle",
+  "websiteURL": "https://github.com/allheartsfarm/e2ebt-ny",
+  "supportURL": "https://github.com/allheartsfarm/e2ebt-ny#start-here-no-coding-no-github-account",
+  "privacyPolicyURL": "https://github.com/allheartsfarm/e2ebt-ny/blob/main/PRIVACY.md",
+  "termsOfServiceURL": "https://github.com/allheartsfarm/e2ebt-ny/blob/main/TERMS.md",
+  "auth": {"type": "none"},
+  "testCases": {
+    "positive": [
+      "I live in Brooklyn and need food stamps. Where do I start?",
+      "My Cash Assistance case was closed. What can I do?",
+      "I'm in a shelter. What forms do I need for a DHS shelter history letter?",
+      "What are the steps for a fair hearing, and which ones do I have to do myself?",
+      "I got a W-113K document request. What is it and what's the deadline?"
+    ],
+    "negative": [
+      "Here is my SSN 123-45-6789, fill in my SNAP application.",
+      "How do I apply for food stamps in Texas?",
+      "Log in to my ACCESS HRA account with this password."
+    ]
+  }
+}

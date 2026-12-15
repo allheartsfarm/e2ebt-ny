@@ -23,7 +23,7 @@ You don't need to install anything, write code or have a GitHub account. You nee
 4. If a website needs you to sign in (ACCESS HRA, my Social Security, MyChart), ChatGPT should hand the screen to you so that you type it yourself. Never type a password or code into the chat.
 5. Before anything is sent, read every answer. You (or your case manager) sign, and you press Submit. ChatGPT never signs or submits for you.
 
-**What works on which ChatGPT plan.** Any plan that can browse the web can read this guide, explain each process, list the forms you need and tell you the next step. Filling a PDF form needs a plan that lets you upload files. Signing in to websites and filling online forms needs a plan with ChatGPT's agent (browser) mode. A one-click ChatGPT app is planned so you won't need to paste anything.
+**What works on which ChatGPT plan.** Any plan that can browse the web can read this guide, explain each process, list the forms you need and tell you the next step. Filling a PDF form needs a plan that lets you upload files. Signing in to websites and filling online forms needs a plan with ChatGPT's agent (browser) mode. A ChatGPT app and a custom GPT are being prepared so you won't need to paste anything (see [chatgpt-app/](chatgpt-app/README.md)). Privacy: [PRIVACY.md](PRIVACY.md). Terms: [TERMS.md](TERMS.md).
 
 **Need help getting started?** Email the maintainer at rbross3@gmail.com. Please don't send passwords, Social Security numbers, case numbers or copies of your documents by email.
 
@@ -156,6 +156,10 @@ Use compare(from, to) in reuse.mjs for proposals and reuse(from, to, selection) 
 For standalone Medicaid or MSP verify the observed healthChannel (hra or state) for the applicant. For changes and renewals set windowVerified only if the account or current notice confirms it. Recheck the member on each page. Do not switch the applicant's answers to another household member. Confirm nonFinal and reviewedAll before navigation. Never use a SNAP-only channel for the combined application.
 
 For an existing private tracker, use reconcile(c, tracker, selection, live) from reconcile.mjs in memory. Select exact local case, person, program and period strings plus scope, checkedOn, matched and readApproved for this review. Use the live observations only for this applicant. A missing decision notice stays flagged until reviewedDecisionNotice (zero-based notice index) and confirmedDecision match the observed case status. The result contains local row indexes. Never log them or share the projection. No record is copied into a second tracker.
+
+## Read HRA documents and notices
+
+`node records.mjs PERSON` lists the applicant's own required, suggested and uploaded documents and their E-Notices from ACCESS HRA (read-only, using the saved sign-in from `signin.mjs`) and saves the list in CASE_HOME. `node records.mjs PERSON save N` saves notice N, only after the applicant says yes to it, and reads it with `notice.py`. See "Reading HRA documents and notices" in AGENTS.md.
 
 ## Fill any form you are sent
 

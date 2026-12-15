@@ -1,0 +1,493 @@
+{
+  "id": "callen-lorde-hipaa-release",
+  "title": "Callen-Lorde Health Information Release Form (HIPAA, 2025-10)",
+  "issuer": "Callen-Lorde Community Health Center",
+  "source": "Public blank: https://callen-lorde.org/graphics/2025/11/2025_10-Health-Information-Release-Form-EN.pdf (patient-forms page)",
+  "blank": {
+    "sha256": "591ca7a1798ccaebebeef94ddb3313f2f218613acb87227d431308ceb39e73fe",
+    "pages": 1,
+    "fillable": true
+  },
+  "reviewed": true,
+  "fields": [
+    {
+      "page": 1,
+      "widget": "Last Name",
+      "key": "last_name"
+    },
+    {
+      "page": 1,
+      "widget": "First Name",
+      "key": "first_name"
+    },
+    {
+      "page": 1,
+      "widget": "Todays Date",
+      "key": "today",
+      "format": "date"
+    },
+    {
+      "page": 1,
+      "widget": "Address",
+      "key": "street"
+    },
+    {
+      "page": 1,
+      "widget": "Apartment",
+      "key": "apt"
+    },
+    {
+      "page": 1,
+      "widget": "Date of Birth",
+      "key": "dob",
+      "format": "date"
+    },
+    {
+      "page": 1,
+      "widget": "City",
+      "key": "city"
+    },
+    {
+      "page": 1,
+      "widget": "State",
+      "key": "state"
+    },
+    {
+      "page": 1,
+      "widget": "ZIP Code",
+      "key": "zip"
+    },
+    {
+      "page": 1,
+      "widget": "Phone Number",
+      "key": "phone"
+    }
+  ],
+  "custom": {},
+  "manual": [
+    {
+      "name": "Organization and Department",
+      "label": "I hereby authorize Callen-Lorde Community Health Center to share my individually identifiable health information, which may include protected or privileged",
+      "type": "Text",
+      "page": 1,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "HIV Information Signature",
+      "label": "",
+      "type": "Signature",
+      "page": 1,
+      "reason": "signature"
+    },
+    {
+      "name": "Mental Health Signature",
+      "label": "",
+      "type": "Signature",
+      "page": 1,
+      "reason": "signature"
+    },
+    {
+      "name": "Substance Use Signature",
+      "label": "",
+      "type": "Signature",
+      "page": 1,
+      "reason": "signature"
+    },
+    {
+      "name": "Genetic Testing Signature",
+      "label": "",
+      "type": "Signature",
+      "page": 1,
+      "reason": "signature"
+    },
+    {
+      "name": "Reason for release",
+      "label": "Reason: I authorize release of information for the following reason:",
+      "type": "Text",
+      "page": 1,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Time Frame",
+      "label": "Reason: I authorize release of information for the following reason:",
+      "type": "Text",
+      "page": 1,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Patient Signature",
+      "label": "Patient Signature",
+      "type": "Signature",
+      "page": 1,
+      "reason": "signature"
+    },
+    {
+      "name": "Signature",
+      "label": "Signature",
+      "type": "Signature",
+      "page": 1,
+      "reason": "signature"
+    }
+  ],
+  "unmapped": [
+    {
+      "name": "MRN",
+      "label": "MRN",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Release to (Name)",
+      "label": "Name",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Address_2",
+      "label": "Address:",
+      "type": "Text",
+      "page": 1,
+      "reason": "numbered repeat of address; probably another person's section"
+    },
+    {
+      "name": "Phone Number_2",
+      "label": "Phone Number:",
+      "type": "Text",
+      "page": 1,
+      "reason": "numbered repeat of phone; probably another person's section"
+    },
+    {
+      "name": "City_2",
+      "label": "City:",
+      "type": "Text",
+      "page": 1,
+      "reason": "numbered repeat of city; probably another person's section"
+    },
+    {
+      "name": "State_2",
+      "label": "State:",
+      "type": "Text",
+      "page": 1,
+      "reason": "numbered repeat of state; probably another person's section"
+    },
+    {
+      "name": "ZIP Code_2",
+      "label": "ZIP Code:",
+      "type": "Text",
+      "page": 1,
+      "reason": "numbered repeat of zip; probably another person's section"
+    },
+    {
+      "name": "Fax Number",
+      "label": "Fax Number:",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Fax",
+      "label": "Fax",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Mail",
+      "label": "Mail",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Pick-Up",
+      "label": "Pick-Up",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Verbal or 3rd Party Communication",
+      "label": "Verbal/3rd Party Communication",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records Yes_1",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records No_1",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records Yes_2",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records No_2",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records Yes_3",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records No_3",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records Yes_4",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records No_4",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records Yes_5",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records No_5",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records Time Period Start",
+      "label": "time period",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Medical Records Time Period End",
+      "label": "to",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other Medical Records",
+      "label": "Other records",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records Time Period Start",
+      "label": "be released and from which time period",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records Time Period End",
+      "label": "to",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records Yes_1",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records No_1",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records Yes_2",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records No_2",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records Yes_3",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records No_3",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records Yes_4",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Dental Records No_4",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other Dental Records",
+      "label": "Other records",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Release is to exclude the following information",
+      "label": "Release is to exclude the following information:",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Disclose HIV Information",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Disclose Mental Health Information",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Disclose Substance Use Information",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Disclose Genetic Testing Information",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Not to investigate or impose liability",
+      "label": "The purpose of the use or disclosure of PHI is not to investigate or impose liability on any person for the mere act of seeking, obtaining, providing, or facilitating",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Is to investigate or impose liability",
+      "label": "The purpose of the use or disclosure of PHI is to investigate or impose liability on any person for the mere act of seeking, obtaining, providing, or facilitating reproductive",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Date",
+      "label": "Date",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Scan Only",
+      "label": "Scan Only",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Date_2",
+      "label": "Date",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Name",
+      "label": "Name",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Processed",
+      "label": "Processed",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Date_3",
+      "label": "Date",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "By",
+      "label": "By",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Sent Via",
+      "label": "Sent Via",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    }
+  ],
+  "prefilledInBlank": [],
+  "notes": "Fills Section 1 (patient). Who receives the records (Section 2), which records and dates (Section 3), the sensitive-information signatures (Section 4), the reason and time frame (Section 5), the signature and staff witness stay for the patient. MRN is left for the clinic."
+}

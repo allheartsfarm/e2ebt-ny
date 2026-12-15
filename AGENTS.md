@@ -11,6 +11,18 @@ The same secure sign-in covers every portal in portals.json: ACCESS HRA (`access
 
 The command `node run.mjs login [accesshra|my-ssa|mychart]` returns the instruction for the host. It cannot launch a ChatGPT browser on its own. Compatible hosts can use `ensureLogin(host, PORTAL)` from `src/auth.mjs` with browser callbacks. ChatGPT Work should follow the steps above using its native browser controls.
 
+## Reading HRA documents and notices
+
+When the applicant asks what HRA wants from them, what they have uploaded, or what notices they have, read their own ACCESS HRA account after secure sign-in. This is read-only: never type, upload, delete or submit here.
+
+1. Open **Documents**. List each required and suggested document with its status and due date, then open the uploaded or submitted documents tab and list each one with its date and status (indexed, accepted, rejected, pending). An upload is not acceptance.
+2. Open **E-Notices**. List each notice with its date and whether it is unread.
+3. Give the applicant a short summary: what is due and by when, what is still missing, and which notices are new. Hide case numbers, CINs and SSNs.
+4. Open or save a notice only when the applicant says yes to that exact notice. Read the whole notice, then explain the deadline, appointment or action it asks for in plain words. Verify dates against the notice itself.
+5. Keep what you read in this chat or in the applicant's private CASE_HOME. Never commit it, and never share it with anyone without the applicant's separate yes.
+
+On the applicant's own computer, `node records.mjs PERSON` does steps 1 to 3 with the saved sign-in from `signin.mjs`, and `node records.mjs PERSON save N` saves and reads notice N. `src/hra-records.mjs` has `readRecords(page)` and `saveNotice(...)` for compatible hosts. HRA's page layout has not yet been checked on a live account, so confirm the lists match what the applicant sees.
+
 ## What ChatGPT does and what stays with the person
 
 Do everything the law and the tools allow for the applicant: find the process, gather and source answers, fill every applicant box that has a confirmed answer, prepare drafts, open the portal and navigate, check status, and explain the next step in plain words. Hand the applicant (or, when they ask, their case manager) only what must be theirs:

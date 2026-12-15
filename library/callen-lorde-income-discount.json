@@ -1,0 +1,219 @@
+{
+  "id": "callen-lorde-income-discount",
+  "title": "Callen-Lorde Application for Income-Based Discount (sliding fee)",
+  "issuer": "Callen-Lorde Community Health Center",
+  "source": "Public blank: https://callen-lorde.org/graphics/2020/07/Application-for-Income-Based-Discount.pdf",
+  "blank": {
+    "sha256": "ff81406cb88690960e5b801e72d05ac69b85dce1ed6e079f0ef8419bc629fcd3",
+    "pages": 1,
+    "fillable": true
+  },
+  "reviewed": true,
+  "fields": [
+    {
+      "page": 1,
+      "widget": "Name",
+      "key": "full_name"
+    },
+    {
+      "page": 1,
+      "widget": "MMDDYYYY",
+      "key": "dob",
+      "format": "date"
+    },
+    {
+      "page": 1,
+      "widget": "Number of dependents Including Self",
+      "key": "annual_income"
+    },
+    {
+      "page": 1,
+      "widget": "undefined",
+      "key": "household_size"
+    }
+  ],
+  "custom": {
+    "annual_income": "Total yearly income in dollars, before taxes (write 0 if none)"
+  },
+  "manual": [
+    {
+      "name": "Initial",
+      "label": "Initial",
+      "type": "Text",
+      "page": 1,
+      "reason": "protected: signer, initials, provider or agency section"
+    },
+    {
+      "name": "Signature",
+      "label": "Signature",
+      "type": "Signature",
+      "page": 1,
+      "reason": "signature"
+    }
+  ],
+  "unmapped": [
+    {
+      "name": "MRN",
+      "label": "MRN",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Please check which financial documents you are providing",
+      "label": "Please check which financial documents you are providing",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Letter of UnemploymentCheck Stub",
+      "label": "Letter of Unemployment/Check Stub",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Tax Form",
+      "label": "Tax Form",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Letter of Employment",
+      "label": "Letter of Employment",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Bank Statement",
+      "label": "Bank Statement",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other please explain",
+      "label": "Other (please explain",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "undefined_2",
+      "label": "undefined",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "I do not have documentation today",
+      "label": "I do not have documentation today",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "I get paid in cash",
+      "label": "I get paid in cash",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "I do not get paychecks or pay stubs",
+      "label": "I do not get paychecks or pay stubs",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "I do not earn income",
+      "label": "I do not earn income",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other reason",
+      "label": "Other reason",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "undefined_3",
+      "label": "undefined",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "If your annual income does not match your documents please explain why",
+      "label": "If your annual income does not match your documents, please explain why",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "I am employed for only part of the year please explain",
+      "label": "I am employed for only part of the year (please explain",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "My income changes from month to month please explain",
+      "label": "My income changes from month to month (please explain",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "undefined_4",
+      "label": "undefined",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Other reason please explain",
+      "label": "Other reason (please explain",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "undefined_5",
+      "label": "undefined",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Date",
+      "label": "Date",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "To apply this income to previous service dates the effective date is",
+      "label": "To apply this income to previous service dates, the effective date is",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "undefined_6",
+      "label": "undefined",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    }
+  ],
+  "prefilledInBlank": [],
+  "notes": "The box named 'Number of dependents' is really the annual income box; 'undefined' is the number of dependents. The document check boxes are text boxes on this PDF, so the applicant marks which proof they bring. The decline-to-provide initial, signature and date stay for the applicant; MRN is left for the clinic."
+}

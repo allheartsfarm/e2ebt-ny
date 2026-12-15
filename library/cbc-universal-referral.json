@@ -1,0 +1,527 @@
+{
+  "id": "cbc-universal-referral",
+  "title": "CBC Universal Referral Form (Health Home, Pathway Home, Safe Options Support)",
+  "issuer": "Coordinated Behavioral Care (CBC)",
+  "source": "Public blank: https://cbcare.org/wp-content/uploads/CBC-Univeral-Referral-Form.pdf (cbcare.org/resources/forms)",
+  "blank": {
+    "sha256": "debac3b56c870125649f88291a393423cf7ff4923cd7e856f33ccf8b61559134",
+    "pages": 3,
+    "fillable": true
+  },
+  "reviewed": true,
+  "fields": [
+    {
+      "page": 1,
+      "widget": "Text6",
+      "key": "full_name"
+    },
+    {
+      "page": 1,
+      "widget": "Text7",
+      "key": "dob",
+      "format": "date"
+    },
+    {
+      "page": 1,
+      "widget": "Text10",
+      "key": "language"
+    },
+    {
+      "page": 1,
+      "widget": "Text12",
+      "key": "address"
+    },
+    {
+      "page": 1,
+      "widget": "Text13",
+      "key": "borough"
+    },
+    {
+      "page": 1,
+      "widget": "Text18",
+      "key": "shelter_name"
+    },
+    {
+      "page": 1,
+      "widget": "Text17",
+      "key": "phone"
+    },
+    {
+      "page": 1,
+      "widget": "Text19",
+      "key": "email"
+    },
+    {
+      "page": 1,
+      "widget": "Text20",
+      "key": "contact_method"
+    },
+    {
+      "page": 1,
+      "widget": "Text24",
+      "key": "insurance_plan"
+    },
+    {
+      "page": 1,
+      "widget": "Text25",
+      "key": "cin"
+    },
+    {
+      "page": 1,
+      "widget": "Text26",
+      "key": "ssn"
+    }
+  ],
+  "custom": {},
+  "manual": [],
+  "unmapped": [
+    {
+      "name": "Other",
+      "label": "Other",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Anticipated discharge date",
+      "label": "Anticipated discharge date",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Total  in past 12 months if known",
+      "label": "Total # in past 12 months, if known",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Contact Info TelephoneEmail",
+      "label": "Contact Info: (Telephone/Email)_",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Contact Info TelephoneEmail_2",
+      "label": "Contact Info: (Telephone/Email)_",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Contact Info TelephoneEmail_3",
+      "label": "Contact Info: (Telephone/Email)_",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text1",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text2",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text3",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text4",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text5",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text8",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text9",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text11",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Address",
+      "label": "Address:",
+      "type": "Text",
+      "page": 1,
+      "reason": "repeats address; probably another person's section"
+    },
+    {
+      "name": "Address",
+      "label": "Address:",
+      "type": "Text",
+      "page": 1,
+      "reason": "repeats address; probably another person's section"
+    },
+    {
+      "name": "Text14",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text15",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text16",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text21",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text22",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text23",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text27",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text28",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Text29",
+      "label": "",
+      "type": "Text",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box32",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box33",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box34",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box1",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box2",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box3",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box4",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box5",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box6",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box7",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box8",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box9",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box10",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box11",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box12",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box13",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box14",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box15",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box16",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box17",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box18",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box19",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box20",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box21",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box22",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box23",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box24",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box25",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box26",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "Check Box27",
+      "label": "",
+      "type": "CheckBox",
+      "page": 1,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "1",
+      "label": "1",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "2",
+      "label": "2",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "3",
+      "label": "3",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "1_2",
+      "label": "1",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "2_2",
+      "label": "2",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "3_2",
+      "label": "3",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "threatening or violent behaviors 1",
+      "label": "threatening, or violent behaviors [1]",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "name": "threatening or violent behaviors 2",
+      "label": "threatening, or violent behaviors [2]",
+      "type": "Text",
+      "page": 2,
+      "reason": "no shared key yet"
+    },
+    {
+      "page": 1,
+      "name": "Address",
+      "type": "Text"
+    }
+  ],
+  "prefilledInBlank": [],
+  "notes": "A referral form: the referring provider fills the program choice, referral date, consent, referrer and clinic table. This filler only pre-fills the applicant section so the referrer has it. Boxes are named Text1..Text29, so they were matched by position and checked on a rendered page. The three provider-table boxes named 'Address' are the clinic's address, not the applicant's. CIN and SSN only with --allow."
+}

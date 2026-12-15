@@ -3140,10 +3140,10 @@
    "https://www.nyc.gov/assets/dhs/downloads/pdf/DHS-13-Reasonable-Accommodation-Request-Form_English.pdf",
    "https://www.nyc.gov/assets/dhs/downloads/pdf/dhs-13-ra-request-form.pdf"
   ],
-  "fillable": "unknown",
+  "fillable": "no",
   "status": "verified",
   "area": "5. DHS Shelter (Single Adults) and HASA",
-  "notes": "",
+  "notes": "Flat PDF (06/30/2025 edition); typed underline fields, flatform.py detect misses them. No filler yet.",
   "filler": null
  },
  {
@@ -5268,19 +5268,22 @@
   "number": "Supportive Housing Standard Application (for leasing), 7/15/2024",
   "title": "Sections: name/address, household, income and assets, signatures. Assets under $5,000: self-certification. Over $5,000: 6 months of checking statements. Medical certification for accessible-unit reque",
   "issuer": "",
-  "kind": "requirement",
-  "who": [],
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
   "processes": [
    "supportive-housing-2010e"
   ],
   "urls": [
    "https://www.nyc.gov/assets/nycccoc/downloads/pdf/Supportive%20Housing%20Standard%20%20Application%20for%20Leasing%20Form%207.15.2024.pdf"
   ],
-  "fillable": "unknown",
+  "fillable": "yes",
   "status": "verified",
   "area": "D2. Referral, interview, lease-up",
   "notes": "",
-  "filler": null
+  "filler": "nyc-supportive-housing-standard-application"
  },
  {
   "id": "lease-up-documents",
@@ -5699,11 +5702,13 @@
   "processes": [
    "clubhouse-application"
   ],
-  "urls": [],
+  "urls": [
+   "https://sus.org/wp-content/uploads/2026/02/1.1DOH-Clubhouse-Application-Form-2025.pdf"
+  ],
   "fillable": "yes",
   "status": "verified",
   "area": "6. Mental Health / Health Homes / OMH Housing",
-  "notes": "Received by email from two clubhouses.",
+  "notes": "Received by email from two clubhouses. Public copy with a cover page posted by Services for the UnderServed: filler nys-clubhouse-application-2025-cover.",
   "filler": "nys-clubhouse-application-2025"
  },
  {
@@ -5953,5 +5958,179 @@
   "area": "Other",
   "notes": "Received. Letter drafted with documents.py artists.",
   "filler": "documents.py artists"
+ },
+ {
+  "id": "callen-lorde-hipaa-release",
+  "number": "",
+  "title": "Callen-Lorde Health Information Release Form (HIPAA)",
+  "issuer": "Callen-Lorde Community Health Center",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "esign-consent-release",
+   "clinic-portal-request"
+  ],
+  "urls": [
+   "https://callen-lorde.org/graphics/2025/11/2025_10-Health-Information-Release-Form-EN.pdf"
+  ],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "E. Releases and consents used in NY",
+  "notes": "Posted on callen-lorde.org/patient-forms. Patient section filled; release choices and signatures stay for the patient.",
+  "filler": "callen-lorde-hipaa-release"
+ },
+ {
+  "id": "callen-lorde-income-discount",
+  "number": "",
+  "title": "Callen-Lorde Application for Income-Based Discount (sliding fee)",
+  "issuer": "Callen-Lorde Community Health Center",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "clinic-portal-request"
+  ],
+  "urls": [
+   "https://callen-lorde.org/graphics/2020/07/Application-for-Income-Based-Discount.pdf"
+  ],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "Other",
+  "notes": "For uninsured patients. Posted on callen-lorde.org/patient-forms.",
+  "filler": "callen-lorde-income-discount"
+ },
+ {
+  "id": "cbc-universal-referral",
+  "number": "",
+  "title": "CBC Universal Referral Form (Health Home, Pathway Home, Safe Options Support)",
+  "issuer": "Coordinated Behavioral Care",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "health-home-enrollment",
+   "case-management-intake"
+  ],
+  "urls": [
+   "https://cbcare.org/wp-content/uploads/CBC-Univeral-Referral-Form.pdf"
+  ],
+  "fillable": "yes",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Submitted by a referring provider; the filler pre-fills the applicant section only.",
+  "filler": "cbc-universal-referral"
+ },
+ {
+  "id": "acmh-health-home-referral",
+  "number": "",
+  "title": "ACMH Health Home Care Coordination Referral Assessment",
+  "issuer": "ACMH, Inc.",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "health-home-enrollment"
+  ],
+  "urls": [
+   "https://acmhnyc.org/wp-content/uploads/2026/02/ACMH-Health-Home-Referral-Revised-2.18.25.pdf"
+  ],
+  "fillable": "no",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Flat PDF (typed lines). No filler yet: flatform.py detect found too few spaces; map by hand.",
+  "filler": null
+ },
+ {
+  "id": "fountain-house-manhattan-membership-application",
+  "number": "",
+  "title": "Fountain House Manhattan Membership Application (Sept 2024)",
+  "issuer": "Fountain House",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "clubhouse-application"
+  ],
+  "urls": [
+   "https://www.fountainhouse.org/assets/Revised-FH-UCA-September-2024.pdf"
+  ],
+  "fillable": "no",
+  "status": "verified",
+  "area": "6. Mental Health / Health Homes / OMH Housing",
+  "notes": "Flat 8-page PDF; needs a signed psychiatric attestation. flatform.py detect finds about 116 spaces; not yet reviewed. Other borough editions are linked from fountainhouse.org but blocked automated download.",
+  "filler": null
+ },
+ {
+  "id": "hfls-general-needs-loan",
+  "number": "",
+  "title": "Hebrew Free Loan Society General Needs Loan Application and Guarantor Forms",
+  "issuer": "Hebrew Free Loan Society",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "community-donation-request"
+  ],
+  "urls": [
+   "https://hfls.org/wp-content/uploads/2017/06/General-Needs-Loan-Application-_-Guarantor-Forms.pdf"
+  ],
+  "fillable": "no",
+  "status": "verified",
+  "area": "Other",
+  "notes": "Interest-free loan; needs guarantors. Flat PDF, no filler yet.",
+  "filler": null
+ },
+ {
+  "id": "srlp-membership-application",
+  "number": "",
+  "title": "Sylvia Rivera Law Project Membership Application",
+  "issuer": "Sylvia Rivera Law Project",
+  "kind": "form",
+  "who": [
+   "applicant"
+  ],
+  "processes": [
+   "advocacy-legal-intake"
+  ],
+  "urls": [
+   "https://srlp.org/wp-content/uploads/2018/02/Membership-Application.pdf"
+  ],
+  "fillable": "no",
+  "status": "verified",
+  "area": "C. NY legal services organizations",
+  "notes": "Membership, not legal intake (SRLP legal intake is by phone or walk-in). Flat PDF, no filler yet.",
+  "filler": null
+ },
+ {
+  "id": "dhs-client-accommodation-request",
+  "number": "",
+  "title": "DHS Reasonable Accommodation Request Form (client, older edition)",
+  "issuer": "NYC Department of Homeless Services",
+  "kind": "form",
+  "who": [
+   "applicant",
+   "provider"
+  ],
+  "processes": [
+   "dhs-single-adult-shelter"
+  ],
+  "urls": [
+   "https://www.nyc.gov/assets/dhs/downloads/pdf/client-accom-request-form.pdf"
+  ],
+  "fillable": "no",
+  "status": "verified",
+  "area": "5. DHS Shelter (Single Adults) and HASA",
+  "notes": "Older form; DHS-13 (06/30/2025) is current. Flat PDF.",
+  "filler": null
  }
 ]

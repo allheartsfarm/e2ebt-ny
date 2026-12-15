@@ -6,7 +6,7 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "test": "node src/test-routes.mjs && node src/test-handoff.mjs && node --test test-case.mjs test-auth.mjs test-signin.mjs test-holdline.mjs && node test-fresh.mjs && python3 build.py && node test-guide.mjs && python3 privacy_check.py && python3 -m unittest -q test_privacy test_forms test_notice test_job_search test_autofill test_flatform test_processes test_needs"
+    "test": "node src/test-routes.mjs && node src/test-handoff.mjs && node --test test-case.mjs test-auth.mjs test-signin.mjs test-records.mjs test-holdline.mjs && node test-fresh.mjs && python3 build.py && node test-guide.mjs && python3 privacy_check.py && python3 -m unittest -q test_privacy test_forms test_notice test_job_search test_autofill test_flatform test_processes test_needs"
   },
   "license": "Apache-2.0"
 }

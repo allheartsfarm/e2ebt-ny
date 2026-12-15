@@ -79,6 +79,8 @@ Other scripts call `session(PORTAL)` to reuse the saved sign-in. When a portal a
 
 ## Forms that have no filler yet
 
+Public blanks found on organizations' own websites that still need a filler (flat PDFs whose typed underlines `flatform.py detect` does not find well) are listed in paperwork/catalog.json with their URLs: Fountain House Manhattan membership application, ACMH Health Home referral, Hebrew Free Loan Society general needs loan, SRLP membership application and DHS-13.
+
 `python3 paperwork.py gaps` lists New York forms an applicant fills that have no filler yet. On a computer that can reach agency websites, `python3 paperwork.py blanks /private/blanks` downloads each public blank (no applicant data is sent) and drafts a filler in `library/drafts/` for review.
 
 ## Flat and scanned forms
@@ -125,6 +127,11 @@ never go in Git.
 | `ssa-1696` | SSA-1696 Appointment of a Representative (12-2024) | Section 1 claimant name and SSN only. Not yet tested on a real blank. |
 | `ssa-3373-bk` | SSA-3373-BK Function Report (fillable edition) | Name and SSN only; the rest is the claimant's own words. |
 | `ssa-3373-bk-dds-copy` | SSA-3373-BK (02-2024) flat copy mailed by NYS DDS | 191 spaces from `flatform.py`; answers come from an interview in the claimant's words. |
+| `callen-lorde-hipaa-release` | Callen-Lorde Health Information Release Form (2025-10) | Patient section only. Recipient, records, sensitive-information signatures and reason stay for the patient. |
+| `callen-lorde-income-discount` | Callen-Lorde Application for Income-Based Discount | Name, birth date, yearly income and dependents. Proof choices, initial and signature stay for the patient. |
+| `cbc-universal-referral` | CBC Universal Referral Form (Health Home, Pathway Home, Safe Options Support) | Pre-fills the applicant section for the referring provider. CIN and SSN only with `--allow`. |
+| `nyc-supportive-housing-standard-application` | NYC Supportive Housing Standard Application for Leasing (7.15.2024) | Name, address, pronouns, contact, household size, birth date. Income, history and certifications need a person. |
+| `nys-clubhouse-application-2025-cover` | NYS DOH Clubhouse Application (2025), public copy with a cover page | Same boxes as `nys-clubhouse-application-2025`, one page later. |
 
 E-signature requests (Dropbox Sign, DocuSign, MyChart) and online intake forms
 have no PDF to fill. Open them with the applicant or their case manager.

@@ -15,3 +15,5 @@ hra-intake.json
 hra-tracking.json
 HRA-guide.html
 .privacy-denylist
+node_modules/
+chatgpt-app/gpt/dist/
