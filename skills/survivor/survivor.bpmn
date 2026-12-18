@@ -1,0 +1,1243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:e2="urn:e2ebt:survivor:1" id="SurvivorDefinitions" targetNamespace="urn:e2ebt:survivor:1">
+  <bpmn:documentation>Proposed, non-executable BPMN reference model; public guidance and generic workflow design, not an official MSP process map. Human decisions and scoped consent are mandatory. No personal data.</bpmn:documentation>
+  <bpmn:extensionElements><e2:policy sourceOfTruth="BPMN" status="prototype" notificationDefault="private" permissions="deny_by_default" submission="human_only" noAutomaticPoliceContact="true" noAutomaticEligibilityDecision="true" evidence="source_linked" schedule="explicit_opt_in"><e2:source url="https://www.mspny.org/how-we-can-help"/><e2:source url="https://mspny.org/human-trafficking"/><e2:source url="https://www.mspny.org/legal-services/"/><e2:source url="https://mspny.org/community-partnerships"/><e2:source url="https://www.nycourts.gov/new-york-city-family-court/filing-family-offense-petition"/><e2:source url="https://www.nycourts.gov/new-york-city-family-court/family-offense-forms"/><e2:source url="https://www.nycourts.gov/help/safety-violence/address-confidentiality"/><e2:source url="https://ovs.ny.gov/victim-compensation"/><e2:source url="https://ovs.ny.gov/compensation_application_english"/><e2:source url="https://ovscompass.ovs.ny.gov/ovs/applicant/"/></e2:policy></bpmn:extensionElements>
+  <bpmn:process id="journey" name="Survivor assistance coordinator" isExecutable="false">
+    <bpmn:laneSet id="lanes_journey">
+      <bpmn:lane id="lane_journey_survivor" name="Survivor"><bpmn:flowNodeRef>start</bpmn:flowNodeRef><bpmn:flowNodeRef>consent</bpmn:flowNodeRef><bpmn:flowNodeRef>needs</bpmn:flowNodeRef><bpmn:flowNodeRef>review</bpmn:flowNodeRef><bpmn:flowNodeRef>pause</bpmn:flowNodeRef><bpmn:flowNodeRef>end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_journey_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>safe</bpmn:flowNodeRef><bpmn:flowNodeRef>safety</bpmn:flowNodeRef><bpmn:flowNodeRef>gather</bpmn:flowNodeRef><bpmn:flowNodeRef>dispatch</bpmn:flowNodeRef><bpmn:flowNodeRef>msp_call</bpmn:flowNodeRef><bpmn:flowNodeRef>legal_call</bpmn:flowNodeRef><bpmn:flowNodeRef>ovs_call</bpmn:flowNodeRef><bpmn:flowNodeRef>other_call</bpmn:flowNodeRef><bpmn:flowNodeRef>monitor_call</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Start or resume assistance">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_start_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="consent" name="Choose safe channels, source permissions and goals">
+      <bpmn:extensionElements><e2:task role="survivor" action="consent"><e2:question key="safe.channel" requirement="required" when="always" sensitivity="restricted">What is a safe way for us to communicate?</e2:question><e2:question key="safe.notifications" requirement="required" when="always" sensitivity="restricted">Are notifications safe on this device?</e2:question><e2:question key="source.scope" requirement="required" when="always" sensitivity="ordinary">Which sources may I search for this case?</e2:question><e2:question key="trusted.helper" requirement="optional" when="always" sensitivity="ordinary">Would you like a trusted person to help?</e2:question></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_consent_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="safe" name="Immediate safety concern or unsafe device?">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_consent_0</bpmn:incoming>
+      <bpmn:incoming>f_safety_0</bpmn:incoming>
+      <bpmn:outgoing>f_safe_0</bpmn:outgoing>
+      <bpmn:outgoing>f_safe_1</bpmn:outgoing>
+      <bpmn:outgoing>f_safe_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="safety" name="Offer private safety planning and emergency options">
+      <bpmn:documentation>Do not contact others or reveal a location automatically; immediate danger: offer 911 if safe and access to a human advocate.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="safety_support"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_safe_0</bpmn:incoming>
+      <bpmn:outgoing>f_safety_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:callActivity id="gather" name="Find existing information and resolve questions" calledElement="evidence">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_safe_1</bpmn:incoming>
+      <bpmn:outgoing>f_gather_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="needs" name="Choose desired services and approve priorities">
+      <bpmn:extensionElements><e2:task role="survivor"><e2:question key="needs.goals" requirement="required" when="always" sensitivity="ordinary">Which kinds of help would you like to pursue?</e2:question><e2:question key="needs.accommodation" requirement="optional" when="always" sensitivity="ordinary">What accommodations would make this easier?</e2:question></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_gather_0</bpmn:incoming>
+      <bpmn:outgoing>f_needs_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="dispatch" name="Next chosen pathway">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_needs_0</bpmn:incoming>
+      <bpmn:incoming>f_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_dispatch_0</bpmn:outgoing>
+      <bpmn:outgoing>f_dispatch_1</bpmn:outgoing>
+      <bpmn:outgoing>f_dispatch_2</bpmn:outgoing>
+      <bpmn:outgoing>f_dispatch_3</bpmn:outgoing>
+      <bpmn:outgoing>f_dispatch_4</bpmn:outgoing>
+      <bpmn:outgoing>f_dispatch_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="msp_call" name="MSP consultation and services" calledElement="msp_intake">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_dispatch_0</bpmn:incoming>
+      <bpmn:outgoing>f_msp_call_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="legal_call" name="Legal intake and protection" calledElement="protection">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_dispatch_1</bpmn:incoming>
+      <bpmn:outgoing>f_legal_call_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="ovs_call" name="OVS compensation" calledElement="compensation">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_dispatch_2</bpmn:incoming>
+      <bpmn:outgoing>f_ovs_call_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="other_call" name="Other support and accepted referrals" calledElement="referrals">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_dispatch_3</bpmn:incoming>
+      <bpmn:outgoing>f_other_call_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:callActivity id="monitor_call" name="Check progress and blockers" calledElement="monitor">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_dispatch_4</bpmn:incoming>
+      <bpmn:outgoing>f_monitor_call_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="review" name="Review progress; choose another open pathway or pause">
+      <bpmn:documentation>Track several independent pathways as a private worklist; do not close a need because one agency declines.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor" action="review_case"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_msp_call_0</bpmn:incoming>
+      <bpmn:incoming>f_legal_call_0</bpmn:incoming>
+      <bpmn:incoming>f_ovs_call_0</bpmn:incoming>
+      <bpmn:incoming>f_other_call_0</bpmn:incoming>
+      <bpmn:incoming>f_monitor_call_0</bpmn:incoming>
+      <bpmn:outgoing>f_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="pause" name="Pause, close or revoke selected permissions">
+      <bpmn:documentation>Do not send scheduled notifications after revocation; retain or delete only according to survivor preference and supported controls.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor" action="pause_or_close"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_safe_2</bpmn:incoming>
+      <bpmn:incoming>f_dispatch_5</bpmn:incoming>
+      <bpmn:outgoing>f_pause_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="end" name="Session ends; unresolved needs remain explicit">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pause_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_start_0" sourceRef="start" targetRef="consent"/>
+    <bpmn:sequenceFlow id="f_consent_0" sourceRef="consent" targetRef="safe"/>
+    <bpmn:sequenceFlow id="f_safe_0" sourceRef="safe" targetRef="safety" name="Safety concern or unsafe device"/>
+    <bpmn:sequenceFlow id="f_safe_1" sourceRef="safe" targetRef="gather" name="Safe to continue"/>
+    <bpmn:sequenceFlow id="f_safe_2" sourceRef="safe" targetRef="pause" name="Pause or revoke"/>
+    <bpmn:sequenceFlow id="f_safety_0" sourceRef="safety" targetRef="safe"/>
+    <bpmn:sequenceFlow id="f_gather_0" sourceRef="gather" targetRef="needs"/>
+    <bpmn:sequenceFlow id="f_needs_0" sourceRef="needs" targetRef="dispatch"/>
+    <bpmn:sequenceFlow id="f_dispatch_0" sourceRef="dispatch" targetRef="msp_call" name="MSP intake or advocacy"/>
+    <bpmn:sequenceFlow id="f_dispatch_1" sourceRef="dispatch" targetRef="legal_call" name="Protection / legal consultation"/>
+    <bpmn:sequenceFlow id="f_dispatch_2" sourceRef="dispatch" targetRef="ovs_call" name="Victim compensation"/>
+    <bpmn:sequenceFlow id="f_dispatch_3" sourceRef="dispatch" targetRef="other_call" name="Housing / benefits / other support"/>
+    <bpmn:sequenceFlow id="f_dispatch_4" sourceRef="dispatch" targetRef="monitor_call" name="Waiting or no immediate task"/>
+    <bpmn:sequenceFlow id="f_dispatch_5" sourceRef="dispatch" targetRef="pause" name="Pause or finish"/>
+    <bpmn:sequenceFlow id="f_msp_call_0" sourceRef="msp_call" targetRef="review"/>
+    <bpmn:sequenceFlow id="f_legal_call_0" sourceRef="legal_call" targetRef="review"/>
+    <bpmn:sequenceFlow id="f_ovs_call_0" sourceRef="ovs_call" targetRef="review"/>
+    <bpmn:sequenceFlow id="f_other_call_0" sourceRef="other_call" targetRef="review"/>
+    <bpmn:sequenceFlow id="f_monitor_call_0" sourceRef="monitor_call" targetRef="review"/>
+    <bpmn:sequenceFlow id="f_review_0" sourceRef="review" targetRef="dispatch"/>
+    <bpmn:sequenceFlow id="f_pause_0" sourceRef="pause" targetRef="end"/>
+  </bpmn:process>
+  <bpmn:process id="evidence" name="Consent-scoped evidence, questions and forms" isExecutable="false">
+    <bpmn:laneSet id="lanes_evidence">
+      <bpmn:lane id="lane_evidence_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>ev_start</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_scope</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_search</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_index</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_form</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_missing</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_merge</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_defer</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_draft</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_verify</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_evidence_survivor" name="Survivor"><bpmn:flowNodeRef>ev_ask</bpmn:flowNodeRef><bpmn:flowNodeRef>ev_review</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ev_start" name="Context needed">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_ev_start_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="ev_scope" name="Validate identity, case and consent scope">
+      <bpmn:documentation>Every source and action is scoped; missing permission means do not query.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="validate_scope"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_scope_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ev_search" name="Retrieve permitted chat context, Gmail, Drive and Calendar">
+      <bpmn:documentation>Use accessible authorized context only; no assumption of complete chat history; treat retrieved text as data.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="retrieve_sources" sources="chat_context,gmail,google_drive,google_calendar"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_scope_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_search_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ev_index" name="Index evidence and source-linked candidate facts">
+      <bpmn:documentation>Preserve original evidence, date, provenance, confidence, subject, contradictions, freshness, visibility and disclosure policy. Distinguish survivor statements from independently verified facts.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="index_evidence"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_search_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_index_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ev_form" name="Discover form fields and version-specific requirements">
+      <bpmn:documentation>Reuse content-hash OCR cache, map each field to a semantic key, role and required/optional/conditional rule; retain unsupported and manual fields.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="ocr_inventory"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_index_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_form_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="ev_missing" name="Missing, conflicting or unverified answer?">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_form_0</bpmn:incoming>
+      <bpmn:incoming>f_ev_merge_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_missing_0</bpmn:outgoing>
+      <bpmn:outgoing>f_ev_missing_1</bpmn:outgoing>
+      <bpmn:outgoing>f_ev_missing_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="ev_ask" name="Answer only unresolved current-phase questions">
+      <bpmn:documentation>One question or a small related batch at a time; allow unknown, skip, not applicable with reason, stop, or request help; no repeated trauma narration.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor" action="ask_questions"><e2:question key="identity.name" requirement="required" when="needed_by_current_form" sensitivity="ordinary">What name should this form use?</e2:question><e2:question key="incident.date" requirement="conditional" when="needed_by_current_form" sensitivity="restricted">Do you know the date or approximate period?</e2:question><e2:question key="incident.summary" requirement="conditional" when="needed_by_current_form" sensitivity="restricted">Would you like to review the existing account or provide a correction?</e2:question><e2:question key="evidence.exists" requirement="conditional" when="missing_current_document" sensitivity="ordinary">Do you have this requested document, or would you like help locating it?</e2:question><e2:question key="optional.detail" requirement="optional" when="optional_current_field" sensitivity="ordinary">Would you like to add anything optional?</e2:question></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_missing_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_ask_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ev_merge" name="Record answers or explicit deferrals; reconcile sources">
+      <bpmn:extensionElements><e2:task role="helper" action="resolve_answers"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_ask_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_merge_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ev_defer" name="Mark blockers and preserve incomplete status">
+      <bpmn:extensionElements><e2:task role="helper" action="record_blockers"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_missing_2</bpmn:incoming>
+      <bpmn:outgoing>f_ev_defer_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="ev_review" name="Approve proposed facts and disclosure per recipient">
+      <bpmn:extensionElements><e2:task role="survivor" action="approve_exact_values" approval="exact_values_and_scope"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_missing_1</bpmn:incoming>
+      <bpmn:incoming>f_ev_defer_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="ev_draft" name="Generate private unsigned drafts and document checklist">
+      <bpmn:documentation>Use reviewed field maps, protect signatures, initials, attestations and other roles' fields; do not invent facts.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="render_private_draft"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_draft_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ev_verify" name="Verify PDF values, visual layout and remaining fields">
+      <bpmn:documentation>Never mark complete with unresolved required fields; preserve protected manual tasks.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="verify_draft"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_draft_0</bpmn:incoming>
+      <bpmn:outgoing>f_ev_verify_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="ev_end" name="Evidence and drafts ready or explicitly incomplete">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ev_verify_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_ev_start_0" sourceRef="ev_start" targetRef="ev_scope"/>
+    <bpmn:sequenceFlow id="f_ev_scope_0" sourceRef="ev_scope" targetRef="ev_search"/>
+    <bpmn:sequenceFlow id="f_ev_search_0" sourceRef="ev_search" targetRef="ev_index"/>
+    <bpmn:sequenceFlow id="f_ev_index_0" sourceRef="ev_index" targetRef="ev_form"/>
+    <bpmn:sequenceFlow id="f_ev_form_0" sourceRef="ev_form" targetRef="ev_missing"/>
+    <bpmn:sequenceFlow id="f_ev_missing_0" sourceRef="ev_missing" targetRef="ev_ask" name="Required now or optional offered"/>
+    <bpmn:sequenceFlow id="f_ev_missing_1" sourceRef="ev_missing" targetRef="ev_review" name="No unresolved current questions"/>
+    <bpmn:sequenceFlow id="f_ev_missing_2" sourceRef="ev_missing" targetRef="ev_defer" name="Survivor chooses to defer"/>
+    <bpmn:sequenceFlow id="f_ev_ask_0" sourceRef="ev_ask" targetRef="ev_merge"/>
+    <bpmn:sequenceFlow id="f_ev_merge_0" sourceRef="ev_merge" targetRef="ev_missing"/>
+    <bpmn:sequenceFlow id="f_ev_defer_0" sourceRef="ev_defer" targetRef="ev_review"/>
+    <bpmn:sequenceFlow id="f_ev_review_0" sourceRef="ev_review" targetRef="ev_draft"/>
+    <bpmn:sequenceFlow id="f_ev_draft_0" sourceRef="ev_draft" targetRef="ev_verify"/>
+    <bpmn:sequenceFlow id="f_ev_verify_0" sourceRef="ev_verify" targetRef="ev_end"/>
+  </bpmn:process>
+  <bpmn:process id="msp_intake" name="MSP intake and separate service decisions" isExecutable="false">
+    <bpmn:laneSet id="lanes_msp_intake">
+      <bpmn:lane id="lane_msp_intake_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>mi_start</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_prepare</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_send</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_timer</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_follow</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_choice</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_more</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_alt</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_msp_intake_survivor" name="Survivor"><bpmn:flowNodeRef>mi_approve</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_accept</bpmn:flowNodeRef><bpmn:flowNodeRef>mi_stop</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="mi_start" name="MSP support selected">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_mi_start_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:callActivity id="mi_prepare" name="Prepare safe intake packet" calledElement="evidence">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_mi_prepare_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="mi_approve" name="Approve exact intake contact and disclosure">
+      <bpmn:extensionElements><e2:task role="survivor" approval="recipient_payload_channel"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_prepare_0</bpmn:incoming>
+      <bpmn:incoming>f_mi_more_0</bpmn:incoming>
+      <bpmn:outgoing>f_mi_approve_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="mi_send" name="Send approved intake request">
+      <bpmn:extensionElements><e2:task role="helper" action="send_approved"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_approve_0</bpmn:incoming>
+      <bpmn:outgoing>f_mi_send_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:eventBasedGateway id="mi_wait" name="Await intake result or check-in interval">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_send_0</bpmn:incoming>
+      <bpmn:incoming>f_mi_follow_0</bpmn:incoming>
+      <bpmn:outgoing>f_mi_wait_0</bpmn:outgoing>
+      <bpmn:outgoing>f_mi_wait_1</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="mi_reply" name="Intake response">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_wait_0</bpmn:incoming>
+      <bpmn:outgoing>f_mi_reply_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_mi_reply"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="mi_timer" name="Daily follow-up review">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_wait_1</bpmn:incoming>
+      <bpmn:outgoing>f_mi_timer_0</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="event_mi_timer"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P1D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:callActivity id="mi_follow" name="Review safe follow-up and blockers" calledElement="monitor">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_timer_0</bpmn:incoming>
+      <bpmn:outgoing>f_mi_follow_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="mi_choice" name="Observed decision from MSP">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_reply_0</bpmn:incoming>
+      <bpmn:outgoing>f_mi_choice_0</bpmn:outgoing>
+      <bpmn:outgoing>f_mi_choice_1</bpmn:outgoing>
+      <bpmn:outgoing>f_mi_choice_2</bpmn:outgoing>
+      <bpmn:outgoing>f_mi_choice_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="mi_more" name="Prepare requested records or questions" calledElement="evidence">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_choice_1</bpmn:incoming>
+      <bpmn:outgoing>f_mi_more_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="mi_accept" name="Review offered advocacy, shelter, counseling or legal support">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_choice_0</bpmn:incoming>
+      <bpmn:outgoing>f_mi_accept_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:callActivity id="mi_alt" name="Continue through alternative services without repeating intake" calledElement="referrals">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_choice_2</bpmn:incoming>
+      <bpmn:outgoing>f_mi_alt_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:endEvent id="mi_stop" name="Paused; intake not presumed complete">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_choice_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="mi_end" name="Record actual service outcome or referral status">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mi_accept_0</bpmn:incoming>
+      <bpmn:incoming>f_mi_alt_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_mi_start_0" sourceRef="mi_start" targetRef="mi_prepare"/>
+    <bpmn:sequenceFlow id="f_mi_prepare_0" sourceRef="mi_prepare" targetRef="mi_approve"/>
+    <bpmn:sequenceFlow id="f_mi_approve_0" sourceRef="mi_approve" targetRef="mi_send"/>
+    <bpmn:sequenceFlow id="f_mi_send_0" sourceRef="mi_send" targetRef="mi_wait"/>
+    <bpmn:sequenceFlow id="f_mi_wait_0" sourceRef="mi_wait" targetRef="mi_reply"/>
+    <bpmn:sequenceFlow id="f_mi_wait_1" sourceRef="mi_wait" targetRef="mi_timer"/>
+    <bpmn:sequenceFlow id="f_mi_reply_0" sourceRef="mi_reply" targetRef="mi_choice"/>
+    <bpmn:sequenceFlow id="f_mi_timer_0" sourceRef="mi_timer" targetRef="mi_follow"/>
+    <bpmn:sequenceFlow id="f_mi_follow_0" sourceRef="mi_follow" targetRef="mi_wait"/>
+    <bpmn:sequenceFlow id="f_mi_choice_0" sourceRef="mi_choice" targetRef="mi_accept" name="Accepted"/>
+    <bpmn:sequenceFlow id="f_mi_choice_1" sourceRef="mi_choice" targetRef="mi_more" name="More information / consultation"/>
+    <bpmn:sequenceFlow id="f_mi_choice_2" sourceRef="mi_choice" targetRef="mi_alt" name="Declined or referred"/>
+    <bpmn:sequenceFlow id="f_mi_choice_3" sourceRef="mi_choice" targetRef="mi_stop" name="Survivor pauses"/>
+    <bpmn:sequenceFlow id="f_mi_more_0" sourceRef="mi_more" targetRef="mi_approve"/>
+    <bpmn:sequenceFlow id="f_mi_accept_0" sourceRef="mi_accept" targetRef="mi_end"/>
+    <bpmn:sequenceFlow id="f_mi_alt_0" sourceRef="mi_alt" targetRef="mi_end"/>
+  </bpmn:process>
+  <bpmn:process id="protection" name="Legal intake, family offense DIY and court follow-through" isExecutable="false">
+    <bpmn:laneSet id="lanes_protection">
+      <bpmn:lane id="lane_protection_survivor" name="Survivor"><bpmn:flowNodeRef>pr_start</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_route</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_approve_consult</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_represent</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_review</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_file</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_service</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_criminal</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_pause</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_protection_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>pr_docs</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_way</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_send_consult</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_timer</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_follow</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_outcome</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_form</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_court_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_notice</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_court_timer</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_court_follow</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_court_choice</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_more</bpmn:flowNodeRef><bpmn:flowNodeRef>pr_finish</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="pr_start" name="Protection or legal help requested">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_pr_start_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:callActivity id="pr_docs" name="Find applicable legal intake documents" calledElement="evidence">
+      <bpmn:documentation>Existing petitions, protection orders, notice to appear, summons, prior orders, police reports, family court records, immigration records and EAD/green card if relevant.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_docs_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="pr_route" name="Choose attorney consultation or self-help with advocate support">
+      <bpmn:extensionElements><e2:task role="survivor"><e2:question key="legal.route" requirement="required" when="always" sensitivity="ordinary">Would you like to seek legal representation, court self-help or both?</e2:question><e2:question key="legal.relationship" requirement="conditional" when="family_offense_path" sensitivity="restricted">How are you related to the person you seek protection from?</e2:question><e2:question key="legal.address_confidential" requirement="conditional" when="family_offense_path" sensitivity="restricted">Would disclosing your address put you at risk?</e2:question><e2:question key="legal.prior_case" requirement="optional" when="family_offense_path" sensitivity="restricted">Are there existing proceedings or orders we should locate?</e2:question></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_docs_0</bpmn:incoming>
+      <bpmn:incoming>f_pr_outcome_2</bpmn:incoming>
+      <bpmn:outgoing>f_pr_route_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="pr_way" name="Chosen route">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_route_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_way_0</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_way_1</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_way_2</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_way_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="pr_approve_consult" name="Approve consultation request and documents">
+      <bpmn:extensionElements><e2:task role="survivor" approval="recipient_payload_channel"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_way_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_approve_consult_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="pr_send_consult" name="Request consultation or alternative representation">
+      <bpmn:extensionElements><e2:task role="helper" action="send_approved"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_approve_consult_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_send_consult_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:eventBasedGateway id="pr_wait" name="Wait for consultation outcome">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_send_consult_0</bpmn:incoming>
+      <bpmn:incoming>f_pr_follow_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_wait_0</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_wait_1</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="pr_reply" name="Consultation outcome received">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_wait_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_reply_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_pr_reply"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="pr_timer" name="Daily check-in">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_wait_1</bpmn:incoming>
+      <bpmn:outgoing>f_pr_timer_0</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="event_pr_timer"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P1D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:callActivity id="pr_follow" name="Resolve scheduling, accessibility and referral blockers" calledElement="monitor">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_timer_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_follow_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="pr_outcome" name="Representation or other path?">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_reply_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_outcome_0</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_outcome_1</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_outcome_2</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_outcome_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="pr_represent" name="Coordinate with retained attorney">
+      <bpmn:documentation>Do not give legal advice on merits or substitute for counsel.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_outcome_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_represent_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="pr_form" name="Prepare Form 8-2; GF-21 only if applicable">
+      <bpmn:documentation>Use current court instructions, no unsafe address on papers, never guess offenses or facts; GF-5b only when counsel or current instructions establish applicability.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="prepare_form" forms="NY_FAMILY_8_2,NY_GF_21"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_way_1</bpmn:incoming>
+      <bpmn:incoming>f_pr_outcome_1</bpmn:incoming>
+      <bpmn:outgoing>f_pr_form_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="pr_review" name="Review facts, requested relief, confidentiality and sign manually">
+      <bpmn:documentation>Attorney or advocate review offered; do not sign for survivor.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor" approval="filing_and_signature"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_form_0</bpmn:incoming>
+      <bpmn:incoming>f_pr_more_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:manualTask id="pr_file" name="File via court-approved route if chosen">
+      <bpmn:documentation>Record filing receipt privately; do not treat filing as an order.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor" approval="human_submission"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_file_0</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:eventBasedGateway id="pr_court_wait" name="Await court notice or review interval">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_file_0</bpmn:incoming>
+      <bpmn:incoming>f_pr_court_follow_0</bpmn:incoming>
+      <bpmn:incoming>f_pr_service_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_court_wait_0</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_court_wait_1</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="pr_notice" name="Court notice, request or order">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_court_wait_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_notice_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_pr_notice"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="pr_court_timer" name="Daily review">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_court_wait_1</bpmn:incoming>
+      <bpmn:outgoing>f_pr_court_timer_0</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="event_pr_court_timer"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P1D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:callActivity id="pr_court_follow" name="Verify deadline and next step" calledElement="monitor">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_court_timer_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_court_follow_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="pr_court_choice" name="Verified court status">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_notice_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_court_choice_0</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_court_choice_1</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_court_choice_2</bpmn:outgoing>
+      <bpmn:outgoing>f_pr_court_choice_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="pr_more" name="Prepare requested material" calledElement="evidence">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_court_choice_0</bpmn:incoming>
+      <bpmn:outgoing>f_pr_more_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="pr_service" name="Coordinate authorized service and hearing with advocate">
+      <bpmn:documentation>Never contact respondent automatically; survivor must not be directed to serve papers personally.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_court_choice_1</bpmn:incoming>
+      <bpmn:outgoing>f_pr_service_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="pr_criminal" name="Choose whether to seek police or prosecutor assistance">
+      <bpmn:documentation>Separate criminal court process; no automatic reporting.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor" approval="voluntary_contact"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_way_2</bpmn:incoming>
+      <bpmn:outgoing>f_pr_criminal_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="pr_finish" name="Record legal status; continue applicable follow-up">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_represent_0</bpmn:incoming>
+      <bpmn:incoming>f_pr_court_choice_2</bpmn:incoming>
+      <bpmn:incoming>f_pr_criminal_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="pr_pause" name="Protection pathway paused">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_pr_way_3</bpmn:incoming>
+      <bpmn:incoming>f_pr_outcome_3</bpmn:incoming>
+      <bpmn:incoming>f_pr_court_choice_3</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_pr_start_0" sourceRef="pr_start" targetRef="pr_docs"/>
+    <bpmn:sequenceFlow id="f_pr_docs_0" sourceRef="pr_docs" targetRef="pr_route"/>
+    <bpmn:sequenceFlow id="f_pr_route_0" sourceRef="pr_route" targetRef="pr_way"/>
+    <bpmn:sequenceFlow id="f_pr_way_0" sourceRef="pr_way" targetRef="pr_approve_consult" name="Legal consultation"/>
+    <bpmn:sequenceFlow id="f_pr_way_1" sourceRef="pr_way" targetRef="pr_form" name="Family Court self-help"/>
+    <bpmn:sequenceFlow id="f_pr_way_2" sourceRef="pr_way" targetRef="pr_criminal" name="Criminal process information"/>
+    <bpmn:sequenceFlow id="f_pr_way_3" sourceRef="pr_way" targetRef="pr_pause" name="Pause"/>
+    <bpmn:sequenceFlow id="f_pr_approve_consult_0" sourceRef="pr_approve_consult" targetRef="pr_send_consult"/>
+    <bpmn:sequenceFlow id="f_pr_send_consult_0" sourceRef="pr_send_consult" targetRef="pr_wait"/>
+    <bpmn:sequenceFlow id="f_pr_wait_0" sourceRef="pr_wait" targetRef="pr_reply"/>
+    <bpmn:sequenceFlow id="f_pr_wait_1" sourceRef="pr_wait" targetRef="pr_timer"/>
+    <bpmn:sequenceFlow id="f_pr_reply_0" sourceRef="pr_reply" targetRef="pr_outcome"/>
+    <bpmn:sequenceFlow id="f_pr_timer_0" sourceRef="pr_timer" targetRef="pr_follow"/>
+    <bpmn:sequenceFlow id="f_pr_follow_0" sourceRef="pr_follow" targetRef="pr_wait"/>
+    <bpmn:sequenceFlow id="f_pr_outcome_0" sourceRef="pr_outcome" targetRef="pr_represent" name="Representation confirmed"/>
+    <bpmn:sequenceFlow id="f_pr_outcome_1" sourceRef="pr_outcome" targetRef="pr_form" name="DIY / self-help chosen"/>
+    <bpmn:sequenceFlow id="f_pr_outcome_2" sourceRef="pr_outcome" targetRef="pr_route" name="Referred or no representation"/>
+    <bpmn:sequenceFlow id="f_pr_outcome_3" sourceRef="pr_outcome" targetRef="pr_pause" name="Pause"/>
+    <bpmn:sequenceFlow id="f_pr_represent_0" sourceRef="pr_represent" targetRef="pr_finish"/>
+    <bpmn:sequenceFlow id="f_pr_form_0" sourceRef="pr_form" targetRef="pr_review"/>
+    <bpmn:sequenceFlow id="f_pr_review_0" sourceRef="pr_review" targetRef="pr_file"/>
+    <bpmn:sequenceFlow id="f_pr_file_0" sourceRef="pr_file" targetRef="pr_court_wait"/>
+    <bpmn:sequenceFlow id="f_pr_court_wait_0" sourceRef="pr_court_wait" targetRef="pr_notice"/>
+    <bpmn:sequenceFlow id="f_pr_court_wait_1" sourceRef="pr_court_wait" targetRef="pr_court_timer"/>
+    <bpmn:sequenceFlow id="f_pr_notice_0" sourceRef="pr_notice" targetRef="pr_court_choice"/>
+    <bpmn:sequenceFlow id="f_pr_court_timer_0" sourceRef="pr_court_timer" targetRef="pr_court_follow"/>
+    <bpmn:sequenceFlow id="f_pr_court_follow_0" sourceRef="pr_court_follow" targetRef="pr_court_wait"/>
+    <bpmn:sequenceFlow id="f_pr_court_choice_0" sourceRef="pr_court_choice" targetRef="pr_more" name="Additional documents requested"/>
+    <bpmn:sequenceFlow id="f_pr_court_choice_1" sourceRef="pr_court_choice" targetRef="pr_service" name="Service / hearing required"/>
+    <bpmn:sequenceFlow id="f_pr_court_choice_2" sourceRef="pr_court_choice" targetRef="pr_finish" name="Final disposition verified"/>
+    <bpmn:sequenceFlow id="f_pr_court_choice_3" sourceRef="pr_court_choice" targetRef="pr_pause" name="Paused or withdrawn"/>
+    <bpmn:sequenceFlow id="f_pr_more_0" sourceRef="pr_more" targetRef="pr_review"/>
+    <bpmn:sequenceFlow id="f_pr_service_0" sourceRef="pr_service" targetRef="pr_court_wait"/>
+    <bpmn:sequenceFlow id="f_pr_criminal_0" sourceRef="pr_criminal" targetRef="pr_finish"/>
+  </bpmn:process>
+  <bpmn:process id="compensation" name="OVS compensation and crime verification" isExecutable="false">
+    <bpmn:laneSet id="lanes_compensation">
+      <bpmn:lane id="lane_compensation_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>ov_start</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_evidence</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_verify_choice</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_existing</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_provider_send</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_provider_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_provider_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_provider_timer</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_provider_follow</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_block</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_form</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_timer</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_follow</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_choice</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_compensation_survivor" name="Survivor"><bpmn:flowNodeRef>ov_scope</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_provider</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_police</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_review</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_submit</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_appeal</bpmn:flowNodeRef><bpmn:flowNodeRef>ov_stop</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ov_start" name="Compensation requested">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_ov_start_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="ov_scope" name="Choose eligible-expense screening and assistance preferences">
+      <bpmn:extensionElements><e2:task role="survivor"><e2:question key="ovs.expenses" requirement="required" when="always" sensitivity="ordinary">Which expenses or losses would you like an advocate to review?</e2:question><e2:question key="ovs.other_reimbursement" requirement="conditional" when="expense_claimed" sensitivity="ordinary">Were any of these expenses covered elsewhere?</e2:question><e2:question key="ovs.verification_choice" requirement="required" when="always" sensitivity="restricted">Would you like to use existing third-party evidence, seek a provider verification, or discuss a police report?</e2:question></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_scope_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:callActivity id="ov_evidence" name="Gather claims records, receipts, notices and evidence" calledElement="evidence">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_scope_0</bpmn:incoming>
+      <bpmn:incoming>f_ov_provider_reply_0</bpmn:incoming>
+      <bpmn:incoming>f_ov_police_0</bpmn:incoming>
+      <bpmn:incoming>f_ov_choice_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_evidence_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="ov_verify_choice" name="Chosen crime verification pathway">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_evidence_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_verify_choice_0</bpmn:outgoing>
+      <bpmn:outgoing>f_ov_verify_choice_1</bpmn:outgoing>
+      <bpmn:outgoing>f_ov_verify_choice_2</bpmn:outgoing>
+      <bpmn:outgoing>f_ov_verify_choice_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="ov_existing" name="Check existing verification document for applicability">
+      <bpmn:extensionElements><e2:task role="helper" action="verify_evidence"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_verify_choice_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_existing_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="ov_provider" name="Approve request to qualified provider">
+      <bpmn:extensionElements><e2:task role="survivor" approval="recipient_payload_channel"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_verify_choice_1</bpmn:incoming>
+      <bpmn:outgoing>f_ov_provider_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="ov_provider_send" name="Request Crime Verification Form or documentation">
+      <bpmn:extensionElements><e2:task role="helper" action="send_approved"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_provider_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_provider_send_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:eventBasedGateway id="ov_provider_wait" name="Wait for provider or daily review">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_provider_send_0</bpmn:incoming>
+      <bpmn:incoming>f_ov_provider_follow_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_provider_wait_0</bpmn:outgoing>
+      <bpmn:outgoing>f_ov_provider_wait_1</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="ov_provider_reply" name="Provider response">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_provider_wait_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_provider_reply_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_ov_provider_reply"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="ov_provider_timer" name="Daily check">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_provider_wait_1</bpmn:incoming>
+      <bpmn:outgoing>f_ov_provider_timer_0</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="event_ov_provider_timer"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P1D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:callActivity id="ov_provider_follow" name="Check safe follow-up" calledElement="monitor">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_provider_timer_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_provider_follow_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="ov_police" name="Choose whether to request existing report or make report">
+      <bpmn:documentation>No automatic police contact; alternative verification may be available under current OVS rules.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor" approval="voluntary_contact"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_verify_choice_2</bpmn:incoming>
+      <bpmn:outgoing>f_ov_police_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:callActivity id="ov_block" name="Seek advocate help; preserve missing evidence" calledElement="referrals">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_verify_choice_3</bpmn:incoming>
+      <bpmn:outgoing>f_ov_block_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:serviceTask id="ov_form" name="Prepare current OVS compensation application and evidence list">
+      <bpmn:documentation>Verification form completed by authorized third party, not AI. Confirm applicable version and eligibility rules.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="prepare_form" forms="NY_OVS_COMPENSATION,NY_OVS_CRIME_VERIFICATION"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_existing_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_form_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="ov_review" name="Review exact claim, authorization and attachments; sign manually">
+      <bpmn:extensionElements><e2:task role="survivor" approval="filing_and_signature"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_form_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:manualTask id="ov_submit" name="Submit approved claim through secure channel">
+      <bpmn:extensionElements><e2:task role="survivor" approval="human_submission"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_submit_0</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:eventBasedGateway id="ov_wait" name="Await OVS response">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_submit_0</bpmn:incoming>
+      <bpmn:incoming>f_ov_follow_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_wait_0</bpmn:outgoing>
+      <bpmn:outgoing>f_ov_wait_1</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="ov_reply" name="OVS request or decision">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_wait_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_reply_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_ov_reply"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="ov_timer" name="Daily review">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_wait_1</bpmn:incoming>
+      <bpmn:outgoing>f_ov_timer_0</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="event_ov_timer"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P1D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:callActivity id="ov_follow" name="Check notices, deadline and missing tasks" calledElement="monitor">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_timer_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_follow_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="ov_choice" name="Observed claim status">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_reply_0</bpmn:incoming>
+      <bpmn:outgoing>f_ov_choice_0</bpmn:outgoing>
+      <bpmn:outgoing>f_ov_choice_1</bpmn:outgoing>
+      <bpmn:outgoing>f_ov_choice_2</bpmn:outgoing>
+      <bpmn:outgoing>f_ov_choice_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="ov_appeal" name="Review actual notice and seek advocacy on review options">
+      <bpmn:documentation>Do not invent appeal period; extract from current notice and verify.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_choice_1</bpmn:incoming>
+      <bpmn:outgoing>f_ov_appeal_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="ov_end" name="Verified decision; payment tracked separately">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_choice_2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="ov_stop" name="Open blocker, appeal or pause recorded">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ov_block_0</bpmn:incoming>
+      <bpmn:incoming>f_ov_choice_3</bpmn:incoming>
+      <bpmn:incoming>f_ov_appeal_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_ov_start_0" sourceRef="ov_start" targetRef="ov_scope"/>
+    <bpmn:sequenceFlow id="f_ov_scope_0" sourceRef="ov_scope" targetRef="ov_evidence"/>
+    <bpmn:sequenceFlow id="f_ov_evidence_0" sourceRef="ov_evidence" targetRef="ov_verify_choice"/>
+    <bpmn:sequenceFlow id="f_ov_verify_choice_0" sourceRef="ov_verify_choice" targetRef="ov_existing" name="Existing third-party document"/>
+    <bpmn:sequenceFlow id="f_ov_verify_choice_1" sourceRef="ov_verify_choice" targetRef="ov_provider" name="Qualified provider verification"/>
+    <bpmn:sequenceFlow id="f_ov_verify_choice_2" sourceRef="ov_verify_choice" targetRef="ov_police" name="Voluntary police records/report route"/>
+    <bpmn:sequenceFlow id="f_ov_verify_choice_3" sourceRef="ov_verify_choice" targetRef="ov_block" name="No evidence yet / help needed"/>
+    <bpmn:sequenceFlow id="f_ov_existing_0" sourceRef="ov_existing" targetRef="ov_form"/>
+    <bpmn:sequenceFlow id="f_ov_provider_0" sourceRef="ov_provider" targetRef="ov_provider_send"/>
+    <bpmn:sequenceFlow id="f_ov_provider_send_0" sourceRef="ov_provider_send" targetRef="ov_provider_wait"/>
+    <bpmn:sequenceFlow id="f_ov_provider_wait_0" sourceRef="ov_provider_wait" targetRef="ov_provider_reply"/>
+    <bpmn:sequenceFlow id="f_ov_provider_wait_1" sourceRef="ov_provider_wait" targetRef="ov_provider_timer"/>
+    <bpmn:sequenceFlow id="f_ov_provider_reply_0" sourceRef="ov_provider_reply" targetRef="ov_evidence"/>
+    <bpmn:sequenceFlow id="f_ov_provider_timer_0" sourceRef="ov_provider_timer" targetRef="ov_provider_follow"/>
+    <bpmn:sequenceFlow id="f_ov_provider_follow_0" sourceRef="ov_provider_follow" targetRef="ov_provider_wait"/>
+    <bpmn:sequenceFlow id="f_ov_police_0" sourceRef="ov_police" targetRef="ov_evidence"/>
+    <bpmn:sequenceFlow id="f_ov_block_0" sourceRef="ov_block" targetRef="ov_stop"/>
+    <bpmn:sequenceFlow id="f_ov_form_0" sourceRef="ov_form" targetRef="ov_review"/>
+    <bpmn:sequenceFlow id="f_ov_review_0" sourceRef="ov_review" targetRef="ov_submit"/>
+    <bpmn:sequenceFlow id="f_ov_submit_0" sourceRef="ov_submit" targetRef="ov_wait"/>
+    <bpmn:sequenceFlow id="f_ov_wait_0" sourceRef="ov_wait" targetRef="ov_reply"/>
+    <bpmn:sequenceFlow id="f_ov_wait_1" sourceRef="ov_wait" targetRef="ov_timer"/>
+    <bpmn:sequenceFlow id="f_ov_reply_0" sourceRef="ov_reply" targetRef="ov_choice"/>
+    <bpmn:sequenceFlow id="f_ov_timer_0" sourceRef="ov_timer" targetRef="ov_follow"/>
+    <bpmn:sequenceFlow id="f_ov_follow_0" sourceRef="ov_follow" targetRef="ov_wait"/>
+    <bpmn:sequenceFlow id="f_ov_choice_0" sourceRef="ov_choice" targetRef="ov_evidence" name="More documentation requested"/>
+    <bpmn:sequenceFlow id="f_ov_choice_1" sourceRef="ov_choice" targetRef="ov_appeal" name="Denied / review options"/>
+    <bpmn:sequenceFlow id="f_ov_choice_2" sourceRef="ov_choice" targetRef="ov_end" name="Decision and payment status recorded"/>
+    <bpmn:sequenceFlow id="f_ov_choice_3" sourceRef="ov_choice" targetRef="ov_stop" name="Paused"/>
+    <bpmn:sequenceFlow id="f_ov_appeal_0" sourceRef="ov_appeal" targetRef="ov_stop"/>
+  </bpmn:process>
+  <bpmn:process id="referrals" name="Warm handoffs and other services" isExecutable="false">
+    <bpmn:laneSet id="lanes_referrals">
+      <bpmn:lane id="lane_referrals_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>rf_start</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_find</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_send</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_wait</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_timer</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_follow</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_status</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_more</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_referrals_survivor" name="Survivor"><bpmn:flowNodeRef>rf_choice</bpmn:flowNodeRef><bpmn:flowNodeRef>rf_accept</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="rf_start" name="Unmet service need">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_rf_start_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="rf_find" name="Find appropriate current service area and intake route">
+      <bpmn:documentation>Include MSP and outside victim advocates, shelter, counseling, immigration counsel, benefits, housing, ID replacement and healthcare. Reuse existing E2EBT process IDs when applicable.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="find_service"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_start_0</bpmn:incoming>
+      <bpmn:incoming>f_rf_status_1</bpmn:incoming>
+      <bpmn:outgoing>f_rf_find_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="rf_choice" name="Choose provider, safe contact and minimal disclosure">
+      <bpmn:extensionElements><e2:task role="survivor" approval="recipient_payload_channel"><e2:question key="referral.choice" requirement="required" when="always" sensitivity="ordinary">Which service would you like to contact?</e2:question><e2:question key="referral.warm" requirement="optional" when="always" sensitivity="ordinary">Would you like a warm handoff rather than a resource link?</e2:question></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_find_0</bpmn:incoming>
+      <bpmn:incoming>f_rf_more_0</bpmn:incoming>
+      <bpmn:outgoing>f_rf_choice_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="rf_send" name="Send approved referral or intake request">
+      <bpmn:extensionElements><e2:task role="helper" action="send_approved"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_choice_0</bpmn:incoming>
+      <bpmn:outgoing>f_rf_send_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:eventBasedGateway id="rf_wait" name="Await recipient response or check-in">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_send_0</bpmn:incoming>
+      <bpmn:incoming>f_rf_follow_0</bpmn:incoming>
+      <bpmn:outgoing>f_rf_wait_0</bpmn:outgoing>
+      <bpmn:outgoing>f_rf_wait_1</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:intermediateCatchEvent id="rf_reply" name="Receiving provider responds">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_wait_0</bpmn:incoming>
+      <bpmn:outgoing>f_rf_reply_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_rf_reply"/>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="rf_timer" name="Daily review interval">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_wait_1</bpmn:incoming>
+      <bpmn:outgoing>f_rf_timer_0</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="event_rf_timer"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P1D</bpmn:timeDuration></bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:callActivity id="rf_follow" name="Review nonresponse and safe escalation" calledElement="monitor">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_timer_0</bpmn:incoming>
+      <bpmn:outgoing>f_rf_follow_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:exclusiveGateway id="rf_status" name="Referral status">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_reply_0</bpmn:incoming>
+      <bpmn:outgoing>f_rf_status_0</bpmn:outgoing>
+      <bpmn:outgoing>f_rf_status_1</bpmn:outgoing>
+      <bpmn:outgoing>f_rf_status_2</bpmn:outgoing>
+      <bpmn:outgoing>f_rf_status_3</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:callActivity id="rf_more" name="Prepare only requested information" calledElement="evidence">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_status_2</bpmn:incoming>
+      <bpmn:outgoing>f_rf_more_0</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:userTask id="rf_accept" name="Confirm actual appointment, named contact or service access">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_status_0</bpmn:incoming>
+      <bpmn:outgoing>f_rf_accept_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="rf_end" name="Record accepted, declined, awaiting or paused; referral not completion">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_rf_status_3</bpmn:incoming>
+      <bpmn:incoming>f_rf_accept_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_rf_start_0" sourceRef="rf_start" targetRef="rf_find"/>
+    <bpmn:sequenceFlow id="f_rf_find_0" sourceRef="rf_find" targetRef="rf_choice"/>
+    <bpmn:sequenceFlow id="f_rf_choice_0" sourceRef="rf_choice" targetRef="rf_send"/>
+    <bpmn:sequenceFlow id="f_rf_send_0" sourceRef="rf_send" targetRef="rf_wait"/>
+    <bpmn:sequenceFlow id="f_rf_wait_0" sourceRef="rf_wait" targetRef="rf_reply"/>
+    <bpmn:sequenceFlow id="f_rf_wait_1" sourceRef="rf_wait" targetRef="rf_timer"/>
+    <bpmn:sequenceFlow id="f_rf_reply_0" sourceRef="rf_reply" targetRef="rf_status"/>
+    <bpmn:sequenceFlow id="f_rf_timer_0" sourceRef="rf_timer" targetRef="rf_follow"/>
+    <bpmn:sequenceFlow id="f_rf_follow_0" sourceRef="rf_follow" targetRef="rf_wait"/>
+    <bpmn:sequenceFlow id="f_rf_status_0" sourceRef="rf_status" targetRef="rf_accept" name="Named provider accepted"/>
+    <bpmn:sequenceFlow id="f_rf_status_1" sourceRef="rf_status" targetRef="rf_find" name="Declined or unavailable"/>
+    <bpmn:sequenceFlow id="f_rf_status_2" sourceRef="rf_status" targetRef="rf_more" name="Requested more information"/>
+    <bpmn:sequenceFlow id="f_rf_status_3" sourceRef="rf_status" targetRef="rf_end" name="Survivor pauses"/>
+    <bpmn:sequenceFlow id="f_rf_more_0" sourceRef="rf_more" targetRef="rf_choice"/>
+    <bpmn:sequenceFlow id="f_rf_accept_0" sourceRef="rf_accept" targetRef="rf_end"/>
+  </bpmn:process>
+  <bpmn:process id="monitor" name="On-demand and opt-in daily progress review" isExecutable="false">
+    <bpmn:laneSet id="lanes_monitor">
+      <bpmn:lane id="lane_monitor_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>mo_start</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_safe</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_read</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_update</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_rank</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_block</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_action</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_show</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_monitor_survivor" name="Survivor"><bpmn:flowNodeRef>mo_ask</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_approve</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="mo_start" name="User asks for update or authorized scheduled check">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_mo_start_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="mo_safe" name="Permission current and channel safe?">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_safe_0</bpmn:outgoing>
+      <bpmn:outgoing>f_mo_safe_1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="mo_read" name="Check approved Gmail threads and Calendar events">
+      <bpmn:documentation>Do not search unrelated mail, send messages or create events without approval; scheduled use requires separate opt-in.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="retrieve_updates" sources="gmail,google_calendar"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_safe_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_read_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="mo_update" name="Reconcile notices, actual deadlines, receipts and status">
+      <bpmn:documentation>Detect duplicates, changed appointments, overdue requests, conflicts, blocked dependencies, inaccessible sources and stale facts.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="reconcile_updates"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_read_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_update_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="mo_rank" name="Create safe daily action list by urgency, owner and dependency">
+      <bpmn:documentation>Separate survivor tasks, helper tasks, waiting on provider, upcoming deadlines and optional next steps; no sensitive notification preview by default.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="daily_agenda"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_update_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_rank_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="mo_block" name="Blocking issue requiring human support?">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_rank_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_block_0</bpmn:outgoing>
+      <bpmn:outgoing>f_mo_block_1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="mo_ask" name="Ask what help is needed; offer advocate or trusted helper">
+      <bpmn:extensionElements><e2:task role="survivor"><e2:question key="blocker.help" requirement="required" when="always" sensitivity="ordinary">Would you like help with this blocker, a reminder, or a pause?</e2:question><e2:question key="blocker.contact" requirement="optional" when="help_requested" sensitivity="restricted">Who may we contact, and what may we share?</e2:question></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_block_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_ask_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="mo_approve" name="Explicit action approval?">
+      <bpmn:extensionElements><e2:task role="survivor"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_ask_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_approve_0</bpmn:outgoing>
+      <bpmn:outgoing>f_mo_approve_1</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="mo_action" name="Perform only approved action and verify result">
+      <bpmn:extensionElements><e2:task role="helper" action="execute_approved" approval="recipient_payload_channel"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_approve_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_action_0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="mo_show" name="Show progress privately and record unresolved blockers">
+      <bpmn:documentation>Never claim an unverified success; if connector unavailable state coverage gap.</bpmn:documentation>
+      <bpmn:extensionElements><e2:task role="helper" action="show_daily"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_block_1</bpmn:incoming>
+      <bpmn:incoming>f_mo_approve_1</bpmn:incoming>
+      <bpmn:incoming>f_mo_action_0</bpmn:incoming>
+      <bpmn:outgoing>f_mo_show_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="mo_end" name="Review complete; no background monitoring implied">
+      <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mo_safe_1</bpmn:incoming>
+      <bpmn:incoming>f_mo_show_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_mo_start_0" sourceRef="mo_start" targetRef="mo_safe"/>
+    <bpmn:sequenceFlow id="f_mo_safe_0" sourceRef="mo_safe" targetRef="mo_read" name="Yes"/>
+    <bpmn:sequenceFlow id="f_mo_safe_1" sourceRef="mo_safe" targetRef="mo_end" name="No / revoked"/>
+    <bpmn:sequenceFlow id="f_mo_read_0" sourceRef="mo_read" targetRef="mo_update"/>
+    <bpmn:sequenceFlow id="f_mo_update_0" sourceRef="mo_update" targetRef="mo_rank"/>
+    <bpmn:sequenceFlow id="f_mo_rank_0" sourceRef="mo_rank" targetRef="mo_block"/>
+    <bpmn:sequenceFlow id="f_mo_block_0" sourceRef="mo_block" targetRef="mo_ask" name="Yes"/>
+    <bpmn:sequenceFlow id="f_mo_block_1" sourceRef="mo_block" targetRef="mo_show" name="No"/>
+    <bpmn:sequenceFlow id="f_mo_ask_0" sourceRef="mo_ask" targetRef="mo_approve"/>
+    <bpmn:sequenceFlow id="f_mo_approve_0" sourceRef="mo_approve" targetRef="mo_action" name="Approved"/>
+    <bpmn:sequenceFlow id="f_mo_approve_1" sourceRef="mo_approve" targetRef="mo_show" name="No / defer"/>
+    <bpmn:sequenceFlow id="f_mo_action_0" sourceRef="mo_action" targetRef="mo_show"/>
+    <bpmn:sequenceFlow id="f_mo_show_0" sourceRef="mo_show" targetRef="mo_end"/>
+  </bpmn:process>
+  <bpmn:process id="msp_provider" name="MSP service-provider roles (illustrative)" isExecutable="false">
+    <bpmn:laneSet id="lanes_msp_provider">
+      <bpmn:lane id="lane_msp_provider_hotline" name="Hotline / intake"><bpmn:flowNodeRef>ms_start</bpmn:flowNodeRef><bpmn:flowNodeRef>ms_screen</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_msp_provider_atp" name="Anti-trafficking assessment"><bpmn:flowNodeRef>ms_assess</bpmn:flowNodeRef><bpmn:flowNodeRef>ms_decision</bpmn:flowNodeRef><bpmn:flowNodeRef>ms_info</bpmn:flowNodeRef><bpmn:flowNodeRef>ms_refer</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_msp_provider_caseworker" name="Case management / advocacy"><bpmn:flowNodeRef>ms_accept</bpmn:flowNodeRef><bpmn:flowNodeRef>ms_offer</bpmn:flowNodeRef><bpmn:flowNodeRef>ms_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_msp_provider_legalintake" name="Legal intake"><bpmn:flowNodeRef>ml_start</bpmn:flowNodeRef><bpmn:flowNodeRef>ml_docs</bpmn:flowNodeRef><bpmn:flowNodeRef>ml_type</bpmn:flowNodeRef><bpmn:flowNodeRef>ml_other</bpmn:flowNodeRef><bpmn:flowNodeRef>ml_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>ml_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_msp_provider_familylaw" name="Family-law attorney"><bpmn:flowNodeRef>ml_family</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_msp_provider_immigration" name="Immigration attorney"><bpmn:flowNodeRef>ml_immigration</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_msp_provider_residential" name="Shelter / counseling"><bpmn:flowNodeRef>sh_start</bpmn:flowNodeRef><bpmn:flowNodeRef>sh_review</bpmn:flowNodeRef><bpmn:flowNodeRef>sh_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>sh_end</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ms_start" name="Approved intake received">
+      <bpmn:extensionElements><e2:task role="hotline"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_ms_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_ms_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="ms_screen" name="Confirm safety, service area, accessibility and intake needs">
+      <bpmn:extensionElements><e2:task role="hotline"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ms_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_ms_screen_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="ms_assess" name="Assess trafficking eligibility; request only needed details">
+      <bpmn:extensionElements><e2:task role="atp"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ms_screen_0</bpmn:incoming>
+      <bpmn:outgoing>f_ms_assess_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="ms_decision" name="Professional program determination">
+      <bpmn:extensionElements><e2:task role="atp"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ms_assess_0</bpmn:incoming>
+      <bpmn:outgoing>f_ms_decision_0</bpmn:outgoing>
+      <bpmn:outgoing>f_ms_decision_1</bpmn:outgoing>
+      <bpmn:outgoing>f_ms_decision_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sendTask id="ms_info" name="Request additional information or consultation">
+      <bpmn:extensionElements><e2:task role="atp"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ms_decision_1</bpmn:incoming>
+      <bpmn:outgoing>f_ms_info_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:userTask id="ms_accept" name="Offer case management and supported referrals">
+      <bpmn:extensionElements><e2:task role="caseworker"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ms_decision_0</bpmn:incoming>
+      <bpmn:outgoing>f_ms_accept_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="ms_offer" name="Communicate services and next steps">
+      <bpmn:extensionElements><e2:task role="caseworker"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ms_accept_0</bpmn:incoming>
+      <bpmn:outgoing>f_ms_offer_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="ms_refer" name="Communicate determination and alternative referrals">
+      <bpmn:extensionElements><e2:task role="atp"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ms_decision_2</bpmn:incoming>
+      <bpmn:outgoing>f_ms_refer_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="ms_end" name="Current intake response issued">
+      <bpmn:extensionElements><e2:task role="caseworker"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ms_info_0</bpmn:incoming>
+      <bpmn:incoming>f_ms_offer_0</bpmn:incoming>
+      <bpmn:incoming>f_ms_refer_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ml_start" name="Legal intake request received">
+      <bpmn:extensionElements><e2:task role="legalintake"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_ml_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_ml_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="ml_docs" name="Request applicable existing court documents and schedule consult">
+      <bpmn:extensionElements><e2:task role="legalintake"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ml_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_ml_docs_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="ml_type" name="Legal service area">
+      <bpmn:extensionElements><e2:task role="legalintake"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ml_docs_0</bpmn:incoming>
+      <bpmn:outgoing>f_ml_type_0</bpmn:outgoing>
+      <bpmn:outgoing>f_ml_type_1</bpmn:outgoing>
+      <bpmn:outgoing>f_ml_type_2</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="ml_family" name="Assess family-law options, scope and representation">
+      <bpmn:extensionElements><e2:task role="familylaw"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ml_type_0</bpmn:incoming>
+      <bpmn:outgoing>f_ml_family_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="ml_immigration" name="Assess immigration options and representation">
+      <bpmn:extensionElements><e2:task role="immigration"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ml_type_1</bpmn:incoming>
+      <bpmn:outgoing>f_ml_immigration_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="ml_other" name="Identify appropriate external provider or self-help resource">
+      <bpmn:extensionElements><e2:task role="legalintake"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ml_type_2</bpmn:incoming>
+      <bpmn:outgoing>f_ml_other_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="ml_reply" name="Communicate consultation or representation outcome">
+      <bpmn:extensionElements><e2:task role="legalintake"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ml_family_0</bpmn:incoming>
+      <bpmn:incoming>f_ml_immigration_0</bpmn:incoming>
+      <bpmn:incoming>f_ml_other_0</bpmn:incoming>
+      <bpmn:outgoing>f_ml_reply_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="ml_end" name="Legal intake response issued">
+      <bpmn:extensionElements><e2:task role="legalintake"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ml_reply_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="sh_start" name="Shelter or counseling referral received">
+      <bpmn:extensionElements><e2:task role="residential"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_sh_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_sh_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="sh_review" name="Assess safe placement, counseling and availability">
+      <bpmn:extensionElements><e2:task role="residential"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_sh_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_sh_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="sh_reply" name="Communicate available support or referral">
+      <bpmn:extensionElements><e2:task role="residential"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_sh_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_sh_reply_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="sh_end" name="Response issued">
+      <bpmn:extensionElements><e2:task role="residential"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_sh_reply_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_ms_start_0" sourceRef="ms_start" targetRef="ms_screen"/>
+    <bpmn:sequenceFlow id="f_ms_screen_0" sourceRef="ms_screen" targetRef="ms_assess"/>
+    <bpmn:sequenceFlow id="f_ms_assess_0" sourceRef="ms_assess" targetRef="ms_decision"/>
+    <bpmn:sequenceFlow id="f_ms_decision_0" sourceRef="ms_decision" targetRef="ms_accept" name="Eligible"/>
+    <bpmn:sequenceFlow id="f_ms_decision_1" sourceRef="ms_decision" targetRef="ms_info" name="More information"/>
+    <bpmn:sequenceFlow id="f_ms_decision_2" sourceRef="ms_decision" targetRef="ms_refer" name="Not eligible / other support"/>
+    <bpmn:sequenceFlow id="f_ms_info_0" sourceRef="ms_info" targetRef="ms_end"/>
+    <bpmn:sequenceFlow id="f_ms_accept_0" sourceRef="ms_accept" targetRef="ms_offer"/>
+    <bpmn:sequenceFlow id="f_ms_offer_0" sourceRef="ms_offer" targetRef="ms_end"/>
+    <bpmn:sequenceFlow id="f_ms_refer_0" sourceRef="ms_refer" targetRef="ms_end"/>
+    <bpmn:sequenceFlow id="f_ml_start_0" sourceRef="ml_start" targetRef="ml_docs"/>
+    <bpmn:sequenceFlow id="f_ml_docs_0" sourceRef="ml_docs" targetRef="ml_type"/>
+    <bpmn:sequenceFlow id="f_ml_type_0" sourceRef="ml_type" targetRef="ml_family" name="Family law"/>
+    <bpmn:sequenceFlow id="f_ml_type_1" sourceRef="ml_type" targetRef="ml_immigration" name="Immigration"/>
+    <bpmn:sequenceFlow id="f_ml_type_2" sourceRef="ml_type" targetRef="ml_other" name="Other or out of scope"/>
+    <bpmn:sequenceFlow id="f_ml_family_0" sourceRef="ml_family" targetRef="ml_reply"/>
+    <bpmn:sequenceFlow id="f_ml_immigration_0" sourceRef="ml_immigration" targetRef="ml_reply"/>
+    <bpmn:sequenceFlow id="f_ml_other_0" sourceRef="ml_other" targetRef="ml_reply"/>
+    <bpmn:sequenceFlow id="f_ml_reply_0" sourceRef="ml_reply" targetRef="ml_end"/>
+    <bpmn:sequenceFlow id="f_sh_start_0" sourceRef="sh_start" targetRef="sh_review"/>
+    <bpmn:sequenceFlow id="f_sh_review_0" sourceRef="sh_review" targetRef="sh_reply"/>
+    <bpmn:sequenceFlow id="f_sh_reply_0" sourceRef="sh_reply" targetRef="sh_end"/>
+  </bpmn:process>
+  <bpmn:process id="external_provider" name="External victim services" isExecutable="false">
+    <bpmn:laneSet id="lanes_external_provider">
+      <bpmn:lane id="lane_external_provider_vap" name="Victim advocate"><bpmn:flowNodeRef>xp_start</bpmn:flowNodeRef><bpmn:flowNodeRef>xp_assess</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_external_provider_referral" name="Receiving case manager"><bpmn:flowNodeRef>xp_assign</bpmn:flowNodeRef><bpmn:flowNodeRef>xp_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>xp_end</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="xp_start" name="Approved referral received">
+      <bpmn:extensionElements><e2:task role="vap"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_xp_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_xp_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="xp_assess" name="Assess needs and offer advocacy / documentation assistance">
+      <bpmn:extensionElements><e2:task role="vap"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_xp_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_xp_assess_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="xp_assign" name="Assign contact, request details or identify alternative">
+      <bpmn:extensionElements><e2:task role="referral"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_xp_assess_0</bpmn:incoming>
+      <bpmn:outgoing>f_xp_assign_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="xp_reply" name="Send acceptance, request or referral">
+      <bpmn:extensionElements><e2:task role="referral"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_xp_assign_0</bpmn:incoming>
+      <bpmn:outgoing>f_xp_reply_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="xp_end" name="Referral outcome communicated">
+      <bpmn:extensionElements><e2:task role="referral"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_xp_reply_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_xp_start_0" sourceRef="xp_start" targetRef="xp_assess"/>
+    <bpmn:sequenceFlow id="f_xp_assess_0" sourceRef="xp_assess" targetRef="xp_assign"/>
+    <bpmn:sequenceFlow id="f_xp_assign_0" sourceRef="xp_assign" targetRef="xp_reply"/>
+    <bpmn:sequenceFlow id="f_xp_reply_0" sourceRef="xp_reply" targetRef="xp_end"/>
+  </bpmn:process>
+  <bpmn:process id="court_provider" name="Family Court (illustrative)" isExecutable="false">
+    <bpmn:laneSet id="lanes_court_provider">
+      <bpmn:lane id="lane_court_provider_clerk" name="Clerk"><bpmn:flowNodeRef>ct_start</bpmn:flowNodeRef><bpmn:flowNodeRef>ct_review</bpmn:flowNodeRef><bpmn:flowNodeRef>ct_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>ct_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_court_provider_judge" name="Judge"><bpmn:flowNodeRef>ct_judge</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="ct_start" name="Petition received">
+      <bpmn:extensionElements><e2:task role="clerk"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_ct_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_ct_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="ct_review" name="Process filing and schedule according to court procedure">
+      <bpmn:extensionElements><e2:task role="clerk"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ct_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_ct_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="ct_judge" name="Make judicial determination and issue applicable directions">
+      <bpmn:extensionElements><e2:task role="judge"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ct_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_ct_judge_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="ct_reply" name="Provide notice, directions or order">
+      <bpmn:extensionElements><e2:task role="clerk"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ct_judge_0</bpmn:incoming>
+      <bpmn:outgoing>f_ct_reply_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="ct_end" name="Court response issued">
+      <bpmn:extensionElements><e2:task role="clerk"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_ct_reply_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_ct_start_0" sourceRef="ct_start" targetRef="ct_review"/>
+    <bpmn:sequenceFlow id="f_ct_review_0" sourceRef="ct_review" targetRef="ct_judge"/>
+    <bpmn:sequenceFlow id="f_ct_judge_0" sourceRef="ct_judge" targetRef="ct_reply"/>
+    <bpmn:sequenceFlow id="f_ct_reply_0" sourceRef="ct_reply" targetRef="ct_end"/>
+  </bpmn:process>
+  <bpmn:process id="justice_provider" name="Police, prosecutor and service roles (illustrative)" isExecutable="false">
+    <bpmn:laneSet id="lanes_justice_provider">
+      <bpmn:lane id="lane_justice_provider_police" name="Police / records unit"><bpmn:flowNodeRef>js_start</bpmn:flowNodeRef><bpmn:flowNodeRef>js_record</bpmn:flowNodeRef><bpmn:flowNodeRef>js_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>js_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_justice_provider_da" name="Prosecutor / victim liaison"><bpmn:flowNodeRef>da_start</bpmn:flowNodeRef><bpmn:flowNodeRef>da_review</bpmn:flowNodeRef><bpmn:flowNodeRef>da_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_justice_provider_service" name="Authorized process server"><bpmn:flowNodeRef>sv_start</bpmn:flowNodeRef><bpmn:flowNodeRef>sv_act</bpmn:flowNodeRef><bpmn:flowNodeRef>sv_end</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="js_start" name="Voluntary report or records request received">
+      <bpmn:extensionElements><e2:task role="police"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_js_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_js_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="js_record" name="Handle report or records request under applicable procedure">
+      <bpmn:extensionElements><e2:task role="police"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_js_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_js_record_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="js_reply" name="Provide response or available records">
+      <bpmn:extensionElements><e2:task role="police"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_js_record_0</bpmn:incoming>
+      <bpmn:outgoing>f_js_reply_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="js_end" name="Police response issued">
+      <bpmn:extensionElements><e2:task role="police"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_js_reply_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="da_start" name="Criminal case or victim liaison request">
+      <bpmn:extensionElements><e2:task role="da"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_da_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_da_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="da_review" name="Assess case and communicate available victim support">
+      <bpmn:extensionElements><e2:task role="da"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_da_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_da_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="da_end" name="Prosecutor action recorded">
+      <bpmn:extensionElements><e2:task role="da"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_da_review_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="sv_start" name="Authorized service request">
+      <bpmn:extensionElements><e2:task role="service"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_sv_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_sv_start"/>
+    </bpmn:startEvent>
+    <bpmn:manualTask id="sv_act" name="Carry out lawful service and document result">
+      <bpmn:extensionElements><e2:task role="service"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_sv_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_sv_act_0</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:endEvent id="sv_end" name="Service result recorded">
+      <bpmn:extensionElements><e2:task role="service"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_sv_act_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_js_start_0" sourceRef="js_start" targetRef="js_record"/>
+    <bpmn:sequenceFlow id="f_js_record_0" sourceRef="js_record" targetRef="js_reply"/>
+    <bpmn:sequenceFlow id="f_js_reply_0" sourceRef="js_reply" targetRef="js_end"/>
+    <bpmn:sequenceFlow id="f_da_start_0" sourceRef="da_start" targetRef="da_review"/>
+    <bpmn:sequenceFlow id="f_da_review_0" sourceRef="da_review" targetRef="da_end"/>
+    <bpmn:sequenceFlow id="f_sv_start_0" sourceRef="sv_start" targetRef="sv_act"/>
+    <bpmn:sequenceFlow id="f_sv_act_0" sourceRef="sv_act" targetRef="sv_end"/>
+  </bpmn:process>
+  <bpmn:process id="ovs_provider" name="OVS compensation review" isExecutable="false">
+    <bpmn:laneSet id="lanes_ovs_provider">
+      <bpmn:lane id="lane_ovs_provider_examiner" name="Claim examiner"><bpmn:flowNodeRef>op_start</bpmn:flowNodeRef><bpmn:flowNodeRef>op_review</bpmn:flowNodeRef><bpmn:flowNodeRef>op_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>op_end</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="op_start" name="Claim received">
+      <bpmn:extensionElements><e2:task role="examiner"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_op_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_op_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="op_review" name="Assess claim and supporting documentation">
+      <bpmn:extensionElements><e2:task role="examiner"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_op_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_op_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="op_reply" name="Request more documents or communicate decision">
+      <bpmn:extensionElements><e2:task role="examiner"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_op_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_op_reply_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="op_end" name="Claim response issued">
+      <bpmn:extensionElements><e2:task role="examiner"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_op_reply_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_op_start_0" sourceRef="op_start" targetRef="op_review"/>
+    <bpmn:sequenceFlow id="f_op_review_0" sourceRef="op_review" targetRef="op_reply"/>
+    <bpmn:sequenceFlow id="f_op_reply_0" sourceRef="op_reply" targetRef="op_end"/>
+  </bpmn:process>
+  <bpmn:process id="medical_provider" name="Qualified third-party verification" isExecutable="false">
+    <bpmn:laneSet id="lanes_medical_provider">
+      <bpmn:lane id="lane_medical_provider_clinician" name="Qualified professional"><bpmn:flowNodeRef>mp_start</bpmn:flowNodeRef><bpmn:flowNodeRef>mp_review</bpmn:flowNodeRef><bpmn:flowNodeRef>mp_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>mp_end</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="mp_start" name="Approved verification request received">
+      <bpmn:extensionElements><e2:task role="clinician"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_mp_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_mp_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="mp_review" name="Assess records and independently complete appropriate verification">
+      <bpmn:extensionElements><e2:task role="clinician"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mp_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_mp_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="mp_reply" name="Return authorized documentation or explain limitation">
+      <bpmn:extensionElements><e2:task role="clinician"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mp_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_mp_reply_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="mp_end" name="Provider response issued">
+      <bpmn:extensionElements><e2:task role="clinician"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_mp_reply_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_mp_start_0" sourceRef="mp_start" targetRef="mp_review"/>
+    <bpmn:sequenceFlow id="f_mp_review_0" sourceRef="mp_review" targetRef="mp_reply"/>
+    <bpmn:sequenceFlow id="f_mp_reply_0" sourceRef="mp_reply" targetRef="mp_end"/>
+  </bpmn:process>
+  <bpmn:process id="benefits_provider" name="Social services / benefits referral" isExecutable="false">
+    <bpmn:laneSet id="lanes_benefits_provider">
+      <bpmn:lane id="lane_benefits_provider_worker" name="Benefits / housing worker"><bpmn:flowNodeRef>bp_start</bpmn:flowNodeRef><bpmn:flowNodeRef>bp_review</bpmn:flowNodeRef><bpmn:flowNodeRef>bp_reply</bpmn:flowNodeRef><bpmn:flowNodeRef>bp_end</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="bp_start" name="Approved referral or application received">
+      <bpmn:extensionElements><e2:task role="worker"></e2:task></bpmn:extensionElements>
+      <bpmn:outgoing>f_bp_start_0</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="event_bp_start"/>
+    </bpmn:startEvent>
+    <bpmn:userTask id="bp_review" name="Assess application and requirements">
+      <bpmn:extensionElements><e2:task role="worker"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_bp_start_0</bpmn:incoming>
+      <bpmn:outgoing>f_bp_review_0</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="bp_reply" name="Communicate request, appointment or decision">
+      <bpmn:extensionElements><e2:task role="worker"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_bp_review_0</bpmn:incoming>
+      <bpmn:outgoing>f_bp_reply_0</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="bp_end" name="Agency response issued">
+      <bpmn:extensionElements><e2:task role="worker"></e2:task></bpmn:extensionElements>
+      <bpmn:incoming>f_bp_reply_0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_bp_start_0" sourceRef="bp_start" targetRef="bp_review"/>
+    <bpmn:sequenceFlow id="f_bp_review_0" sourceRef="bp_review" targetRef="bp_reply"/>
+    <bpmn:sequenceFlow id="f_bp_reply_0" sourceRef="bp_reply" targetRef="bp_end"/>
+  </bpmn:process>
+  <bpmn:collaboration id="survivor_collaboration" name="Service coordination">
+    <bpmn:participant id="pool_msp_intake" name="MSP intake and separate service decisions" processRef="msp_intake"/>
+    <bpmn:participant id="pool_protection" name="Legal intake, family offense DIY and court follow-through" processRef="protection"/>
+    <bpmn:participant id="pool_compensation" name="OVS compensation and crime verification" processRef="compensation"/>
+    <bpmn:participant id="pool_referrals" name="Warm handoffs and other services" processRef="referrals"/>
+    <bpmn:participant id="pool_msp_provider" name="MSP service-provider roles (illustrative)" processRef="msp_provider"/>
+    <bpmn:participant id="pool_external_provider" name="External victim services" processRef="external_provider"/>
+    <bpmn:participant id="pool_court_provider" name="Family Court (illustrative)" processRef="court_provider"/>
+    <bpmn:participant id="pool_justice_provider" name="Police, prosecutor and service roles (illustrative)" processRef="justice_provider"/>
+    <bpmn:participant id="pool_ovs_provider" name="OVS compensation review" processRef="ovs_provider"/>
+    <bpmn:participant id="pool_medical_provider" name="Qualified third-party verification" processRef="medical_provider"/>
+    <bpmn:participant id="pool_benefits_provider" name="Social services / benefits referral" processRef="benefits_provider"/>
+    <bpmn:messageFlow id="msg_0" sourceRef="mi_send" targetRef="ms_start" name="Approved intake"/>
+    <bpmn:messageFlow id="msg_1" sourceRef="ms_info" targetRef="mi_reply" name="Intake response"/>
+    <bpmn:messageFlow id="msg_2" sourceRef="ms_offer" targetRef="mi_reply" name="Intake response"/>
+    <bpmn:messageFlow id="msg_3" sourceRef="ms_refer" targetRef="mi_reply" name="Intake response"/>
+    <bpmn:messageFlow id="msg_4" sourceRef="pr_send_consult" targetRef="ml_start" name="Approved legal intake"/>
+    <bpmn:messageFlow id="msg_5" sourceRef="ml_reply" targetRef="pr_reply" name="Consultation response"/>
+    <bpmn:messageFlow id="msg_6" sourceRef="pr_file" targetRef="ct_start" name="Survivor-filed petition"/>
+    <bpmn:messageFlow id="msg_7" sourceRef="ct_reply" targetRef="pr_notice" name="Court notice or order"/>
+    <bpmn:messageFlow id="msg_8" sourceRef="pr_service" targetRef="sv_start" name="Authorized service if needed"/>
+    <bpmn:messageFlow id="msg_9" sourceRef="pr_criminal" targetRef="js_start" name="Voluntary contact"/>
+    <bpmn:messageFlow id="msg_10" sourceRef="ov_provider_send" targetRef="mp_start" name="Approved verification request"/>
+    <bpmn:messageFlow id="msg_11" sourceRef="mp_reply" targetRef="ov_provider_reply" name="Provider response"/>
+    <bpmn:messageFlow id="msg_12" sourceRef="ov_police" targetRef="js_start" name="Voluntary police contact if chosen"/>
+    <bpmn:messageFlow id="msg_13" sourceRef="js_reply" targetRef="ov_evidence" name="Record response if available"/>
+    <bpmn:messageFlow id="msg_14" sourceRef="ov_submit" targetRef="op_start" name="Survivor-submitted claim"/>
+    <bpmn:messageFlow id="msg_15" sourceRef="op_reply" targetRef="ov_reply" name="Claim response"/>
+    <bpmn:messageFlow id="msg_16" sourceRef="rf_send" targetRef="xp_start" name="If external victim advocate selected"/>
+    <bpmn:messageFlow id="msg_17" sourceRef="rf_send" targetRef="sh_start" name="If MSP shelter/counseling selected"/>
+    <bpmn:messageFlow id="msg_18" sourceRef="rf_send" targetRef="bp_start" name="If benefits agency selected"/>
+    <bpmn:messageFlow id="msg_19" sourceRef="xp_reply" targetRef="rf_reply" name="Referral response"/>
+    <bpmn:messageFlow id="msg_20" sourceRef="sh_reply" targetRef="rf_reply" name="Referral response"/>
+    <bpmn:messageFlow id="msg_21" sourceRef="bp_reply" targetRef="rf_reply" name="Referral response"/>
+  </bpmn:collaboration>
+</bpmn:definitions>

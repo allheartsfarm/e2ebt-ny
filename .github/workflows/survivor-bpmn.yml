@@ -1,0 +1,24 @@
+name: Survivor BPMN reference validation
+on:
+  push:
+    branches: [ocr-pipeline-foundation]
+    paths: ['skills/survivor/**', '.github/workflows/survivor-bpmn.yml']
+  pull_request:
+    paths: ['skills/survivor/**', '.github/workflows/survivor-bpmn.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s skills/survivor -p 'test_*.py'
+      - run: python skills/survivor/compile.py compile > survivor-manifest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survivor-bpmn-derived-manifest
+          path: survivor-manifest.json
