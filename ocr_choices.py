@@ -24,6 +24,11 @@ def validate_groups(data,review,answers=None):
                     keys.append(d["key"])
             if len(set(keys))!=len(keys):
                 errors.append("Choice group keys must be distinct")
+            if type(group.get("required",False)) is not bool:
+                errors.append("Invalid required choice setting")
+            if answers is not None and group.get("required") is True:
+                if not any(answers.get(k,{}).get("confirmed") is True and answers[k].get("value") is True for k in keys):
+                    errors.append("Required choice group has no confirmed selection")
             if answers is not None and group.get("exclusive") is True:
                 selected=[k for k in keys if answers.get(k,{}).get("confirmed") is True and answers[k].get("value") is True]
                 if len(selected)>1:

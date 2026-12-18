@@ -83,6 +83,8 @@ def audit(extraction, review):
             errors.append(f"Page {n}: unresolved regions not cleared")
     from ocr_choices import validate_groups
     errors.extend(validate_groups(extraction,review))
+    from ocr_dependencies import validate_dependencies
+    errors.extend(validate_dependencies(review))
     return {"ready_for_answer_review":not errors,"errors":errors}
 
 def main():
