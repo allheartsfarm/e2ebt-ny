@@ -1,0 +1,4 @@
+paddleocr>=3,<4
+opencv-python-headless>=4,<5
+numpy
+# Install the appropriate PaddlePaddle CPU/GPU runtime separately.

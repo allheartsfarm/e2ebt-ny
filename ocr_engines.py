@@ -44,6 +44,9 @@ def collect(pdf,cache,engines,revision=None):
     def invoke(engine):
         if engine in ("FFDNet-L","FFDNet-S"):
             return commonforms(pdf,engine)
+        elif engine in ("paddleocr","opencv"):
+            from ocr_vision import paddle,opencv
+            return paddle(pdf) if engine=="paddleocr" else opencv(pdf)
         elif engine=="docling":
             return docling(pdf)
         elif engine=="pdfplumber":
@@ -63,7 +66,7 @@ def main():
     p.add_argument("pdf")
     p.add_argument("--cache",required=True)
     p.add_argument("--output",required=True)
-    p.add_argument("--engine",action="append",required=True,choices=["FFDNet-L","FFDNet-S","docling","pdfplumber","pypdf"])
+    p.add_argument("--engine",action="append",required=True,choices=["FFDNet-L","FFDNet-S","docling","pdfplumber","pypdf","paddleocr","opencv"])
     p.add_argument("--revision",required=True,help="Pinned engine and model configuration revision")
     a=p.parse_args()
     result=collect(a.pdf,a.cache,a.engine,a.revision)

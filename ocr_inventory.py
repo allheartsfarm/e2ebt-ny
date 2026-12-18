@@ -13,7 +13,7 @@ def merge(bundle):
         raise ValueError("Evidence fingerprint mismatch")
     pages={p["page"]:p for p in data["pages"]}
     for engine,items in sorted(bundle["evidence"].items()):
-        if engine not in ("FFDNet-L","FFDNet-S"):
+        if engine not in ("FFDNet-L","FFDNet-S","opencv"):
             continue
         for item in items:
             p=pages[item["page"]]
