@@ -40,7 +40,8 @@ def run(pdf, cache, review=None, answers=None, output=None, evidence=None):
         elif node=="draft":
             render(pdf,data,edits,output)
         elif node=="visual":
-            return {"state":node,"trace":trace,"draft":True,
+            from ocr_pipeline import digest
+            return {"state":node,"trace":trace,"draft":True,"source_sha256":digest(pdf),"draft_sha256":digest(output),
                     "applied":len(edits),"pending":pending,
                     "visual_review_required":True}
         elif node not in ("start","end"):
