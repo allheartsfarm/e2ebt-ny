@@ -105,6 +105,9 @@ def render(pdf, data, edits, output):
                     expected="X" if e["value"] is True else e["value"]
                     if " ".join(expected.split()) not in " ".join(page.get_textbox(flat.fitz.Rect(e["rect"])).split()):
                         raise ValueError("Text verification failed")
+        from ocr_pixels import verify_pixels
+        if not verify_pixels(pdf,tmp,edits)["passed"]:
+            raise ValueError("Unexpected visual changes outside approved regions")
         os.link(tmp,output)
     finally:
         os.unlink(tmp)

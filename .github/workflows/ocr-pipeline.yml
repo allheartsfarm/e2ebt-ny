@@ -13,4 +13,4 @@ jobs:
           python-version: '3.12'
       - run: pip install pymupdf numpy
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
-      - run: python -m unittest -v test_ocr_pipeline test_ocr_review test_ocr_workflow test_ocr_run test_ocr_sources
+      - run: python -m unittest -v test_ocr_pipeline test_ocr_review test_ocr_workflow test_ocr_run test_ocr_sources test_ocr_pixels
