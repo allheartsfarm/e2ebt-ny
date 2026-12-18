@@ -64,3 +64,28 @@ class RoundTripTest(unittest.TestCase):
             render(source,{"sha256":digest(source)},[{"page":1,"rect":rect,"kind":"text","answer_type":"text","value":"Example"}],output)
             with flat.fitz.open(output) as doc:
                 self.assertIn("Example",doc[0].get_text())
+
+    def test_dropdown_rejects_invalid_choice(self):
+        with tempfile.TemporaryDirectory() as d:
+            source=Path(d)/"blank.pdf"
+            output=Path(d)/"draft.pdf"
+            rect=[50,50,250,80]
+            with flat.fitz.open() as doc:
+                p=doc.new_page()
+                w=flat.fitz.Widget()
+                w.field_name="synthetic_menu"
+                w.field_type=flat.fitz.PDF_WIDGET_TYPE_COMBOBOX
+                w.choice_values=["Alpha","Beta"]
+                w.rect=flat.fitz.Rect(rect)
+                p.add_widget(w)
+                doc.save(source)
+            edit={"page":1,"rect":rect,"kind":"widget","widget":"synthetic_menu","answer_type":"text","value":"Invalid"}
+            data={"sha256":digest(source)}
+            with self.assertRaises(ValueError):
+                render(source,data,[edit],output)
+            self.assertFalse(output.exists())
+            edit["value"]="Beta"
+            render(source,data,[edit],output)
+            with flat.fitz.open(output) as doc:
+                p=doc[0]
+                self.assertEqual(next(p.widgets()).field_value,"Beta")
