@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 import os
 from ocr_pipeline import extract, audit, digest
+from ocr_choices import validate_groups
 import flatform as flat
 import re
 
@@ -14,6 +15,9 @@ def plan(data, review, answers):
     gate = audit(data, review)
     if not gate["ready_for_answer_review"]:
         raise ValueError("; ".join(gate["errors"]))
+    conflicts=validate_groups(data,review,answers)
+    if conflicts:
+        raise ValueError("; ".join(conflicts))
     edits, pending = [], []
     for page in data["pages"]:
         decisions = review["pages"][str(page["page"])]["decisions"]

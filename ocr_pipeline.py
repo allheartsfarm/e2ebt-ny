@@ -11,6 +11,18 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 def extract(pdf, cache):
+    import fcntl
+    cache=Path(cache)
+    cache.mkdir(mode=0o700,parents=True,exist_ok=True)
+    sha=digest(pdf)
+    fd=os.open(cache/(sha+".v2.lock"),os.O_CREAT|os.O_RDWR,0o600)
+    with os.fdopen(fd,"r+") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if digest(pdf)!=sha:
+            raise ValueError("PDF changed before extraction")
+        return _extract_locked(pdf,cache)
+
+def _extract_locked(pdf, cache):
     sha = digest(pdf)
     cache = Path(cache)
     cache.mkdir(mode=0o700, parents=True, exist_ok=True)
