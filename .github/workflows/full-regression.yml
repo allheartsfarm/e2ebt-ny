@@ -1,0 +1,36 @@
+name: Full regression and OCR benchmark
+on:
+  push:
+    branches: [ocr-pipeline-foundation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf numpy
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: npm test
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pymupdf numpy
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - run: python benchmark_ocr.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: synthetic-ocr-benchmark
+          path: ocr-benchmark.json
