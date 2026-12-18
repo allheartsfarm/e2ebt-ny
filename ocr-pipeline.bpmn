@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" targetNamespace="https://github.com/allheartsfarm/e2ebt-ny">
+<bpmn:process id="ocrPipeline" isExecutable="false">
+<bpmn:startEvent id="start"/>
+<bpmn:serviceTask id="extract" name="Fingerprint and cache extraction"/>
+<bpmn:userTask id="review" name="Review all pages and semantic candidates"/>
+<bpmn:serviceTask id="audit" name="Validate coverage"/>
+<bpmn:exclusiveGateway id="gate" default="retry"/>
+<bpmn:userTask id="answers" name="Resolve and confirm sourced answers"/>
+<bpmn:serviceTask id="draft" name="Generate and verify private draft"/>
+<bpmn:userTask id="visual" name="Review output and complete protected fields"/>
+<bpmn:endEvent id="end"/>
+<bpmn:sequenceFlow id="a" sourceRef="start" targetRef="extract"/>
+<bpmn:sequenceFlow id="b" sourceRef="extract" targetRef="review"/>
+<bpmn:sequenceFlow id="c" sourceRef="review" targetRef="audit"/>
+<bpmn:sequenceFlow id="d" sourceRef="audit" targetRef="gate"/>
+<bpmn:sequenceFlow id="retry" sourceRef="gate" targetRef="review"/>
+<bpmn:sequenceFlow id="pass" sourceRef="gate" targetRef="answers"/>
+<bpmn:sequenceFlow id="e" sourceRef="answers" targetRef="draft"/>
+<bpmn:sequenceFlow id="f" sourceRef="draft" targetRef="visual"/>
+<bpmn:sequenceFlow id="g" sourceRef="visual" targetRef="end"/>
+</bpmn:process>
+</bpmn:definitions>
