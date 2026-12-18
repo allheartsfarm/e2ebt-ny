@@ -4,9 +4,10 @@ import json
 from pathlib import Path
 from ocr_workflow import compile_model, advance
 from ocr_pipeline import extract, audit
+from ocr_inventory import load_inventory
 from ocr_draft import plan, render
 
-def run(pdf, cache, review=None, answers=None, output=None):
+def run(pdf, cache, review=None, answers=None, output=None, evidence=None):
     model=compile_model(Path(__file__).with_name("ocr-pipeline.bpmn"))
     node=model["start"]
     trace=[]
@@ -18,7 +19,7 @@ def run(pdf, cache, review=None, answers=None, output=None):
         trace.append(node)
         flow=None
         if node=="extract":
-            data=extract(pdf,cache)
+            data=extract(pdf,cache) if evidence is None else load_inventory(pdf,cache,evidence)
         elif node=="review":
             if review is None:
                 return {"state":node,"trace":trace,"sha256":data["sha256"]}
@@ -50,10 +51,11 @@ def main():
     p.add_argument("--review")
     p.add_argument("--answers")
     p.add_argument("--output")
+    p.add_argument("--evidence")
     a=p.parse_args()
     def load(path):
         return json.loads(Path(path).read_text()) if path else None
-    print(json.dumps(run(a.pdf,a.cache,load(a.review),load(a.answers),a.output),indent=2))
+    print(json.dumps(run(a.pdf,a.cache,load(a.review),load(a.answers),a.output,load(a.evidence)),indent=2))
 
 if __name__=="__main__":
     main()

@@ -57,6 +57,8 @@ def audit(extraction, review):
     errors=[]
     if review.get("sha256") != extraction["sha256"]:
         errors.append("Document fingerprint mismatch")
+    if extraction.get("inventory_sha256") != review.get("inventory_sha256"):
+        errors.append("Inventory fingerprint mismatch")
     reviewed=review.get("pages",{})
     for page in extraction["pages"]:
         n=str(page["page"])
