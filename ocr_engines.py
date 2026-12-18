@@ -37,20 +37,23 @@ def pypdf(pdf):
              for a in p.get("/Annots",[]) if a.get_object().get("/Subtype")=="/Widget"]}
              for i,p in enumerate(reader.pages,1)]
 
-def collect(pdf,cache,engines):
+def collect(pdf,cache,engines,revision=None):
     data=extract(pdf,cache)
     evidence={}
-    for engine in engines:
+    from ocr_engine_cache import cached
+    def invoke(engine):
         if engine in ("FFDNet-L","FFDNet-S"):
-            evidence[engine]=commonforms(pdf,engine)
+            return commonforms(pdf,engine)
         elif engine=="docling":
-            evidence[engine]=docling(pdf)
+            return docling(pdf)
         elif engine=="pdfplumber":
-            evidence[engine]=pdfplumber(pdf)
+            return pdfplumber(pdf)
         elif engine=="pypdf":
-            evidence[engine]=pypdf(pdf)
+            return pypdf(pdf)
         else:
             raise ValueError("Unknown engine")
+    for engine in engines:
+        evidence[engine]=cached(cache,data["sha256"],engine,revision,lambda:invoke(engine)) if revision else invoke(engine)
     if digest(pdf)!=data["sha256"]:
         raise ValueError("Input changed")
     return {"sha256":data["sha256"],"baseline":data,"evidence":evidence,"review_required":True}
@@ -61,8 +64,9 @@ def main():
     p.add_argument("--cache",required=True)
     p.add_argument("--output",required=True)
     p.add_argument("--engine",action="append",required=True,choices=["FFDNet-L","FFDNet-S","docling","pdfplumber","pypdf"])
+    p.add_argument("--revision",required=True,help="Pinned engine and model configuration revision")
     a=p.parse_args()
-    result=collect(a.pdf,a.cache,a.engine)
+    result=collect(a.pdf,a.cache,a.engine,a.revision)
     import os
     fd=os.open(a.output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
     with os.fdopen(fd,"w") as f:
