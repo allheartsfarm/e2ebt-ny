@@ -12,3 +12,14 @@ class FinalTest(unittest.TestCase):
             self.assertFalse(final_gate(s,f,["missing"],a)["complete"])
             f.write_bytes(b"changed")
             self.assertFalse(final_gate(s,f,[],a)["complete"])
+
+    def test_resume(self):
+        from ocr_final import resume
+        with tempfile.TemporaryDirectory() as d:
+            s=Path(d)/"source"; s.write_bytes(b"source")
+            f=Path(d)/"draft"; f.write_bytes(b"draft")
+            report={"state":"visual","draft":True,"pending":[],"source_sha256":digest(s),"draft_sha256":digest(f)}
+            approval={"source_sha256":digest(s),"draft_sha256":digest(f),"visual_review":True,"reviewer":"synthetic"}
+            self.assertEqual(resume(s,f,report,approval)["state"],"end")
+            report["pending"]=["manual"]
+            self.assertEqual(resume(s,f,report,approval)["state"],"visual")
