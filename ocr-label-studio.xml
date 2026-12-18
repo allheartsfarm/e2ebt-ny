@@ -1,0 +1,1 @@
+<View><Image name="page" value="$image"/><RectangleLabels name="field" toName="page"><Label value="Field"/></RectangleLabels></View>
