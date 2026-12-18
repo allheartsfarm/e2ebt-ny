@@ -1,5 +1,6 @@
 """Generate private annotated review PDF and an editable decision template."""
 import argparse
+from ocr_semantics import hints, choice_groups
 import json
 from pathlib import Path
 from ocr_pipeline import digest
@@ -9,8 +10,9 @@ import flatform as flat
 def review_template(data):
     return {"sha256":data["sha256"],"inventory_sha256":data.get("inventory_sha256"),"pages":{
         str(p["page"]):{"visual_review":False,"reviewer":"","unresolved_regions":None,
+        "choice_group_suggestions":choice_groups(p),
         "decisions":{c["id"]:{"status":"unresolved","reason":"","key":"",
-            "role":"","answer_type":"","label":c["label"],"rect":c["rect"]}
+            "role":"","answer_type":"","label":c["label"],"rect":c["rect"],"semantic_hints":hints(c)}
             for c in p["candidates"]}} for p in data["pages"]}}
 
 def preview(pdf,data,output):
