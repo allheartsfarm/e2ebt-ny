@@ -64,7 +64,7 @@ def _extract_locked(pdf, cache):
         json.dump(data,f,ensure_ascii=False)
         temp=f.name
     os.replace(temp,target)
-    return data
+    return json.loads(target.read_text())
 
 def audit(extraction, review):
     errors=[]
