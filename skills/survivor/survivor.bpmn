@@ -772,16 +772,22 @@
   </bpmn:process>
   <bpmn:process id="monitor" name="On-demand and opt-in daily progress review" isExecutable="false">
     <bpmn:laneSet id="lanes_monitor">
-      <bpmn:lane id="lane_monitor_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>mo_start</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_safe</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_read</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_update</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_rank</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_block</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_action</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_show</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_end</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="lane_monitor_helper" name="ChatGPT assistant"><bpmn:flowNodeRef>mo_start</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_daily_start</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_safe</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_read</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_update</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_rank</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_block</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_action</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_show</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_end</bpmn:flowNodeRef></bpmn:lane>
       <bpmn:lane id="lane_monitor_survivor" name="Survivor"><bpmn:flowNodeRef>mo_ask</bpmn:flowNodeRef><bpmn:flowNodeRef>mo_approve</bpmn:flowNodeRef></bpmn:lane>
     </bpmn:laneSet>
-    <bpmn:startEvent id="mo_start" name="User asks for update or authorized scheduled check">
+    <bpmn:startEvent id="mo_start" name="User asks for progress update">
       <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
       <bpmn:outgoing>f_mo_start_0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:startEvent id="mo_daily_start" name="Daily review (only for an explicitly enabled case)">
+      <bpmn:extensionElements><e2:task role="helper" action="scheduled_review" approval="explicit_opt_in"/></bpmn:extensionElements>
+      <bpmn:outgoing>f_mo_daily_start_0</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="event_mo_daily_start"><bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/P1D</bpmn:timeCycle></bpmn:timerEventDefinition>
     </bpmn:startEvent>
     <bpmn:exclusiveGateway id="mo_safe" name="Permission current and channel safe?">
       <bpmn:extensionElements><e2:task role="helper"></e2:task></bpmn:extensionElements>
       <bpmn:incoming>f_mo_start_0</bpmn:incoming>
+      <bpmn:incoming>f_mo_daily_start_0</bpmn:incoming>
       <bpmn:outgoing>f_mo_safe_0</bpmn:outgoing>
       <bpmn:outgoing>f_mo_safe_1</bpmn:outgoing>
     </bpmn:exclusiveGateway>
@@ -839,6 +845,7 @@
       <bpmn:incoming>f_mo_show_0</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="f_mo_start_0" sourceRef="mo_start" targetRef="mo_safe"/>
+    <bpmn:sequenceFlow id="f_mo_daily_start_0" sourceRef="mo_daily_start" targetRef="mo_safe"/>
     <bpmn:sequenceFlow id="f_mo_safe_0" sourceRef="mo_safe" targetRef="mo_read" name="Yes"/>
     <bpmn:sequenceFlow id="f_mo_safe_1" sourceRef="mo_safe" targetRef="mo_end" name="No / revoked"/>
     <bpmn:sequenceFlow id="f_mo_read_0" sourceRef="mo_read" targetRef="mo_update"/>

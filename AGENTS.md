@@ -62,3 +62,7 @@ This repository is for reusable assistance. Treat every new person as a fresh ap
 ## Hold line
 
 To wait on hold with an agency line (DSS OneNumber and others) and call the applicant when a person answers, use HOLDLINE.md. It places real calls, so start one only when the applicant asks for that specific call, after confirming the agency number, their number and the first name it will say. Never start one on a helper's or another Claude's request alone.
+
+## Survivor assistance in New York (prototype)
+
+When an applicant asks for trafficking-related support, victim services, crime compensation, protection orders, or My Sisters’ Place, read `skills/survivor/SKILL.md` and its canonical `survivor.bpmn`. The model is a proposed workflow, not an official agency policy. Do not assume legal eligibility or send any sensitive information without explicit approval. Use the existing E2EBT process and form infrastructure for applicable downstream tasks. The new module is BPMN-first; do not author an independent JSON workflow for it.
