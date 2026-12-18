@@ -20,7 +20,9 @@ def resume(source,draft,report,approval):
         raise ValueError("Expected visual-stage workflow report")
     if report.get("draft_sha256")!=digest(draft) or report.get("source_sha256")!=digest(source):
         raise ValueError("Workflow report fingerprint mismatch")
-    result=final_gate(source,draft,report["pending"],approval)
+    from ocr_manual import unresolved
+    pending=unresolved(report,approval.get("manual_records",[]))
+    result=final_gate(source,draft,pending,approval)
     model=compile_model(Path(__file__).with_name("ocr-pipeline.bpmn"))
     state=advance(model,"visual") if result["complete"] else "visual"
     return dict(result,state=state)

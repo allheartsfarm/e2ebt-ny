@@ -9,7 +9,7 @@ from ocr_choices import validate_groups
 import flatform as flat
 import re
 
-PROTECTED = re.compile(r"signature|initials?|attest|consent|witness|notary|office use|provider|clinician|physician|social security|\\bssn\\b", re.I)
+PROTECTED = re.compile(r"signature|initials?|attest|consent|witness|notary|office use|provider|clinician|physician|social security|\bssn\b", re.I)
 
 def plan(data, review, answers):
     gate = audit(data, review)
