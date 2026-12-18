@@ -32,6 +32,10 @@ def run(pdf, cache, review=None, answers=None, output=None, evidence=None):
         elif node=="answers":
             if answers is None or output is None:
                 return {"state":node,"trace":trace,"audit":report}
+            from ocr_choices import validate_groups
+            conflicts=validate_groups(data,review,answers)
+            if conflicts:
+                return {"state":node,"trace":trace,"errors":conflicts}
             edits,pending=plan(data,review,answers)
         elif node=="draft":
             render(pdf,data,edits,output)
