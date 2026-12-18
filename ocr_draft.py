@@ -83,6 +83,13 @@ def render(pdf, data, edits, output):
                     if w.field_type_string=="Text" and e["answer_type"]=="text" and not w.field_value:
                         w.field_value=e["value"]
                         w.update()
+                    elif w.field_type_string in ("ComboBox","ListBox") and e["answer_type"]=="text":
+                        if w.field_value or w.field_flags & (1<<21):
+                            raise ValueError("Populated or multiselect choice widget")
+                        if e["value"] not in (w.choice_values or []):
+                            raise ValueError("Value is not a declared PDF choice")
+                        w.field_value=e["value"]
+                        w.update()
                     elif w.field_type_string=="CheckBox" and e["answer_type"]=="boolean":
                         if w.field_value not in ("Off",False,None,""):
                             raise ValueError("Existing checkbox selection")

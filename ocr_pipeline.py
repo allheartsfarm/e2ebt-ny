@@ -14,10 +14,10 @@ def extract(pdf, cache):
     sha = digest(pdf)
     cache = Path(cache)
     cache.mkdir(mode=0o700, parents=True, exist_ok=True)
-    target = cache / (sha + ".v1.json")
+    target = cache / (sha + ".v2.json")
     if target.exists():
         data = json.loads(target.read_text())
-        if data["sha256"] != sha or data["version"] != 1:
+        if data["sha256"] != sha or data["version"] != 2:
             raise ValueError("Invalid cache")
         return data
     pages = []
@@ -36,7 +36,8 @@ def extract(pdf, cache):
                     kind=kind, rect=list(rect), label=label, **extra))
             for w in page.widgets() or []:
                 add("widget", w.rect, w.field_label or w.field_name or "",
-                    widget=w.field_name, widget_type=w.field_type_string)
+                    widget=w.field_name, widget_type=w.field_type_string,
+                    choice_values=w.choice_values if w.field_type_string in ("ComboBox","ListBox") else None)
             for s in flat.spaces(page, words, lines, boxes, rules, verticals):
                 add(s["kind"], s["rect"], s["label"],
                     question=flat.question_of(s, lines))
@@ -44,7 +45,7 @@ def extract(pdf, cache):
                 bounds=list(page.rect), method=method, words=words,
                 geometry=dict(boxes=list(map(list,boxes)), rules=list(map(list,rules)),
                               verticals=list(map(list,verticals))), candidates=candidates))
-    data = dict(version=1, sha256=sha, pages=pages)
+    data = dict(version=2, sha256=sha, pages=pages)
     if digest(pdf) != sha:
         raise ValueError("PDF changed during extraction")
     with tempfile.NamedTemporaryFile(mode="w", dir=cache, delete=False) as f:
