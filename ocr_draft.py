@@ -51,6 +51,11 @@ def plan(data, review, answers):
             edits.append(dict(c,page=page["page"],value=value,answer_type=d["answer_type"]))
     return edits,pending
 
+def widget_matches(w,e):
+    if e["answer_type"]=="boolean" and w.field_type_string=="CheckBox":
+        return (w.field_value not in ("Off",False,None,"")) == e["value"]
+    return w.field_value==e["value"]
+
 def render(pdf, data, edits, output):
     if digest(pdf)!=data["sha256"]:
         raise ValueError("PDF fingerprint mismatch")
@@ -73,10 +78,22 @@ def render(pdf, data, edits, output):
                     if len(matches)!=1:
                         raise ValueError("Ambiguous widget")
                     w=matches[0]
-                    if w.field_flags&1 or w.field_type_string!="Text" or e["answer_type"]!="text" or w.field_value:
-                        raise ValueError("Protected, populated or unsupported widget")
-                    w.field_value=e["value"]
-                    w.update()
+                    if w.field_flags&1:
+                        raise ValueError("Read-only widget")
+                    if w.field_type_string=="Text" and e["answer_type"]=="text" and not w.field_value:
+                        w.field_value=e["value"]
+                        w.update()
+                    elif w.field_type_string=="CheckBox" and e["answer_type"]=="boolean":
+                        if w.field_value not in ("Off",False,None,""):
+                            raise ValueError("Existing checkbox selection")
+                        if e["value"]:
+                            state=w.on_state()
+                            if not state or state=="Off":
+                                raise ValueError("Unknown checkbox export state")
+                            w.field_value=state
+                            w.update()
+                    else:
+                        raise ValueError("Populated or unsupported widget")
                 else:
                     if e["answer_type"]=="boolean":
                         if e["kind"]!="check":
@@ -99,7 +116,7 @@ def render(pdf, data, edits, output):
             for e in edits:
                 page=result[e["page"]-1]
                 if e["kind"]=="widget":
-                    if not any(w.field_name==e["widget"] and w.rect==flat.fitz.Rect(e["rect"]) and w.field_value==e["value"] for w in page.widgets() or []):
+                    if not any(w.field_name==e["widget"] and w.rect==flat.fitz.Rect(e["rect"]) and widget_matches(w,e) for w in page.widgets() or []):
                         raise ValueError("Widget verification failed")
                 elif e["value"] is not False:
                     expected="X" if e["value"] is True else e["value"]
