@@ -7,6 +7,7 @@ import os
 from ocr_pipeline import extract, audit, digest
 from ocr_choices import validate_groups
 import flatform as flat
+import ocr_printed
 import re
 
 PROTECTED = re.compile(r"signature|initials?|attest|consent|witness|notary|office use|provider|clinician|physician|social security|\bssn\b", re.I)
@@ -77,7 +78,9 @@ def render(pdf, data, edits, output):
                 rect=flat.fitz.Rect(e["rect"])
                 if rect.is_empty or not page.rect.contains(rect):
                     raise ValueError("Invalid field bounds")
-                if e["kind"]=="widget":
+                if e["kind"] in ("printed_check","printed_line","printed_mask"):
+                    ocr_printed.write(page,e)
+                elif e["kind"]=="widget":
                     matches=[w for w in page.widgets() or [] if w.field_name==e["widget"] and w.rect==rect]
                     if len(matches)!=1:
                         raise ValueError("Ambiguous widget")
@@ -126,7 +129,10 @@ def render(pdf, data, edits, output):
                 raise ValueError("Page count changed")
             for e in edits:
                 page=result[e["page"]-1]
-                if e["kind"]=="widget":
+                if e["kind"] in ("printed_check","printed_line","printed_mask"):
+                    if not ocr_printed.verify(original[e["page"]-1],page,e):
+                        raise ValueError("Printed field verification failed")
+                elif e["kind"]=="widget":
                     if not any(w.field_name==e["widget"] and w.rect==flat.fitz.Rect(e["rect"]) and widget_matches(w,e) for w in page.widgets() or []):
                         raise ValueError("Widget verification failed")
                 elif e["value"] is not False:

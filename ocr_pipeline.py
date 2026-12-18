@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import tempfile
 import flatform as flat
+import ocr_printed
 
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -15,7 +16,7 @@ def extract(pdf, cache):
     cache=Path(cache)
     cache.mkdir(mode=0o700,parents=True,exist_ok=True)
     sha=digest(pdf)
-    fd=os.open(cache/(sha+".v2.lock"),os.O_CREAT|os.O_RDWR,0o600)
+    fd=os.open(cache/(sha+".v3.lock"),os.O_CREAT|os.O_RDWR,0o600)
     with os.fdopen(fd,"r+") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         if digest(pdf)!=sha:
@@ -26,18 +27,19 @@ def _extract_locked(pdf, cache):
     sha = digest(pdf)
     cache = Path(cache)
     cache.mkdir(mode=0o700, parents=True, exist_ok=True)
-    target = cache / (sha + ".v2.json")
+    target = cache / (sha + ".v3.json")
     if target.exists():
         data = json.loads(target.read_text())
-        if data["sha256"] != sha or data["version"] != 2:
+        if data["sha256"] != sha or data["version"] != 3:
             raise ValueError("Invalid cache")
         return data
     pages = []
     with flat.fitz.open(pdf) as doc:
         for page in doc:
             native = page.get_text("words")
-            words = native if flat.readable(native) else flat.ocr_words(page)
-            method = "native" if words is native else "ocr"
+            native_ok = flat.readable(native)
+            words = [tuple(w[:7])+(0,) for w in native] if native_ok else flat.ocr_words(page)
+            method = "native" if native_ok else "ocr"
             lines = flat.merge_continuations(flat.lines_of(words))
             boxes, rules, verticals = flat.vector_shapes(page)
             if not boxes and not rules:
@@ -53,11 +55,18 @@ def _extract_locked(pdf, cache):
             for s in flat.spaces(page, words, lines, boxes, rules, verticals):
                 add(s["kind"], s["rect"], s["label"],
                     question=flat.question_of(s, lines))
+            # Native text placeholders are invisible to vector-only discovery.
+            # Keep them alongside existing candidates; overlaps need review.
+            if native_ok:
+                for s in ocr_printed.detect(page,native):
+                    add(s["kind"],s["rect"],s["label"],printed_token=s["printed_token"],token_rect=s["token_rect"],
+                        question=flat.question_of({"rect":flat.fitz.Rect(s["rect"])},lines))
             pages.append(dict(page=page.number+1, rotation=page.rotation,
                 bounds=list(page.rect), method=method, words=words,
                 geometry=dict(boxes=list(map(list,boxes)), rules=list(map(list,rules)),
-                              verticals=list(map(list,verticals))), candidates=candidates))
-    data = dict(version=2, sha256=sha, pages=pages)
+                              verticals=list(map(list,verticals))), candidates=candidates,
+                table_evidence=ocr_printed.tables(page) if native_ok else {"tables":[],"error":"not_native"}))
+    data = dict(version=3, sha256=sha, pages=pages)
     if digest(pdf) != sha:
         raise ValueError("PDF changed during extraction")
     with tempfile.NamedTemporaryFile(mode="w", dir=cache, delete=False) as f:

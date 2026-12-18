@@ -11,6 +11,7 @@ def review_template(data):
     return {"sha256":data["sha256"],"inventory_sha256":data.get("inventory_sha256"),"pages":{
         str(p["page"]):{"visual_review":False,"reviewer":"","unresolved_regions":None,
         "choice_group_suggestions":choice_groups(p),"choice_groups":[],"choice_groups_reviewed":False,
+        "table_evidence":p.get("table_evidence",{}),
         "decisions":{c["id"]:{"status":"unresolved","reason":"","key":"",
             "role":"","answer_type":"","label":c["label"],"rect":c["rect"],"semantic_hints":hints(c)}
             for c in p["candidates"]}} for p in data["pages"]}}
