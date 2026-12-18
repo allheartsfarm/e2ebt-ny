@@ -16,9 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: pip install cryptography pymupdf numpy
       - run: python -m unittest discover -s skills/survivor -p 'test_*.py'
       - run: python skills/survivor/compile.py compile > survivor-manifest.json
+      - run: python skills/survivor/svg.py survivor-diagrams
       - uses: actions/upload-artifact@v4
         with:
           name: survivor-bpmn-derived-manifest
-          path: survivor-manifest.json
+          path: |
+            survivor-manifest.json
+            survivor-diagrams/

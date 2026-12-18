@@ -81,7 +81,7 @@ def compile_model(path=MODEL):
     for f in messages:
         if f["sourceRef"] not in owners or f["targetRef"] not in owners or owners[f["sourceRef"]]==owners[f["targetRef"]]:
             raise ValueError("invalid message flow")
-    return {"policy":dict(policy.attrib),"sources":[s.get("url") for s in policy.findall(X+"source")],"processes":processes,"messages":messages}
+    return {"forms":[dict(f.attrib, note=f.text or "") for f in policy.findall(X+"form")],"policy":dict(policy.attrib),"sources":[s.get("url") for s in policy.findall(X+"source")],"processes":processes,"messages":messages}
 
 def questions(manifest, process, node):
     return manifest["processes"][process]["nodes"][node]["questions"]
